@@ -327,13 +327,19 @@ ctx.fillRect(0, 0, 512, 320);
 ctx.font = "bold 40px monospace";
 ctx.fillStyle = "#00ff88";
 
-ctx.fillText("LEMON LABORATORIES", 20, 40);
-ctx.fillText("EXPERIMENT: 001", 20, 100);
-ctx.fillText("SUBJECT: LEMON", 20, 150);
-ctx.fillText("STATUS: ALIVE", 20, 200);
+ctx.fillStyle = "#00ff88";
+
+ctx.fillText("TOP SECRET", 20, 50);
+ctx.fillText("LEMON: 001", 20, 110);
+ctx.fillText("STATUS: ALIVE", 20, 170);
 
 ctx.fillStyle = "#ff4444";
-ctx.fillText("WARNING: ESCAPED!", 20, 270);
+
+ctx.fillText("WARNING!", 20, 240);
+ctx.fillText("ESCAPED!", 20, 290);
+
+ctx.fillStyle = "#ff4444";
+
 
 const screenTexture =
   new THREE.CanvasTexture(screenCanvas);
