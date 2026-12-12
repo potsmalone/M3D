@@ -313,7 +313,41 @@ function createComputer(x, z) {
 
   // Glowing computer screen
   labBlock(1.4, 0.9, 0.1, x, 0.3, z + 0.2, 0x00cc88, true);
+// Digital computer screen
+const screenCanvas = document.createElement("canvas");
 
+screenCanvas.width = 512;
+screenCanvas.height = 320;
+
+const ctx = screenCanvas.getContext("2d");
+
+ctx.fillStyle = "#031a10";
+ctx.fillRect(0, 0, 512, 320);
+
+ctx.font = "bold 28px monospace";
+ctx.fillStyle = "#00ff88";
+
+ctx.fillText("LEMON LABORATORIES", 20, 40);
+ctx.fillText("EXPERIMENT: 001", 20, 100);
+ctx.fillText("SUBJECT: LEMON", 20, 150);
+ctx.fillText("STATUS: ALIVE", 20, 200);
+
+ctx.fillStyle = "#ff4444";
+ctx.fillText("WARNING: ESCAPED!", 20, 270);
+
+const screenTexture =
+  new THREE.CanvasTexture(screenCanvas);
+
+const screen = new THREE.Mesh(
+  new THREE.PlaneGeometry(1.4, 0.9),
+  new THREE.MeshBasicMaterial({
+    map: screenTexture
+  })
+);
+
+screen.position.set(x, 0.3, z + 0.21);
+
+scene.add(screen);
   // Computer buttons
   for (let i = 0; i < 5; i++) {
 
