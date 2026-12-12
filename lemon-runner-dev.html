@@ -302,6 +302,35 @@ labBlock(3.4, 0.12, 0.2, 0, 3.2, -8, 0x00ffff, true);
 // Red security lock
 labBlock(0.3, 0.3, 0.2, 1.3, 0.5, -7.9, 0xff2244, true);
 
+// Secret laboratory computers
+function createComputer(x, z) {
+
+  // Computer desk
+  labBlock(2, 1.2, 1, x, -1, z, 0x332244);
+
+  // Monitor frame
+  labBlock(1.6, 1.1, 0.3, x, 0.3, z, 0x111122);
+
+  // Glowing computer screen
+  labBlock(1.4, 0.9, 0.1, x, 0.3, z + 0.2, 0x00cc88, true);
+
+  // Computer buttons
+  for (let i = 0; i < 5; i++) {
+
+    labBlock(
+      0.15, 0.08, 0.15,
+      x - 0.6 + i * 0.3,
+      -0.35, z + 0.4,
+      0xcc44ff, true
+    );
+
+  }
+
+}
+
+createComputer(-4, -7);
+createComputer(4, -7);
+
     
 // Laboratory background
     
