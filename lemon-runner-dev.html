@@ -131,15 +131,18 @@ function createTank(x, z) {
   base.position.y = 0.15;
   tank.add(base);
 
-  // Glowing green chemicals
-  const liquid = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.55, 0.55, 2.5, 8),
-    new THREE.MeshStandardMaterial({
-      color: 0x00ff44,
-      emissive: 0x00ff44,
-      emissiveIntensity: 1.5
-    })
-  );
+// Glowing green chemicals
+const liquid = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.55, 0.55, 2.5, 8),
+  new THREE.MeshStandardMaterial({
+    color: 0x00ff44,
+    emissive: 0x00ff44,
+    emissiveIntensity: 0.5,
+    transparent: true,
+    opacity: 0.3,
+    depthWrite: false
+  })
+);
 
   liquid.position.y = 1.55;
   tank.add(liquid);
