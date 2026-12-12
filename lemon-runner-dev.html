@@ -19,6 +19,33 @@
     h1 {
        font-family: 'Pixelify Sans';
     }
+    
+body {
+  overflow: hidden;
+}
+
+#world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+h1, p {
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  font-size: clamp(36px, 6vw, 70px);
+  margin: 20px 0 0;
+  text-shadow: 0 0 20px #ffaa00;
+}
+
+p {
+  font-size: 22px;
+  margin: 5px;
+}
+
   </style>
 </head>
 
