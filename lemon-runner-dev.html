@@ -222,7 +222,16 @@ camera.lookAt(0, 0, 0);
 
   lemon.position.y =
     Math.sin(Date.now() * 0.003) * 0.12;
+// Animate all chemical bubbles
+bubbles.forEach(bubble => {
 
+  bubble.position.y += bubble.userData.speed;
+
+  if (bubble.position.y > 2.8) {
+    bubble.position.y = 0.35;
+  }
+
+});
   renderer.render(scene, camera);
 
 });  
