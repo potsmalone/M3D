@@ -106,7 +106,11 @@ scene.add(neonLight);
   function animate() {
     requestAnimationFrame(animate);
 
-   
+lemon.rotation.y += 0.01;
+lemon.rotation.x = 0.1;
+
+lemon.position.y =
+  Math.sin(Date.now() * 0.003) * 0.12;   
 
     renderer.render(scene, camera);
   }
