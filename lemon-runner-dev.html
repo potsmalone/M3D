@@ -80,6 +80,28 @@ p {
   border: 3px solid #00ffff;
   color: #ff00ff;
 }
+  .pixelArrow {
+  display: inline-block;
+  width: 24px;
+  height: 40px;
+  background: #171329;
+  vertical-align: middle;
+
+  clip-path: polygon(
+    0 0,
+    33.33% 0,
+    33.33% 20%,
+    66.67% 20%,
+    66.67% 40%,
+    100% 40%,
+    100% 60%,
+    66.67% 60%,
+    66.67% 80%,
+    33.33% 80%,
+    33.33% 100%,
+    0 100%
+  );
+}  
   </style>
 </head>
 
@@ -90,7 +112,8 @@ p {
 
 
 <div id="world"></div>
-  <button id="Start">▶ Start</button>
+  <button id="Start">
+    <span class="pixelArrow"></span> Start</button>
   <script type="module">
   import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
