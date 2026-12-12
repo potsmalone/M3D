@@ -77,6 +77,63 @@
 
   let uid;
   let joined = false;
+  
+function lemonExplosion() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  function dropLemon() {
+    const lemon = document.createElement("div");
+    lemon.textContent = "🍋";
+
+    lemon.style.position = "fixed";
+    lemon.style.top = "-80px";
+    lemon.style.left = Math.random() * 95 + "vw";
+    lemon.style.fontSize = (25 + Math.random() * 45) + "px";
+    lemon.style.pointerEvents = "none";
+    lemon.style.zIndex = "9999";
+
+    document.body.appendChild(lemon);
+
+    const animation = lemon.animate([
+      {
+        transform: "translateY(0) rotate(0deg)"
+      },
+      {
+        transform: `translateY(calc(100vh + 160px)) rotate(${Math.random() * 720 - 360}deg)`
+      }
+    ], {
+      duration: 1000 + Math.random() * 2000,
+      easing: "linear"
+    });
+
+    animation.onfinish = () => lemon.remove();
+  }
+
+  // One innocent little lemon...
+  dropLemon();
+
+  // Hmmm... a few more lemons.
+  setTimeout(() => {
+    for (let i = 0; i < 6; i++) {
+      setTimeout(dropLemon, i * 150);
+    }
+  }, 1400);
+
+  // UH OH.
+  setTimeout(() => {
+    for (let i = 0; i < 25; i++) {
+      setTimeout(dropLemon, i * 35);
+    }
+  }, 2800);
+
+  // THE LEMON APOCALYPSE!!!
+  setTimeout(() => {
+    for (let i = 0; i < 300; i++) {
+      setTimeout(dropLemon, i * 12);
+    }
+  }, 3900);
+}
+
 
   button.disabled = true;
   counter.textContent = "...";
@@ -99,6 +156,7 @@
       await set(ref(db, "lemons/" + uid), true);
       joined = true;
       updateButton();
+     lemonExplosion();
     } catch (error) {
       console.error(error);
       button.disabled = false;
