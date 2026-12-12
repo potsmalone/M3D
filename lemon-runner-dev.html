@@ -206,7 +206,7 @@ createTank(3, -2);
 createTank(-5, -5);
     
 // Electrical lightning
-const lightning = [];
+ry(const lightning = [];
 
 for (let i = 0; i < 8; i++) {
 
@@ -223,7 +223,7 @@ for (let i = 0; i < 8; i++) {
   }
 
   const geometry =
-    new THREE.BufferGeometry().setFromPoints(points);
+    new THREE.BufferGeomet).setFromPoints(points);
 
   const material = new THREE.LineBasicMaterial({
     color: i % 2 === 0 ? 0x00ffff : 0xcc66ff
@@ -276,16 +276,32 @@ bubbles.forEach(bubble => {
 });
     
 // Animate electrical lightning
+// Animate electrical lightning
 lightning.forEach((bolt, i) => {
 
-  const time = Date.now() * 0.002;
+  const time = Date.now() * 0.001;
 
-  bolt.visible = Math.sin(time + i) > 0.2;
+  bolt.visible = Math.sin(time * 2 + i) > 0.5;
 
-  bolt.rotation.z = time + i;
+  bolt.rotation.z = 0;
 
-  bolt.position.y =
-    1 + Math.sin(time + i) * 0.5;
+  const positions = bolt.geometry.attributes.position;
+
+  const direction = i % 2 === 0 ? 1 : -1;
+
+  for (let j = 0; j < positions.count; j++) {
+
+    positions.setXYZ(
+      j * 0.25 * direction,
+      Math.sin(j * 3 + time * 8 + i) * 0.2,
+      Math.cos(j * 2 + time * 5) * 0.15
+    );
+
+  }
+
+  positions.needsUpdate = true;
+
+  bolt.geometry.computeBoundingSphere();
 
 });
 
