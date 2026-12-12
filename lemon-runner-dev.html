@@ -91,7 +91,33 @@ addBlock(0.2, 0.3, 0.2, 0, 1.25, 0, 0x379d43);
 addBlock(0.7, 0.22, 0.35, 0.3, 1.45, 0, 0x55ed69);
 
 scene.add(lemon);
+// Laboratory floor
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(30, 30),
+  new THREE.MeshStandardMaterial({
+    color: 0x151025,
+    metalness: 0.5,
+    roughness: 0.3
+  })
+);
 
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = -1.6;
+
+scene.add(floor);
+
+// Glowing neon floor grid
+const grid = new THREE.GridHelper(
+  30, 30, 0x00ffcc, 0x8822ff
+);
+
+grid.position.y = -1.59;
+
+scene.add(grid);
+
+// Laboratory background
+scene.background = new THREE.Color(0x080818);
+scene.fog = new THREE.FogExp2(0x080818, 0.08);
 // Lighting
 const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
 scene.add(ambientLight);
@@ -100,9 +126,9 @@ const neonLight = new THREE.DirectionalLight(0xffddff, 3);
 neonLight.position.set(3, 5, 4);
 scene.add(neonLight);
 
-
-  camera.position.z = 5;
-
+camera.position.set(0, 2, 6);
+camera.lookAt(0, 0, 0);
+    
   function animate() {
     renderer.setAnimationLoop(() => {
 
