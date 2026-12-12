@@ -274,6 +274,21 @@ bubbles.forEach(bubble => {
   }
 
 });
+    
+// Animate electrical lightning
+lightning.forEach((bolt, i) => {
+
+  const time = Date.now() * 0.002;
+
+  bolt.visible = Math.sin(time + i) > 0.2;
+
+  bolt.rotation.z = time + i;
+
+  bolt.position.y =
+    1 + Math.sin(time + i) * 0.5;
+
+});
+
   renderer.render(scene, camera);
 
 });  
