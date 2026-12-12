@@ -244,6 +244,44 @@ for (let i = 0; i < 8; i++) {
 
 createTank(5, -5);
 // Laboratory background
+    
+// Floating radioactive particles
+const particles = [];
+
+const particleColors = [
+  0x00ff66,
+  0xcc66ff,
+  0x00ffff,
+  0xffff55
+];
+
+for (let i = 0; i < 150; i++) {
+
+  const size = 0.03 + Math.random() * 0.07;
+
+  const particle = new THREE.Mesh(
+    new THREE.BoxGeometry(size, size, size),
+    new THREE.MeshBasicMaterial({
+      color: particleColors[i % 4],
+      transparent: true,
+      opacity: 0.8
+    })
+  );
+
+  particle.position.set(
+    (Math.random() - 0.5) * 14,
+    -1.5 + Math.random() * 6,
+    -8 + Math.random() * 10
+  );
+
+  particle.userData.speed =
+    0.005 + Math.random() * 0.015;
+
+  scene.add(particle);
+  particles.push(particle);
+
+}
+
 scene.background = new THREE.Color(0x080818);
 scene.fog = new THREE.FogExp2(0x080818, 0.08);
 // Lighting
