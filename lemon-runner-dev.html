@@ -44,6 +44,7 @@ h1 {
 p {
   font-size: 22px;
   margin: 5px;
+}
 #Start {
   position: fixed;
   bottom: 40px;
@@ -536,6 +537,7 @@ lightning.forEach((bolt, i) => {
   for (let j = 0; j < positions.count; j++) {
 
     positions.setXYZ(
+      j,
       j * 0.25 * direction,
       Math.sin(j * 3 + time * 8 + i) * 0.2,
       Math.cos(j * 2 + time * 5) * 0.15
