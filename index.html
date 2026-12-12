@@ -110,7 +110,7 @@
     uid = result.user.uid;
 
     onValue(ref(db, "lemons"), (snapshot) => {
-      counter.textContent = snapshot.numChildren();
+      counter.textContent = snapshot.size;
       joined = snapshot.child(uid).exists();
       updateButton();
     }, (error) => {
