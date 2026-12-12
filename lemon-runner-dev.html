@@ -48,6 +48,58 @@
   );
 
 
+// Create our lemon character
+const lemon = new THREE.Group();
+
+function addBlock(w, h, d, x, y, z, color) {
+  const geometry = new THREE.BoxGeometry(w, h, d);
+
+  const material = new THREE.MeshStandardMaterial({
+    color: color
+  });
+
+  const block = new THREE.Mesh(geometry, material);
+
+  block.position.set(x, y, z);
+
+  lemon.add(block);
+}
+
+// Yellow pixelated body
+addBlock(2.2, 1.5, 1.4, 0, 0, 0, 0xffdb19);
+addBlock(1.6, 2.0, 1.2, 0, 0, 0, 0xffe32b);
+addBlock(2.5, 0.9, 1.0, 0, 0, 0, 0xffdc19);
+addBlock(1.2, 2.3, 0.8, 0, 0, 0, 0xffeb37);
+
+// Eyes
+addBlock(0.22, 0.32, 0.1, -0.45, 0.25, 0.72, 0x171329);
+addBlock(0.22, 0.32, 0.1, 0.45, 0.25, 0.72, 0x171329);
+
+// Mouth
+addBlock(0.4, 0.12, 0.1, 0, -0.25, 0.72, 0x171329);
+
+// Pink cheeks
+addBlock(0.22, 0.15, 0.1, -0.76, -0.2, 0.72, 0xff9a65);
+addBlock(0.22, 0.15, 0.1, 0.76, -0.2, 0.72, 0xff9a65);
+
+// Feet
+addBlock(0.35, 0.4, 0.5, -0.5, -1.25, 0.1, 0xdb9b08);
+addBlock(0.35, 0.4, 0.5, 0.5, -1.25, 0.1, 0xdb9b08);
+
+// Green stem and leaf
+addBlock(0.2, 0.3, 0.2, 0, 1.25, 0, 0x379d43);
+addBlock(0.7, 0.22, 0.35, 0.3, 1.45, 0, 0x55ed69);
+
+scene.add(lemon);
+
+// Lighting
+const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
+scene.add(ambientLight);
+
+const neonLight = new THREE.DirectionalLight(0xffddff, 3);
+neonLight.position.set(3, 5, 4);
+scene.add(neonLight);
+
 
   camera.position.z = 5;
 
