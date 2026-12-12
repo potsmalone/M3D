@@ -52,6 +52,42 @@ p {
 
   <h1>LEMON RUNNER</h1>
   <p>when life gives you lemons... RUN.</p>
+  
+#startButton {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+
+  background: #ffff00;
+  color: #171329;
+  border: 3px solid #ffff00;
+  border-radius: 8px;
+
+  font-family: 'Pixelify Sans', sans-serif;
+  font-size: 32px;
+  padding: 15px 40px;
+  cursor: pointer;
+
+  animation: lemonPulse 2s infinite;
+}
+
+@keyframes lemonPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px #ffff00;
+  }
+
+  50% {
+    box-shadow: 0 0 40px #ffff00;
+  }
+}
+
+#startButton:hover {
+  background: #ffffff;
+  color: #171329;
+}
+
 <div id="world"></div>
   <button id="startButton">▶ START GAME</button>
   <script type="module">
