@@ -343,6 +343,23 @@ lightning.forEach((bolt, i) => {
 
 });
 
+// Animate radioactive particles
+particles.forEach((particle, i) => {
+
+  particle.position.y += particle.userData.speed;
+
+  particle.position.x +=
+    Math.sin(Date.now() * 0.001 + i) * 0.003;
+
+  particle.rotation.x += 0.01;
+  particle.rotation.y += 0.02;
+
+  if (particle.position.y > 4.5) {
+    particle.position.y = -1.5;
+  }
+
+});
+
   renderer.render(scene, camera);
 
 });  
