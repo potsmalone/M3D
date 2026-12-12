@@ -319,29 +319,22 @@ const screenCanvas = document.createElement("canvas");
 screenCanvas.width = 512;
 screenCanvas.height = 320;
 
-const ctx = screenCanvas.getContext("2d");
 
-ctx.fillStyle = "#00ffff";
+// Hot pink background
+ctx.fillStyle = "#ff00ff";
 ctx.fillRect(0, 0, 512, 320);
 
-ctx.font = "bold 40px monospace";
-ctx.fillStyle = "#00ff88";
+// Electric cyan writing
+ctx.font = "bold 48px monospace";
+ctx.fillStyle = "#00ffff";
 
-ctx.fillStyle = "#00ff88";
-
-ctx.fillText("TOP SECRET", 20, 50);
-ctx.fillText("LEMON: 001", 20, 110);
-ctx.fillText("STATUS: ALIVE", 20, 170);
-
-ctx.fillStyle = "#ff4444";
-
-ctx.fillText("WARNING!", 20, 240);
-ctx.fillText("ESCAPED!", 20, 290);
-
-ctx.fillStyle = "#ff4444";
+ctx.fillText("TOP SECRET", 20, 55);
+ctx.fillText("LEMON: 001", 20, 115);
+ctx.fillText("ALIVE!", 20, 175);
+ctx.fillText("WARNING!", 20, 235);
+ctx.fillText("ESCAPED!", 20, 295);
 
 
-const screenTexture =
   new THREE.CanvasTexture(screenCanvas);
 
 const screen = new THREE.Mesh(
