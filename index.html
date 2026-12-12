@@ -43,24 +43,85 @@
 
   <h1>🍋 <span id="counter">0</span> people joined!</h1>
 
-  <script>
-    const button = document.getElementById("lemonButton");
-    const counter = document.getElementById("counter");
+ <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 
-    function joinLemons() {
+  import {
+    getDatabase,
+    ref,
+    onValue,
+    set
+  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-database.js";
+
+  import {
+    getAuth,
+    signInAnonymously
+  } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBsJYG0j7jf0Kj2m2ZTSTnWSr_4waqJ9uM",
+    authDomain: "matilda3d-efb0f.firebaseapp.com",
+    databaseURL: "https://matilda3d-efb0f-default-rtdb.firebaseio.com",
+    projectId: "matilda3d-efb0f",
+    storageBucket: "matilda3d-efb0f.firebasestorage.app",
+    messagingSenderId: "120183981125",
+    appId: "1:120183981125:web:6e8cd34c8b8dac40dacf2c"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+  const auth = getAuth(app);
+
+  const button = document.getElementById("lemonButton");
+  const counter = document.getElementById("counter");
+
+  let uid;
+  let joined = false;
+
+  button.disabled = true;
+  counter.textContent = "...";
+
+  function updateButton() {
+    button.disabled = joined || !uid;
+
+    if (joined) {
+      button.textContent = "you joined the lemons!";
       localStorage.setItem("joinedLemons", "true");
+    }
+  }
+
+  window.joinLemons = async function () {
+    if (!uid || joined) return;
+
+    button.disabled = true;
+
+    try {
+      await set(ref(db, "lemons/" + uid), true);
+      joined = true;
       updateButton();
+    } catch (error) {
+      console.error(error);
+      button.disabled = false;
     }
+  };
 
-    function updateButton() {
-      if (localStorage.getItem("joinedLemons") === "true") {
-        button.textContent = "you joined the lemons!";
-        button.disabled = true;
-        counter.textContent = "1";
-      }
-    }
+  try {
+    const result = await signInAnonymously(auth);
+    uid = result.user.uid;
 
-    updateButton();
-  </script>
+    onValue(ref(db, "lemons"), (snapshot) => {
+      counter.textContent = snapshot.numChildren();
+      joined = snapshot.child(uid).exists();
+      updateButton();
+    }, (error) => {
+      console.error(error);
+      counter.textContent = "Unavailable";
+    });
+
+  } catch (error) {
+    console.error(error);
+    counter.textContent = "Unavailable";
+  }
+</script>
 </body>
 </html>
