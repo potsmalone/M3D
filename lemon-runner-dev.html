@@ -114,7 +114,72 @@ const grid = new THREE.GridHelper(
 grid.position.y = -1.59;
 
 scene.add(grid);
+// Create chemical tanks
+function createTank(x, z) {
 
+  const tank = new THREE.Group();
+
+  // Metal base
+  const base = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.8, 0.8, 0.3, 8),
+    new THREE.MeshStandardMaterial({
+      color: 0x443366
+    })
+  );
+
+  base.position.y = 0.15;
+  tank.add(base);
+
+  // Glowing green chemicals
+  const liquid = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.55, 0.55, 2.5, 8),
+    new THREE.MeshStandardMaterial({
+      color: 0x00ff44,
+      emissive: 0x00ff44,
+      emissiveIntensity: 1.5
+    })
+  );
+
+  liquid.position.y = 1.55;
+  tank.add(liquid);
+
+  // Glass container
+  const glass = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.65, 0.65, 3, 8),
+    new THREE.MeshPhysicalMaterial({
+      color: 0x88ffcc,
+      transparent: true,
+      opacity: 0.2,
+      depthWrite: false
+    })
+  );
+
+  glass.position.y = 1.8;
+  tank.add(glass);
+
+  // Metal lid
+  const lid = base.clone();
+  lid.position.y = 3.45;
+  tank.add(lid);
+
+  // Green light
+  const glow = new THREE.PointLight(
+    0x00ff44, 8, 6
+  );
+
+  glow.position.y = 1.5;
+  tank.add(glow);
+
+  tank.position.set(x, -1.6, z);
+
+  scene.add(tank);
+}
+
+// Place tanks around the laboratory
+createTank(-3, -2);
+createTank(3, -2);
+createTank(-5, -5);
+createTank(5, -5);
 // Laboratory background
 scene.background = new THREE.Color(0x080818);
 scene.fog = new THREE.FogExp2(0x080818, 0.08);
