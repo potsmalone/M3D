@@ -222,6 +222,12 @@ scene.add(lemon);
     // Ordinary lemon for the origin story
 
 const ordinaryLemon = lemon.clone();
+// Move face pieces forward
+for (let i = 4; i <= 8; i++) {
+
+  ordinaryLemon.children[i].position.z = 0.85;
+
+}
 // LESSON 26A - Mutation materials
 
 ordinaryLemon.children.forEach(part => {
@@ -1377,7 +1383,11 @@ if (cutsceneActive) {
     camera.position.y +=
       (1.8 - camera.position.y) * 0.015;
 
- camera.lookAt(0, 0.7, -3);
+camera.lookAt(
+  0,
+  ordinaryLemon.position.y,
+  -3
+);
   }
 }
 
