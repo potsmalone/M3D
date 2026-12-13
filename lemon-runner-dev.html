@@ -555,7 +555,25 @@ window.addEventListener("resize", () => {
   document.querySelector("p").style.display = "none";
 
   document.getElementById("dialogue").style.display = "block";
+const dialogue = document.getElementById("dialogue");
 
+const message = dialogue.textContent.trim();
+
+dialogue.textContent = "";
+
+let letter = 0;
+
+const typing = setInterval(() => {
+
+  dialogue.textContent += message[letter];
+
+  letter++;
+
+  if (letter >= message.length) {
+    clearInterval(typing);
+  }
+
+}, 45);
 });
     renderer.setAnimationLoop(() => {
 
