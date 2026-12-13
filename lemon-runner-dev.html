@@ -545,7 +545,8 @@ window.addEventListener("resize", () => {
   );
 
 });
-   document.getElementById("Start").addEventListener("click", () => {
+ 
+    document.getElementById("Start").addEventListener("click", () => {
 
   document.getElementById("Start").style.display = "none";
 
@@ -553,8 +554,10 @@ window.addEventListener("resize", () => {
 
   document.querySelector("p").style.display = "none";
 
+  document.getElementById("dialogue").style.display = "block";
+
 });
-  renderer.setAnimationLoop(() => {
+    renderer.setAnimationLoop(() => {
 
   lemon.rotation.y += 0.02;
   lemon.rotation.x = 0.1;
