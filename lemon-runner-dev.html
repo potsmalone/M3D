@@ -545,35 +545,58 @@ window.addEventListener("resize", () => {
 
 });
  
-    document.getElementById("Start").addEventListener("click", () => {
+
+document.getElementById("Start").addEventListener("click", () => {
 
   document.getElementById("Start").style.display = "none";
-
   document.querySelector("h1").style.display = "none";
-
   document.querySelector("p").style.display = "none";
 
-  document.getElementById("dialogue").style.display = "block";
-const dialogue = document.getElementById("dialogue");
+  const dialogue = document.getElementById("dialogue");
+  dialogue.style.display = "block";
 
-const message = dialogue.textContent.trim();
+  const messages = [
+    "Somewhere inside a top-secret laboratory, there was an ordinary lemon...",
+    "Experiment 001 was supposed to be perfectly harmless.",
+    "But then, a scientist accidentally spilled a mysterious chemical...",
+    "Something strange began to happen. The lemon opened its eyes.",
+    "ALERT! EXPERIMENT 001 IS ALIVE!"
+  ];
 
-dialogue.textContent = "";
+  let sceneNumber = 0;
 
-let letter = 0;
+  function playDialogue() {
 
-const typing = setInterval(() => {
+    dialogue.textContent = "";
 
-  dialogue.textContent += message[letter];
+    let letter = 0;
+    const message = messages[sceneNumber];
 
-  letter++;
+    const typing = setInterval(() => {
 
-  if (letter >= message.length) {
-    clearInterval(typing);
+      dialogue.textContent += message[letter];
+      letter++;
+
+      if (letter >= message.length) {
+
+        clearInterval(typing);
+
+        sceneNumber++;
+
+        if (sceneNumber < messages.length) {
+          setTimeout(playDialogue, 2500);
+        }
+
+      }
+
+    }, 45);
+
   }
 
-}, 45);
+  playDialogue();
+
 });
+
     renderer.setAnimationLoop(() => {
 
   lemon.rotation.y += 0.02;
