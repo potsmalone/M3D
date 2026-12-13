@@ -1436,52 +1436,42 @@ if (cutsceneActive && scientist.visible &&
   }
 
 }
-   // LESSON 26F - The Great Lemon Leap
+ // LESSON 26E - First wobbly steps
 
 if (cutsceneActive && scientist.visible &&
-    mutationTime >= 14) {
+    mutationTime >= 11) {
 
-  const jumpTime = mutationTime - 14;
+  const walkTime = Math.min(3, mutationTime - 11);
 
-  // Look down at his legs
-  if (jumpTime < 1.5) {
+  const swing = Math.sin(walkTime * Math.PI * 2);
 
-    ordinaryLemon.rotation.x =
-      Math.sin(jumpTime / 1.5 * Math.PI) * 0.3;
+  // Face the front of the table
+  ordinaryLemon.rotation.y = 0;
 
-  }
+  ordinaryLemon.position.x = 0;
 
-  // Get ready to jump
-  else if (jumpTime < 2.5) {
+  // Walk toward the front edge
+  ordinaryLemon.position.z =
+    -3 + walkTime * 0.2;
 
-    ordinaryLemon.rotation.x = -0.15;
+  // Gentle body wobble
+  ordinaryLemon.rotation.z = swing * 0.06;
 
-  }
+  // Walk with attached legs
+  lemonLegs.forEach((leg, i) => {
 
-  // Jump toward the front of the laboratory
-  else {
+    const direction = i === 0 ? 1 : -1;
+    const angle = swing * 0.4 * direction;
 
-    const jump = Math.min(
-      1, (jumpTime - 2.5) / 1.4
-    );
+    leg.rotation.x = angle;
 
-    ordinaryLemon.rotation.y = 0;
+    leg.position.y =
+      -1.05 - Math.cos(angle) * 0.35;
 
-    ordinaryLemon.position.x = 0.9;
+    leg.position.z =
+      0.1 - Math.sin(angle) * 0.35;
 
-    ordinaryLemon.position.z =
-      -3 + jump * 2.5;
-
-    ordinaryLemon.position.y =
-      1.79 - jump * 1.815 +
-      Math.sin(jump * Math.PI) * 1.2;
-
-    ordinaryLemon.rotation.x =
-      -Math.sin(jump * Math.PI) * 0.2;
-
-    ordinaryLemon.rotation.z = 0;
-
-  }
+  });
 
 }
       // Smooth sliding door animation
