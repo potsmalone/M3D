@@ -164,7 +164,7 @@ p {
 </head>
 
 <body>
-
+<div id="emergencyGlow"></div>
   <h1>LEMON RUNNER</h1>
   <p>when life gives you lemons... RUN.</p>
 
@@ -1613,8 +1613,7 @@ if (cutsceneActive && scientist.visible &&
 }
       // LESSON 30B - Activate emergency lights
 
-emergencyLight.intensity = 4;
-
+document.getElementById("emergencyGlow").style.display = "block";
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
 
