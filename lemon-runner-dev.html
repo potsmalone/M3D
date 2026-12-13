@@ -775,6 +775,8 @@ document.getElementById("skipButton").style.display = "block";
 document.getElementById("skipButton").onclick = () => {
 
   skipped = true;
+  scientistWalking = false;
+doorOpen = false;
 scientist.visible = false;
   document.getElementById("skipButton").style.display = "none";
 
@@ -818,7 +820,8 @@ if (skipped) {
 
 });
 let doorOpen = false;
-
+let scientistWalking = false;
+let scientistEntranceTime = 0;
 window.testDoor = function() {
   doorOpen = true;
 };
@@ -827,6 +830,44 @@ window.closeDoor = function() {
   doorOpen = false;
 };
     renderer.setAnimationLoop(() => {
+      // Scientist entrance animation
+if (scientistWalking) {
+
+  const elapsed =
+    (performance.now() - scientistEntranceTime) / 1000;
+
+  if (elapsed > 1.5 && elapsed < 6) {
+
+    scientist.position.z = Math.min(
+      -4,
+      -10 + (elapsed - 1.5) * 1.5
+    );
+
+    const swing = Math.sin(elapsed * 8) * 0.4;
+
+    scientistLeftArm.rotation.x = swing;
+    scientistRightArm.rotation.x = -swing;
+
+    scientistLeftLeg.rotation.x = -swing;
+    scientistRightLeg.rotation.x = swing;
+
+    if (scientist.position.z > -7) {
+      doorOpen = false;
+    }
+
+  }
+
+  if (elapsed >= 6) {
+
+    scientistWalking = false;
+
+    scientistLeftArm.rotation.x = 0;
+    scientistRightArm.rotation.x = 0;
+    scientistLeftLeg.rotation.x = 0;
+    scientistRightLeg.rotation.x = 0;
+
+  }
+}
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.4 : 0.8;
 
