@@ -889,7 +889,15 @@ scene.add(ambientLight);
 const neonLight = new THREE.DirectionalLight(0xffddff, 3);
 neonLight.position.set(3, 5, 4);
 scene.add(neonLight);
+// LESSON 30A - Emergency alarm lights
 
+const emergencyLight = new THREE.PointLight(
+  0xff0022, 0, 30
+);
+
+emergencyLight.position.set(0, 5, -3);
+
+scene.add(emergencyLight);
 camera.position.set(0, 2, 6);
 camera.lookAt(0, 0, 0);
  
