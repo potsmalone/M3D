@@ -146,25 +146,53 @@ p {
   color: #00ffff;
 }
     #emergencyGlow {
+  #emergencyGlow {
   position: fixed;
   inset: 0;
-  background: rgba(255, 0, 0, 0.3);
+  background: rgba(30, 0, 0, 0.65);
   pointer-events: none;
   z-index: 5;
   display: none;
-  animation: emergencyPulse 2s infinite alternate;
+  overflow: hidden;
 }
 
-@keyframes emergencyPulse {
-  from { opacity: 0.2; }
-  to { opacity: 1; }
+#emergencyGlow::before,
+#emergencyGlow::after {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  background: conic-gradient(
+    transparent 0deg,
+    transparent 130deg,
+    rgba(255, 0, 0, 0.5) 160deg,
+    rgba(255, 30, 30, 0.8) 180deg,
+    transparent 210deg,
+    transparent 360deg
+  );
+  animation: emergencyRotate 6s linear infinite;
 }
-  </style>
-  
-</head>
 
-<body>
-<div id="emergencyGlow"></div>
+#emergencyGlow::before {
+  transform-origin: 35% 35%;
+}
+
+#emergencyGlow::after {
+  transform-origin: 65% 35%;
+  animation-direction: reverse;
+  animation-duration: 8s;
+}
+
+@keyframes emergencyRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #emergencyGlow::before,
+  #emergencyGlow::after {
+    animation: none;
+  }
+}>
   <h1>LEMON RUNNER</h1>
   <p>when life gives you lemons... RUN.</p>
 
