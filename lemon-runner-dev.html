@@ -1598,10 +1598,7 @@ if (cutsceneActive && scientist.visible &&
 }
       // LESSON 30B - Activate emergency lights
 
-if (cutsceneActive && mutationTime >= 19) {
-  emergencyLight.intensity =
-    15 + Math.sin(Date.now() * 0.002) * 10;
-}
+emergencyLight.intensity = 100;
 
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
