@@ -527,8 +527,8 @@ labBlock(0.4, 8, 18, -12, 2.4, 0, 0x211536);
 labBlock(0.4, 8, 18, 12, 2.4, 0, 0x211536);
 
 // Neon wall decorations
-for if (i === 0) continue; (let i = -10; i <= 10; i += 2) {
-
+for (let i = -10; i <= 10; i += 2) {
+ if (i === 0) continue;
   labBlock(
     0.08, 7, 0.1,
     i, 2.4, -8.7,
