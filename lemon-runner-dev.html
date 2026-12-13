@@ -876,18 +876,28 @@ leftDoor.position.x +=
 rightDoor.position.x +=
   (doorTarget - rightDoor.position.x) * 0.04;
 // Cinematic camera movement
-
 if (cutsceneActive) {
 
-  camera.position.z +=
-    (2 - camera.position.z) * 0.008;
+  if (scientistWalking) {
 
-  camera.position.y +=
-    (1.8 - camera.position.y) * 0.008;
+    camera.lookAt(0, 0, -6);
 
-  camera.lookAt(ordinaryLemon.position);
+  } else {
 
+    camera.position.x +=
+      (0 - camera.position.x) * 0.015;
+
+    camera.position.z +=
+      (2 - camera.position.z) * 0.015;
+
+    camera.position.y +=
+      (1.8 - camera.position.y) * 0.015;
+
+    camera.lookAt(ordinaryLemon.position);
+
+  }
 }
+
   lemon.rotation.y += 0.02;
   lemon.rotation.x = 0.1;
 
