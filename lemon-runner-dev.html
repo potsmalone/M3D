@@ -411,7 +411,39 @@ function labBlock(w, h, d, x, y, z, color, glow = false) {
 
   return block;
 }
+// Experiment 001 examination table
 
+const experimentTable = new THREE.Group();
+
+function tablePart(w, h, d, x, y, z, color, glow = false) {
+
+  const part = labBlock(
+    w, h, d, x, y, z, color, glow
+  );
+
+  experimentTable.add(part);
+
+  return part;
+}
+
+// Table surface
+tablePart(3.5, 0.25, 2, 0, 0, 0, 0x554477);
+
+// Glowing edges
+tablePart(3.5, 0.08, 0.08, 0, 0, 1, 0xff00ff, true);
+tablePart(3.5, 0.08, 0.08, 0, 0, -1, 0x00ffff, true);
+
+// Table legs
+tablePart(0.3, 1.5, 0.3, -1.4, -0.8, 0.7, 0x443366);
+tablePart(0.3, 1.5, 0.3, 1.4, -0.8, 0.7, 0x443366);
+tablePart(0.3, 1.5, 0.3, -1.4, -0.8, -0.7, 0x443366);
+tablePart(0.3, 1.5, 0.3, 1.4, -0.8, -0.7, 0x443366);
+
+experimentTable.position.set(0, 0, -3);
+
+scene.add(experimentTable);
+
+experimentTable.visible = false;
 // Back wall
 labBlock(24, 8, 0.4, 0, 2.4, -9, 0x211536);
 
@@ -598,6 +630,7 @@ document.getElementById("Start").addEventListener("click", () => {
 
   const dialogue = document.getElementById("dialogue");
   dialogue.style.display = "block";
+  experimentTable.visible = true;
 document.getElementById("skipButton").style.display = "block";
   const messages = [
     "Somewhere inside a top-secret laboratory, there was an ordinary lemon...",
