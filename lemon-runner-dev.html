@@ -894,13 +894,9 @@ camera.position.set(5, 3, 6);
 camera.lookAt(0, 0, -6);
 document.getElementById("skipButton").style.display = "block";
   const messages = [
-    "Somewhere inside a top-secret laboratory, there was an ordinary lemon...",
-    "Experiment 001 was supposed to be perfectly normal.",
-    "But then, a scientist accidentally spilled a mysterious chemical...",
-    "Something strange began to happen. The lemon opened its eyes.",
-    "ALERT! EXPERIMENT 001 IS ALIVE!",
-    "I repeat, ALERT! everyone please stay on guard. we have an escaped experiment!"
-  ];
+  "Somewhere inside a top-secret laboratory, there was an ordinary lemon...",
+  "Experiment 001 was supposed to be perfectly normal."
+];
 
   let sceneNumber = 0;
   let skipped = false;
@@ -1178,7 +1174,7 @@ const oopsTime =
   (performance.now() - scientistEntranceTime) / 1000;
 
 if (cutsceneActive && scientist.visible &&
-    oopsTime >= 10.8 && !oopsPlayed) {
+    oopsTime >= 11.8 && !oopsPlayed) {
 
   oopsPlayed = true;
 
