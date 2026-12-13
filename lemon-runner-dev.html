@@ -1362,6 +1362,30 @@ if (cutsceneActive && scientist.visible &&
   }
 
 }
+
+      // Return the lemon body to yellow
+
+if (cutsceneActive && scientist.visible &&
+    mutationTime >= 8) {
+
+  const fade = Math.min(1, (mutationTime - 8) / 2);
+
+  ordinaryLemon.children.slice(0, 4).forEach((part, i) => {
+
+    part.material.color.setHex(0x88ff22);
+
+    part.material.color.lerp(
+      lemon.children[i].material.color,
+      fade
+    );
+
+    part.material.emissiveIntensity *= 1 - fade;
+
+  });
+
+  mutationGlow.intensity *= 1 - fade;
+
+}
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
 
