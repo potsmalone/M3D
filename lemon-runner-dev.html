@@ -889,6 +889,20 @@ window.closeDoor = function() {
   doorOpen = false;
 };
     renderer.setAnimationLoop(() => {
+      // Animate test tube bubbles
+tubeBubbles.forEach(bubble => {
+
+  bubble.position.y += 0.006;
+
+  if (bubble.position.y > 0.08) {
+    bubble.position.y = -0.28;
+  }
+
+});
+
+// Pulsing chemical glow
+tubeGlow.intensity =
+  2 + Math.sin(Date.now() * 0.005) * 0.7;
       // Scientist entrance animation
 if (scientistWalking) {
 
