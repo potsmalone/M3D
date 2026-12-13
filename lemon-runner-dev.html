@@ -1063,6 +1063,30 @@ function playMutationSound() {
 }
 
 let mutationSoundPlayed = false;
+    // Emergency siren sound
+
+let sirenSound = null;
+
+function startSiren() {
+
+  if (!lemonAudio || sirenSound) return;
+
+  sirenSound = lemonAudio.createOscillator();
+
+  const volume = lemonAudio.createGain();
+
+  sirenSound.type = "triangle";
+
+  sirenSound.frequency.value = 600;
+
+  volume.gain.value = 0.04;
+
+  sirenSound.connect(volume);
+  volume.connect(lemonAudio.destination);
+
+  sirenSound.start();
+
+}
 function sayOops() {
 
   const scientistVoice = new Audio("sounds/oops.m4a");
