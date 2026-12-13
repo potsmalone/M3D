@@ -1,7 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lemon Runner</title>
@@ -493,10 +493,16 @@ const scientistLeftArm =
 const scientistRightArm =
   scientistPart(0.23, 0.7, 0.25, 0.55, 1.3, 0, 0xffffff);
 
-// Hands
-scientistPart(0.23, 0.2, 0.25, -0.55, 0.85, 0, 0xffcc99);
-scientistPart(0.23, 0.2, 0.25, 0.55, 0.85, 0, 0xffcc99);
 
+// Hands
+const scientistLeftHand =
+  scientistPart(0.23, 0.2, 0.25, -0.55, 0.85, 0, 0xffcc99);
+
+const scientistRightHand =
+  scientistPart(0.23, 0.2, 0.25, 0.55, 0.85, 0, 0xffcc99);
+
+scientistLeftArm.attach(scientistLeftHand);
+scientistRightArm.attach(scientistRightHand);
 // Legs
 const scientistLeftLeg =
   scientistPart(0.3, 0.7, 0.3, -0.2, 0.45, 0, 0x444466);
@@ -504,10 +510,79 @@ const scientistLeftLeg =
 const scientistRightLeg =
   scientistPart(0.3, 0.7, 0.3, 0.2, 0.45, 0, 0x444466);
 
-// Shoes
-scientistPart(0.32, 0.15, 0.45, -0.2, 0.075, 0.08, 0x111122);
-scientistPart(0.32, 0.15, 0.45, 0.2, 0.075, 0.08, 0x111122);
 
+// Shoes
+const scientistLeftShoe =
+  scientistPart(0.32, 0.15, 0.45, -0.2, 0.075, 0.08, 0x111122);
+
+const scientistRightShoe =
+  scientistPart(0.32, 0.15, 0.45, 0.2, 0.075, 0.08, 0x111122);
+
+scientistLeftLeg.attach(scientistLeftShoe);
+scientistRightLeg.attach(scientistRightShoe);
+// Mysterious chemical test tube
+const testTube = new THREE.Group();
+
+// Glass container
+const tubeGlass = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.14, 0.14, 0.65, 8),
+  new THREE.MeshPhysicalMaterial({
+    color: 0xccffff,
+    transparent: true,
+    opacity: 0.25,
+    depthWrite: false
+  })
+);
+
+testTube.add(tubeGlass);
+
+// Glowing green chemical
+const tubeLiquid = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.11, 0.11, 0.4, 8),
+  new THREE.MeshStandardMaterial({
+    color: 0x00ff44,
+    emissive: 0x00ff44,
+    emissiveIntensity: 2
+  })
+);
+
+tubeLiquid.position.y = -0.1;
+testTube.add(tubeLiquid);
+
+// Chemical glow
+const tubeGlow = new THREE.PointLight(
+  0x00ff44, 2, 2
+);
+
+testTube.add(tubeGlow);
+
+// Attach tube to scientist's hand
+scientistRightHand.add(testTube);
+
+testTube.position.set(0, 0.35, 0.5);
+testTube.scale.set(1.5, 1.5, 1.5);
+
+// Test tube bubbles
+const tubeBubbles = [];
+
+for (let i = 0; i < 8; i++) {
+
+  const bubble = new THREE.Mesh(
+    new THREE.BoxGeometry(0.04, 0.04, 0.04),
+    new THREE.MeshBasicMaterial({
+      color: 0xccff99
+    })
+  );
+
+  bubble.position.set(
+    (Math.random() - 0.5) * 0.12,
+    -0.28 + Math.random() * 0.35,
+    (Math.random() - 0.5) * 0.12
+  );
+
+  testTube.add(bubble);
+  tubeBubbles.push(bubble);
+}
 // Place scientist beside the table
 scientist.position.set(-2, -1.6, -3);
 
@@ -550,13 +625,13 @@ labBlock(3.4, 4.8, 0.4, 0, 0.8, -11, 0x080811);
 // Sliding door panels
 const leftDoor = labBlock(
   1.5, 4.3, 0.4,
-  -0.8, 0.7, -8.2,
+  -0.8, 0.7, -9.6,
   0x181828
 );
 
 const rightDoor = labBlock(
   1.5, 4.3, 0.4,
-  0.8, 0.7, -8.2,
+  0.8, 0.7, -9.6,
   0x181828
 );
     // Custom door artwork
@@ -749,9 +824,15 @@ lemon.visible = false;
 
 ordinaryLemon.visible = true;
 scientist.visible = true;
-camera.position.set(0, 3, 9);
+  scientist.position.set(0, -1.6, -10);
+scientist.rotation.y = 0;
 
-camera.lookAt(ordinaryLemon.position);
+scientistWalking = true;
+scientistEntranceTime = performance.now();
+
+doorOpen = true;
+camera.position.set(5, 3, 6);
+camera.lookAt(0, 0, -6);
 document.getElementById("skipButton").style.display = "block";
   const messages = [
     "Somewhere inside a top-secret laboratory, there was an ordinary lemon...",
@@ -768,6 +849,8 @@ document.getElementById("skipButton").style.display = "block";
 document.getElementById("skipButton").onclick = () => {
 
   skipped = true;
+  scientistWalking = false;
+doorOpen = false;
 scientist.visible = false;
   document.getElementById("skipButton").style.display = "none";
 
@@ -811,7 +894,8 @@ if (skipped) {
 
 });
 let doorOpen = false;
-
+let scientistWalking = false;
+let scientistEntranceTime = 0;
 window.testDoor = function() {
   doorOpen = true;
 };
@@ -820,8 +904,72 @@ window.closeDoor = function() {
   doorOpen = false;
 };
     renderer.setAnimationLoop(() => {
+      // Animate test tube bubbles
+tubeBubbles.forEach(bubble => {
+
+  bubble.position.y += 0.006;
+
+  if (bubble.position.y > 0.08) {
+    bubble.position.y = -0.28;
+  }
+
+});
+
+// Pulsing chemical glow
+tubeGlow.intensity =
+  2 + Math.sin(Date.now() * 0.005) * 0.7;
+      // Scientist entrance animation
+if (scientistWalking) {
+
+  const elapsed =
+    (performance.now() - scientistEntranceTime) / 1000;
+
+  if (elapsed > 1.5 && elapsed < 8) {
+
+    scientist.position.z = Math.min(
+      -4,
+      -10 + (elapsed - 1.5) * 1.5
+    );
+// Walk beside the examination table
+if (elapsed > 5.5) {
+
+  const sideProgress = Math.min(
+    1, (elapsed - 5.5) / 2.5
+  );
+
+  scientist.position.x = -2.2 * sideProgress;
+
+  scientist.rotation.y = -Math.PI / 2;
+
+}
+    const swing = Math.sin(elapsed * 8) * 0.4;
+
+    scientistLeftArm.rotation.x = swing;
+    scientistRightArm.rotation.x = -swing;
+
+    scientistLeftLeg.rotation.x = -swing;
+    scientistRightLeg.rotation.x = swing;
+
+    if (scientist.position.z > -7) {
+      doorOpen = false;
+    }
+
+  }
+if (elapsed >= 8) {
+
+  scientist.rotation.y = Math.PI / 2;
+
+    scientistWalking = false;
+
+    scientistLeftArm.rotation.x = 0;
+    scientistRightArm.rotation.x = 0;
+    scientistLeftLeg.rotation.x = 0;
+    scientistRightLeg.rotation.x = 0;
+
+  }
+}
       // Smooth sliding door animation
-const doorTarget = doorOpen ? 2.4 : 0.8;
+const doorTarget = doorOpen ? 2.6 : 0.8;
 
 leftDoor.position.x +=
   (-doorTarget - leftDoor.position.x) * 0.04;
@@ -829,18 +977,28 @@ leftDoor.position.x +=
 rightDoor.position.x +=
   (doorTarget - rightDoor.position.x) * 0.04;
 // Cinematic camera movement
-
 if (cutsceneActive) {
 
-  camera.position.z +=
-    (2 - camera.position.z) * 0.008;
+  if (scientistWalking) {
 
-  camera.position.y +=
-    (1.8 - camera.position.y) * 0.008;
+    camera.lookAt(0, 0, -6);
 
-  camera.lookAt(ordinaryLemon.position);
+  } else {
 
+    camera.position.x +=
+(-1.5 - camera.position.x) * 0.015;
+
+    camera.position.z +=
+      (2 - camera.position.z) * 0.015;
+
+    camera.position.y +=
+      (1.8 - camera.position.y) * 0.015;
+
+    camera.lookAt(ordinaryLemon.position);
+
+  }
 }
+
   lemon.rotation.y += 0.02;
   lemon.rotation.x = 0.1;
 
