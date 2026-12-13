@@ -565,8 +565,13 @@ labBlock(0.12, 4.8, 0.2, 1.7, 0.8, -8, 0x00ffff, true);
 labBlock(3.4, 0.12, 0.2, 0, 3.2, -8, 0x00ffff, true);
 
 // Red security lock
-labBlock(0.3, 0.3, 0.2, 1.3, 0.5, -7.9, 0xff2244, true);
+const doorLock = labBlock(
+  0.3, 0.3, 0.2,
+  1.3, 0.5, -7.9,
+  0xff2244, true
+);
 
+rightDoor.attach(doorLock);
 
 // Secret laboratory computers
 function createComputer(x, z) {
@@ -783,22 +788,24 @@ if (skipped) {
   playDialogue();
 
 });
+let doorOpen = false;
+
 window.testDoor = function() {
-
-  leftDoor.position.x = -2.4;
-
-  rightDoor.position.x = 2.4;
-
+  doorOpen = true;
 };
 
 window.closeDoor = function() {
-
-  leftDoor.position.x = -0.8;
-
-  rightDoor.position.x = 0.8;
-
+  doorOpen = false;
 };
     renderer.setAnimationLoop(() => {
+      // Smooth sliding door animation
+const doorTarget = doorOpen ? 2.4 : 0.8;
+
+leftDoor.position.x +=
+  (-doorTarget - leftDoor.position.x) * 0.04;
+
+rightDoor.position.x +=
+  (doorTarget - rightDoor.position.x) * 0.04;
 // Cinematic camera movement
 
 if (cutsceneActive) {
