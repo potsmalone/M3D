@@ -1436,14 +1436,14 @@ if (cutsceneActive && scientist.visible &&
   }
 
 }
-      // LESSON 26F - The Great Lemon Leap
+   // LESSON 26F - The Great Lemon Leap
 
 if (cutsceneActive && scientist.visible &&
     mutationTime >= 14) {
 
   const jumpTime = mutationTime - 14;
 
-  // Look down at his new legs
+  // Look down at his legs
   if (jumpTime < 1.5) {
 
     ordinaryLemon.rotation.x =
@@ -1451,51 +1451,35 @@ if (cutsceneActive && scientist.visible &&
 
   }
 
-  // Crouch before jumping
+  // Get ready to jump
   else if (jumpTime < 2.5) {
 
-    ordinaryLemon.rotation.x = 0;
-
-    const crouch = (jumpTime - 1.5) * 0.2;
-
-    ordinaryLemon.position.y -= crouch;
-
-    lemonLegs.forEach(leg => {
-      leg.scale.y = 1 - crouch;
-    });
+    ordinaryLemon.rotation.x = -0.15;
 
   }
 
-  // Jump off the table
+  // Jump toward the front of the laboratory
   else {
 
     const jump = Math.min(
       1, (jumpTime - 2.5) / 1.4
     );
 
-    ordinaryLemon.position.x =
-      0.9 + jump * 2.2;
+    ordinaryLemon.rotation.y = 0;
+
+    ordinaryLemon.position.x = 0.9;
+
+    ordinaryLemon.position.z =
+      -3 + jump * 2.5;
 
     ordinaryLemon.position.y =
-      1.59 - jump * 1.615 +
+      1.79 - jump * 1.815 +
       Math.sin(jump * Math.PI) * 1.2;
 
-    ordinaryLemon.rotation.x = 0;
+    ordinaryLemon.rotation.x =
+      -Math.sin(jump * Math.PI) * 0.2;
 
-    ordinaryLemon.rotation.z =
-      -Math.sin(jump * Math.PI) * 0.25;
-
-    // Stretch legs again
-    lemonLegs.forEach(leg => {
-      leg.scale.y = 1;
-    });
-
-    // Land on the floor
-    if (jump >= 1) {
-
-      ordinaryLemon.rotation.z = 0;
-
-    }
+    ordinaryLemon.rotation.z = 0;
 
   }
 
