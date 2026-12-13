@@ -1474,6 +1474,54 @@ if (cutsceneActive && scientist.visible &&
   });
 
 }
+// LESSON 26F - The Great Lemon Leap
+
+if (cutsceneActive && scientist.visible &&
+    mutationTime >= 14) {
+
+  const jumpTime = mutationTime - 14;
+
+  // Look down at his legs
+  if (jumpTime < 1.5) {
+
+    ordinaryLemon.rotation.x =
+      Math.sin(jumpTime / 1.5 * Math.PI) * 0.3;
+
+  }
+
+  // Prepare to jump
+  else if (jumpTime < 2.5) {
+
+    ordinaryLemon.rotation.x = -0.15;
+
+  }
+
+  // Jump off the front of the table
+  else {
+
+    const jump = Math.min(
+      1, (jumpTime - 2.5) / 1.4
+    );
+
+    ordinaryLemon.rotation.y = 0;
+
+    ordinaryLemon.position.x = 0;
+
+    ordinaryLemon.position.z =
+      -2.4 + jump * 2;
+
+    ordinaryLemon.position.y =
+      1.79 - jump * 1.815 +
+      Math.sin(jump * Math.PI) * 1.2;
+
+    ordinaryLemon.rotation.x =
+      -Math.sin(jump * Math.PI) * 0.2;
+
+    ordinaryLemon.rotation.z = 0;
+
+  }
+
+} 
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
 
