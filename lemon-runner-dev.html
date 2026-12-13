@@ -507,7 +507,46 @@ const scientistRightLeg =
 // Shoes
 scientistPart(0.32, 0.15, 0.45, -0.2, 0.075, 0.08, 0x111122);
 scientistPart(0.32, 0.15, 0.45, 0.2, 0.075, 0.08, 0x111122);
+// Mysterious chemical test tube
+const testTube = new THREE.Group();
 
+// Glass container
+const tubeGlass = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.14, 0.14, 0.65, 8),
+  new THREE.MeshPhysicalMaterial({
+    color: 0xccffff,
+    transparent: true,
+    opacity: 0.25,
+    depthWrite: false
+  })
+);
+
+testTube.add(tubeGlass);
+
+// Glowing green chemical
+const tubeLiquid = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.11, 0.11, 0.4, 8),
+  new THREE.MeshStandardMaterial({
+    color: 0x00ff44,
+    emissive: 0x00ff44,
+    emissiveIntensity: 2
+  })
+);
+
+tubeLiquid.position.y = -0.1;
+testTube.add(tubeLiquid);
+
+// Chemical glow
+const tubeGlow = new THREE.PointLight(
+  0x00ff44, 2, 2
+);
+
+testTube.add(tubeGlow);
+
+// Attach tube to scientist's hand
+scientistRightHand.add(testTube);
+
+testTube.position.set(0, 0.15, 0.25);
 // Place scientist beside the table
 scientist.position.set(-2, -1.6, -3);
 
