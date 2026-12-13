@@ -253,6 +253,32 @@ const mutationGlow = new THREE.PointLight(
 mutationGlow.position.set(0, 0.5, 0);
 
 ordinaryLemon.add(mutationGlow);
+    // LESSON 26B - Create lemon legs
+
+const lemonLegs = [];
+
+for (let i = 0; i < 2; i++) {
+
+  const leg = new THREE.Mesh(
+    new THREE.BoxGeometry(0.28, 0.7, 0.3),
+    new THREE.MeshStandardMaterial({
+      color: 0xffcc22
+    })
+  );
+
+  leg.position.set(
+    i === 0 ? -0.5 : 0.5,
+    -1.1,
+    0.1
+  );
+
+  leg.visible = false;
+
+  ordinaryLemon.add(leg);
+
+  lemonLegs.push(leg);
+
+}
 let cutsceneActive = false;
 // Laboratory floor
 const floor = new THREE.Mesh(
@@ -1239,6 +1265,50 @@ if (cutsceneActive && scientist.visible &&
   });
 
   mutationGlow.intensity = 5 + pulse * 5;
+
+}
+
+      // LESSON 26B - Grow legs
+
+if (cutsceneActive && scientist.visible &&
+    mutationTime >= 4) {
+
+  const legGrowth = Math.min(
+    1, (mutationTime - 4) / 2
+  );
+
+  // Stop shaking
+  ordinaryLemon.position.x = 0;
+  ordinaryLemon.rotation.z = 0;
+
+  ordinaryLemon.scale.set(0.9, 0.9, 0.9);
+
+  // Raise the body as the legs emerge
+  ordinaryLemon.position.y =
+    0.125 + 0.9 * (1.15 + legGrowth * 0.7);
+
+  lemonLegs.forEach((leg, i) => {
+
+    leg.visible = true;
+
+    leg.scale.y = Math.max(0.001, legGrowth);
+
+    leg.position.y =
+      -1.05 - legGrowth * 0.35;
+
+    // Reveal the feet
+    const foot = ordinaryLemon.children[9 + i];
+
+    foot.visible = true;
+
+    foot.scale.setScalar(
+      Math.max(0.001, legGrowth)
+    );
+
+    foot.position.y =
+      -1.05 - legGrowth * 0.6;
+
+  });
 
 }
       // Smooth sliding door animation
