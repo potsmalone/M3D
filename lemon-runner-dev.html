@@ -785,11 +785,11 @@ const ctx = screenCanvas.getContext("2d");
   ctx.fillStyle = "#00ffff";
   ctx.textAlign = "center";
 
-  ctx.fillText("TOP SECRET", 256, 65);
-  ctx.fillText("LEMON 001", 256, 140);
-  ctx.fillText("ALIVE!", 256, 215);
-  ctx.fillText("ESCAPED!", 256, 290);
-
+ ctx.fillText("TOP SECRET", 256, 65);
+ctx.fillText("LEMON 001", 256, 140);
+ctx.fillText("STATUS:", 256, 215);
+ctx.fillText("NORMAL", 256, 290);
+ 
   // Create sharp screen texture
   const screenTexture =
     new THREE.CanvasTexture(screenCanvas);
