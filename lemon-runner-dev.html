@@ -1031,7 +1031,38 @@ function playSplashSound() {
   sound.stop(now + 0.3);
 
 }
+function playMutationSound() {
 
+  if (!lemonAudio) return;
+
+  const sound = lemonAudio.createOscillator();
+  const volume = lemonAudio.createGain();
+  const now = lemonAudio.currentTime;
+
+  sound.type = "triangle";
+
+  sound.frequency.setValueAtTime(80, now);
+  sound.frequency.exponentialRampToValueAtTime(
+    1200, now + 4
+  );
+
+  volume.gain.setValueAtTime(0.001, now);
+  volume.gain.linearRampToValueAtTime(
+    0.08, now + 0.5
+  );
+  volume.gain.exponentialRampToValueAtTime(
+    0.001, now + 4
+  );
+
+  sound.connect(volume);
+  volume.connect(lemonAudio.destination);
+
+  sound.start(now);
+  sound.stop(now + 4);
+
+}
+
+let mutationSoundPlayed = false;
 function sayOops() {
 
   const scientistVoice = new Audio("sounds/oops.m4a");
@@ -1522,6 +1553,17 @@ if (cutsceneActive && scientist.visible &&
   }
 
 } 
+
+      // LESSON 26G - Mutation sound
+
+if (cutsceneActive && scientist.visible &&
+    mutationTime >= 0 && !mutationSoundPlayed) {
+
+  mutationSoundPlayed = true;
+
+  playMutationSound();
+
+}
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
 
