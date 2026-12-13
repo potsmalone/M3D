@@ -1172,6 +1172,23 @@ if (cutsceneActive && scientist.visible &&
   chemicalPuddle.visible = false;
 
 }
+      // LESSON 25D - SCIENTIST DIALOGUE
+
+const oopsTime =
+  (performance.now() - scientistEntranceTime) / 1000;
+
+if (cutsceneActive && scientist.visible &&
+    oopsTime >= 10.8 && !oopsPlayed) {
+
+  oopsPlayed = true;
+
+  playSplashSound();
+  sayOops();
+
+  document.getElementById("dialogue").textContent =
+    "Scientist: Oops!";
+
+}
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
 
