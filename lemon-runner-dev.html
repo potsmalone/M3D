@@ -1296,17 +1296,7 @@ if (cutsceneActive && scientist.visible &&
     leg.position.y =
       -1.05 - legGrowth * 0.35;
 
-    // Reveal the feet
-    const foot = ordinaryLemon.children[9 + i];
-
-    foot.visible = true;
-
-    foot.scale.setScalar(
-      Math.max(0.001, legGrowth)
-    );
-
-    foot.position.y =
-      -1.05 - legGrowth * 0.6;
+  
 
   });
 
