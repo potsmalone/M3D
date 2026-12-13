@@ -630,6 +630,7 @@ document.getElementById("Start").addEventListener("click", () => {
 
   const dialogue = document.getElementById("dialogue");
   dialogue.style.display = "block";
+  document.getElementById("skipButton").style.display = "block";
   experimentTable.visible = true;
   cutsceneActive = true;
 
@@ -651,8 +652,20 @@ document.getElementById("skipButton").style.display = "block";
   ];
 
   let sceneNumber = 0;
+  let skipped = false;
+
+document.getElementById("skipButton").onclick = () => {
+
+  skipped = true;
+
+  document.getElementById("skipButton").style.display = "none";
+
+  dialogue.textContent = "LEVEL 01: ESCAPE THE LABORATORY";
+
+};
 
   function playDialogue() {
+    if (skipped) return;
 
     dialogue.textContent = "";
 
@@ -660,7 +673,10 @@ document.getElementById("skipButton").style.display = "block";
     const message = messages[sceneNumber];
 
     const typing = setInterval(() => {
-
+if (skipped) {
+  clearInterval(typing);
+  return;
+}
       dialogue.textContent += message[letter];
       letter++;
 
