@@ -783,7 +783,21 @@ if (skipped) {
   playDialogue();
 
 });
+window.testDoor = function() {
 
+  leftDoor.position.x = -2.4;
+
+  rightDoor.position.x = 2.4;
+
+};
+
+window.closeDoor = function() {
+
+  leftDoor.position.x = -0.8;
+
+  rightDoor.position.x = 0.8;
+
+};
     renderer.setAnimationLoop(() => {
 // Cinematic camera movement
 
