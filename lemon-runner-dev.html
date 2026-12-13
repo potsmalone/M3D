@@ -891,8 +891,8 @@ neonLight.position.set(3, 5, 4);
 scene.add(neonLight);
 // LESSON 30A - Emergency alarm lights
 
-const emergencyLight = new THREE.PointLight(
-  0xff0022, 0, 30
+const emergencyLight = new THREE.AmbientLight(
+  0xff0022, 0
 );
 
 emergencyLight.position.set(0, 5, -3);
@@ -1598,7 +1598,7 @@ if (cutsceneActive && scientist.visible &&
 }
       // LESSON 30B - Activate emergency lights
 
-emergencyLight.intensity = 100;
+emergencyLight.intensity = 4;
 
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
