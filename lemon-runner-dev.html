@@ -542,12 +542,22 @@ labBlock(24, 0.1, 0.1, 0, 0, -8.7, 0x00ffcc, true);
 labBlock(24, 0.1, 0.1, 0, 5, -8.7, 0x00ffcc, true);
 
 // Secret escape door
-labBlock(3.4, 4.8, 0.4, 0, 0.8, -8.5, 0x554477);
 
-// Door panels
-labBlock(1.5, 4.3, 0.4, -0.8, 0.7, -8.2, 0x181828);
-labBlock(1.5, 4.3, 0.4, 0.8, 0.7, -8.2, 0x181828);
+// Dark entrance behind the door
+labBlock(3.4, 4.8, 0.4, 0, 0.8, -11, 0x080811);
 
+// Sliding door panels
+const leftDoor = labBlock(
+  1.5, 4.3, 0.4,
+  -0.8, 0.7, -8.2,
+  0x181828
+);
+
+const rightDoor = labBlock(
+  1.5, 4.3, 0.4,
+  0.8, 0.7, -8.2,
+  0x181828
+);
 // Glowing door frame
 labBlock(0.12, 4.8, 0.2, -1.7, 0.8, -8, 0x00ffff, true);
 labBlock(0.12, 4.8, 0.2, 1.7, 0.8, -8, 0x00ffff, true);
