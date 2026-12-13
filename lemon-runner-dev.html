@@ -222,7 +222,13 @@ scene.add(lemon);
     // Ordinary lemon for the origin story
 
 const ordinaryLemon = lemon.clone();
+// LESSON 26A - Mutation materials
 
+ordinaryLemon.children.forEach(part => {
+
+  part.material = part.material.clone();
+
+});
 ordinaryLemon.children.forEach((part, i) => {
 
   if (i >= 4 && i <= 10) {
@@ -238,7 +244,15 @@ ordinaryLemon.position.set(0, 0.7, -3);
 ordinaryLemon.visible = false;
 
 scene.add(ordinaryLemon);
+// Radioactive mutation glow
 
+const mutationGlow = new THREE.PointLight(
+  0x00ff44, 0, 5
+);
+
+mutationGlow.position.set(0, 0.5, 0);
+
+ordinaryLemon.add(mutationGlow);
 let cutsceneActive = false;
 // Laboratory floor
 const floor = new THREE.Mesh(
@@ -1183,6 +1197,48 @@ if (cutsceneActive && scientist.visible &&
 
   document.getElementById("dialogue").textContent =
     "Scientist: Oops!";
+
+}
+      // LESSON 26A - THE MUTATION
+
+const mutationTime =
+  (performance.now() - scientistEntranceTime)
+  / 1000 - 13.8;
+
+if (cutsceneActive && scientist.visible &&
+    mutationTime >= 0) {
+
+  const progress = Math.min(1, mutationTime / 4);
+
+  const pulse =
+    (Math.sin(mutationTime * 5) + 1) / 2;
+
+  // Shake from side to side
+  ordinaryLemon.position.x =
+    Math.sin(mutationTime * 25) * 0.06;
+
+  // Wobble
+  ordinaryLemon.rotation.z =
+    Math.sin(mutationTime * 18) * 0.08;
+
+  // Gradually grow
+  const size =
+    0.5 + progress * 0.15 + pulse * 0.025;
+
+  ordinaryLemon.scale.set(size, size, size);
+
+  // Glowing green body
+  ordinaryLemon.children.slice(0, 4).forEach(part => {
+
+    part.material.emissive.setHex(0x00ff44);
+
+    part.material.emissiveIntensity =
+      0.3 + pulse * 1.2;
+
+  });
+
+  // Illuminate the surrounding table
+  mutationGlow.intensity = 2 + pulse * 3;
 
 }
       // Smooth sliding door animation
