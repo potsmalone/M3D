@@ -876,7 +876,17 @@ scientist.visible = true;
   scientist.position.set(0, -1.6, -10);
 scientist.rotation.y = 0;
 
-scientistWalking = true;
+  scientistWalking = true;
+  // Activate game audio
+const AudioClass =
+  window.AudioContext || window.webkitAudioContext;
+
+if (AudioClass) {
+  lemonAudio = new AudioClass();
+  lemonAudio.resume().catch(() => {});
+}
+
+oopsPlayed = false;
 scientistEntranceTime = performance.now();
 
 doorOpen = true;
@@ -942,6 +952,54 @@ if (skipped) {
   playDialogue();
 
 });
+    // LESSON 25D - SOUND EFFECTS
+
+let lemonAudio = null;
+let oopsPlayed = false;
+
+function playSplashSound() {
+
+  if (!lemonAudio) return;
+
+  const sound = lemonAudio.createOscillator();
+  const volume = lemonAudio.createGain();
+  const now = lemonAudio.currentTime;
+
+  sound.type = "triangle";
+
+  sound.frequency.setValueAtTime(650, now);
+  sound.frequency.exponentialRampToValueAtTime(
+    90, now + 0.3
+  );
+
+  volume.gain.setValueAtTime(0.12, now);
+  volume.gain.exponentialRampToValueAtTime(
+    0.001, now + 0.3
+  );
+
+  sound.connect(volume);
+  volume.connect(lemonAudio.destination);
+
+  sound.start(now);
+  sound.stop(now + 0.3);
+
+}
+
+function sayOops() {
+
+  if ("speechSynthesis" in window) {
+
+    const voice = new SpeechSynthesisUtterance("Oops!");
+
+    voice.pitch = 1.4;
+    voice.rate = 1.1;
+    voice.volume = 0.8;
+
+    window.speechSynthesis.speak(voice);
+
+  }
+
+}
 let doorOpen = false;
 let scientistWalking = false;
 let scientistEntranceTime = 0;
