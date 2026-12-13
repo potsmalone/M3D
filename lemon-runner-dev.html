@@ -583,6 +583,55 @@ for (let i = 0; i < 8; i++) {
   testTube.add(bubble);
   tubeBubbles.push(bubble);
 }
+    // LESSON 25C - CHEMICAL SPILL
+
+const splashDroplets = [];
+
+for (let i = 0; i < 40; i++) {
+
+  const droplet = new THREE.Mesh(
+    new THREE.BoxGeometry(0.09, 0.09, 0.09),
+    new THREE.MeshStandardMaterial({
+      color: 0x00ff44,
+      emissive: 0x00ff44,
+      emissiveIntensity: 3
+    })
+  );
+
+  droplet.visible = false;
+  scene.add(droplet);
+  splashDroplets.push(droplet);
+
+}
+
+// Glowing pixelated puddle
+const chemicalPuddle = new THREE.Group();
+
+for (let i = 0; i < 35; i++) {
+
+  const patch = new THREE.Mesh(
+    new THREE.BoxGeometry(0.24, 0.015, 0.24),
+    new THREE.MeshStandardMaterial({
+      color: 0x00ff44,
+      emissive: 0x00ff44,
+      emissiveIntensity: 1.5
+    })
+  );
+
+  patch.position.set(
+    Math.round((Math.random() - 0.5) * 7) * 0.2,
+    0,
+    Math.round((Math.random() - 0.5) * 5) * 0.2
+  );
+
+  chemicalPuddle.add(patch);
+
+}
+
+chemicalPuddle.position.set(0, 0.14, 0);
+chemicalPuddle.visible = false;
+
+experimentTable.add(chemicalPuddle);
 // Place scientist beside the table
 scientist.position.set(-2, -1.6, -3);
 
@@ -1004,6 +1053,65 @@ if (cutsceneActive && scientist.visible && !scientistWalking) {
     scientist.position.y = -1.6;
 
   }
+
+}
+      // LESSON 25C - ANIMATE CHEMICAL SPILL
+
+const chemicalTime =
+  (performance.now() - scientistEntranceTime) / 1000;
+
+// Flying droplets
+splashDroplets.forEach((droplet, i) => {
+
+  const t = chemicalTime - 10.8 - i * 0.015;
+
+  if (cutsceneActive && scientist.visible &&
+      t >= 0 && t <= 1) {
+
+    droplet.visible = true;
+
+    const tubeOpening = testTube.localToWorld(
+      new THREE.Vector3(0, 0.325, 0)
+    );
+
+    droplet.position.lerpVectors(
+      tubeOpening,
+      ordinaryLemon.position,
+      t
+    );
+
+    droplet.position.y +=
+      Math.sin(t * Math.PI) * 0.6;
+
+    droplet.position.z +=
+      Math.sin(i * 7) * 0.3 * Math.sin(t * Math.PI);
+
+    droplet.rotation.x = t * 8;
+    droplet.rotation.z = t * 5;
+
+  } else {
+
+    droplet.visible = false;
+
+  }
+
+});
+
+// Spreading puddle
+if (cutsceneActive && scientist.visible &&
+    chemicalTime >= 11.8) {
+
+  chemicalPuddle.visible = true;
+
+  const spread = Math.min(
+    1, 0.05 + (chemicalTime - 11.8) * 0.5
+  );
+
+  chemicalPuddle.scale.set(spread, 1, spread);
+
+} else {
+
+  chemicalPuddle.visible = false;
 
 }
       // Smooth sliding door animation
