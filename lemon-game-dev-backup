@@ -19,6 +19,127 @@
     h1 {
        font-family: 'Pixelify Sans';
     }
+    
+body {
+  overflow: hidden;
+}
+
+#world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+h1, p {
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  font-size: clamp(36px, 6vw, 70px);
+  margin: 20px 0 0;
+  text-shadow: 0 0 20px #ffaa00;
+}
+
+p {
+  font-size: 22px;
+  margin: 5px;
+}
+#Start {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+
+  background: #ff00ff;
+  color: #00ffff;
+  border: 3px solid #ff00ff;
+  border-radius: 8px;
+
+  font-family: 'Pixelify Sans', sans-serif;
+  font-size: 32px;
+  padding: 15px 40px;
+  cursor: pointer;
+
+  animation: lemonPulse 2s infinite;
+}
+
+@keyframes lemonPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px #ff00ff;
+  }
+
+  50% {
+    box-shadow: 0 0 40px #ff00ff;
+  }
+}
+
+#Start:hover {
+  background: #00ffff;
+  border: 3px solid #00ffff;
+  color: #ff00ff;
+}
+  .pixelArrow {
+  display: inline-block;
+  width: 24px;
+  height: 40px;
+  background: #00ffff;
+  vertical-align: middle;
+
+  clip-path: polygon(
+    0 0,
+    33.33% 0,
+    33.33% 20%,
+    66.67% 20%,
+    66.67% 40%,
+    100% 40%,
+    100% 60%,
+    66.67% 60%,
+    66.67% 80%,
+    33.33% 80%,
+    33.33% 100%,
+    0 100%
+  );
+}  
+    #dialogue {
+  display: none;
+  position: fixed;
+  bottom: 40px;
+  left: 10%;
+  right: 10%;
+  z-index: 20;
+
+  background: #111122;
+  color: #ffffff;
+  border: 3px solid #00ffff;
+  box-shadow: 0 0 20px #00ffff;
+
+  padding: 20px;
+  font-size: 26px;
+}
+    #skipButton {
+  display: none;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 30;
+
+  background: #111122;
+  color: #00ffff;
+  border: 3px solid #ff00ff;
+  box-shadow: 0 0 15px #ff00ff;
+
+  font-family: 'Pixelify Sans', sans-serif;
+  font-size: 24px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+#skipButton:hover {
+  background: #ff00ff;
+  color: #00ffff;
+}
   </style>
 </head>
 
@@ -26,23 +147,30 @@
 
   <h1>LEMON RUNNER</h1>
   <p>when life gives you lemons... RUN.</p>
+
+
 <div id="world"></div>
+  <button id="Start">
+    <span class="pixelArrow"></span> Start</button>
+  <button id="skipButton">SKIP>> </button>
+  <div id="dialogue">
+  Somewhere inside a top-secret laboratory,
+  there was an ordinary lemon...
+</div>
   <script type="module">
   import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
   const scene = new THREE.Scene();
 
   const camera = new THREE.PerspectiveCamera(
-    75, window.innerWidth / 400, 0.1, 1000
+   75, window.innerWidth / window.innerHeight, 0.1, 1000
   );
 
   const renderer = new THREE.WebGLRenderer({
     antialias: true,
     alpha: true
   });
-
-  renderer.setSize(window.innerWidth, 400);
-
+renderer.setSize(window.innerWidth, window.innerHeight);
   document.getElementById("world").appendChild(
     renderer.domElement
   );
@@ -91,6 +219,27 @@ addBlock(0.2, 0.3, 0.2, 0, 1.25, 0, 0x379d43);
 addBlock(0.7, 0.22, 0.35, 0.3, 1.45, 0, 0x55ed69);
 
 scene.add(lemon);
+    // Ordinary lemon for the origin story
+
+const ordinaryLemon = lemon.clone();
+
+ordinaryLemon.children.forEach((part, i) => {
+
+  if (i >= 4 && i <= 10) {
+    part.visible = false;
+  }
+
+});
+
+ordinaryLemon.scale.set(0.5, 0.5, 0.5);
+
+ordinaryLemon.position.set(0, 0.7, -3);
+
+ordinaryLemon.visible = false;
+
+scene.add(ordinaryLemon);
+
+let cutsceneActive = false;
 // Laboratory floor
 const floor = new THREE.Mesh(
   new THREE.PlaneGeometry(30, 30),
@@ -262,9 +411,114 @@ function labBlock(w, h, d, x, y, z, color, glow = false) {
 
   return block;
 }
+// Experiment 001 examination table
 
+const experimentTable = new THREE.Group();
+
+function tablePart(w, h, d, x, y, z, color, glow = false) {
+
+  const part = labBlock(
+    w, h, d, x, y, z, color, glow
+  );
+
+  experimentTable.add(part);
+
+  return part;
+}
+
+// Table surface
+tablePart(3.5, 0.25, 2, 0, 0, 0, 0x554477);
+
+// Glowing edges
+tablePart(3.5, 0.08, 0.08, 0, 0, 1, 0xff00ff, true);
+tablePart(3.5, 0.08, 0.08, 0, 0, -1, 0x00ffff, true);
+
+// Table legs
+tablePart(0.3, 1.5, 0.3, -1.4, -0.8, 0.7, 0x443366);
+tablePart(0.3, 1.5, 0.3, 1.4, -0.8, 0.7, 0x443366);
+tablePart(0.3, 1.5, 0.3, -1.4, -0.8, -0.7, 0x443366);
+tablePart(0.3, 1.5, 0.3, 1.4, -0.8, -0.7, 0x443366);
+
+experimentTable.position.set(0, 0, -3);
+
+scene.add(experimentTable);
+
+experimentTable.visible = false;
+    // SCIENTIST 001
+
+const scientist = new THREE.Group();
+
+function scientistPart(w, h, d, x, y, z, color) {
+
+  const part = new THREE.Mesh(
+    new THREE.BoxGeometry(w, h, d),
+    new THREE.MeshStandardMaterial({
+      color: color
+    })
+  );
+
+  part.position.set(x, y, z);
+
+  scientist.add(part);
+
+  return part;
+}
+
+// White laboratory coat
+scientistPart(0.8, 0.9, 0.45, 0, 1.25, 0, 0xffffff);
+
+// Head
+scientistPart(0.65, 0.65, 0.6, 0, 2.05, 0, 0xffcc99);
+
+// Crazy scientist hair
+scientistPart(0.75, 0.2, 0.65, 0, 2.4, 0, 0xbbbbcc);
+scientistPart(0.2, 0.3, 0.4, -0.25, 2.55, 0, 0xbbbbcc);
+scientistPart(0.2, 0.4, 0.4, 0.15, 2.6, 0, 0xbbbbcc);
+
+// Cyan safety goggles
+scientistPart(0.28, 0.2, 0.1, -0.17, 2.1, 0.34, 0x00ffff);
+scientistPart(0.28, 0.2, 0.1, 0.17, 2.1, 0.34, 0x00ffff);
+
+// Eyes
+scientistPart(0.07, 0.1, 0.04, -0.17, 2.1, 0.41, 0x111122);
+scientistPart(0.07, 0.1, 0.04, 0.17, 2.1, 0.41, 0x111122);
+
+// Mouth
+scientistPart(0.18, 0.05, 0.04, 0, 1.85, 0.32, 0x663333);
+
+// Arms
+const scientistLeftArm =
+  scientistPart(0.23, 0.7, 0.25, -0.55, 1.3, 0, 0xffffff);
+
+const scientistRightArm =
+  scientistPart(0.23, 0.7, 0.25, 0.55, 1.3, 0, 0xffffff);
+
+// Hands
+scientistPart(0.23, 0.2, 0.25, -0.55, 0.85, 0, 0xffcc99);
+scientistPart(0.23, 0.2, 0.25, 0.55, 0.85, 0, 0xffcc99);
+
+// Legs
+const scientistLeftLeg =
+  scientistPart(0.3, 0.7, 0.3, -0.2, 0.45, 0, 0x444466);
+
+const scientistRightLeg =
+  scientistPart(0.3, 0.7, 0.3, 0.2, 0.45, 0, 0x444466);
+
+// Shoes
+scientistPart(0.32, 0.15, 0.45, -0.2, 0.075, 0.08, 0x111122);
+scientistPart(0.32, 0.15, 0.45, 0.2, 0.075, 0.08, 0x111122);
+
+// Place scientist beside the table
+scientist.position.set(-2, -1.6, -3);
+
+scene.add(scientist);
+
+scientist.visible = false;
 // Back wall
-labBlock(24, 8, 0.4, 0, 2.4, -9, 0x211536);
+// Back wall with doorway
+labBlock(10.3, 8, 0.4, -6.85, 2.4, -9, 0x211536);
+labBlock(10.3, 8, 0.4, 6.85, 2.4, -9, 0x211536);
+labBlock(3.4, 3.2, 0.4, 0, 4.8, -9, 0x211536);
 
 // Left wall
 labBlock(0.4, 8, 18, -12, 2.4, 0, 0x211536);
@@ -274,7 +528,7 @@ labBlock(0.4, 8, 18, 12, 2.4, 0, 0x211536);
 
 // Neon wall decorations
 for (let i = -10; i <= 10; i += 2) {
-
+ if (i === 0) continue;
   labBlock(
     0.08, 7, 0.1,
     i, 2.4, -8.7,
@@ -284,24 +538,62 @@ for (let i = -10; i <= 10; i += 2) {
 }
 
 // Horizontal neon strips
-labBlock(24, 0.1, 0.1, 0, 0, -8.7, 0x00ffcc, true);
+labBlock(10.3, 0.1, 0.1, -6.85, 0, -8.7, 0x00ffcc, true);
+labBlock(10.3, 0.1, 0.1, 6.85, 0, -8.7, 0x00ffcc, true);
 labBlock(24, 0.1, 0.1, 0, 5, -8.7, 0x00ffcc, true);
 
 // Secret escape door
-labBlock(3.4, 4.8, 0.4, 0, 0.8, -8.5, 0x554477);
 
-// Door panels
-labBlock(1.5, 4.3, 0.4, -0.8, 0.7, -8.2, 0x181828);
-labBlock(1.5, 4.3, 0.4, 0.8, 0.7, -8.2, 0x181828);
+// Dark entrance behind the door
+labBlock(3.4, 4.8, 0.4, 0, 0.8, -11, 0x080811);
 
+// Sliding door panels
+const leftDoor = labBlock(
+  1.5, 4.3, 0.4,
+  -0.8, 0.7, -8.2,
+  0x181828
+);
+
+const rightDoor = labBlock(
+  1.5, 4.3, 0.4,
+  0.8, 0.7, -8.2,
+  0x181828
+);
+    // Custom door artwork
+const doorTextureLoader = new THREE.TextureLoader();
+
+function addDoorArtwork(door, filename) {
+  const texture = doorTextureLoader.load(filename);
+
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.magFilter = THREE.NearestFilter;
+
+  const artwork = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.5, 4.3),
+    new THREE.MeshBasicMaterial({
+      map: texture
+    })
+  );
+
+  artwork.position.z = 0.21;
+  door.add(artwork);
+}
+
+addDoorArtwork(leftDoor, "images/door-left.png");
+addDoorArtwork(rightDoor, "images/door-right.png");
 // Glowing door frame
 labBlock(0.12, 4.8, 0.2, -1.7, 0.8, -8, 0x00ffff, true);
 labBlock(0.12, 4.8, 0.2, 1.7, 0.8, -8, 0x00ffff, true);
 labBlock(3.4, 0.12, 0.2, 0, 3.2, -8, 0x00ffff, true);
 
 // Red security lock
-labBlock(0.3, 0.3, 0.2, 1.3, 0.5, -7.9, 0xff2244, true);
+const doorLock = labBlock(
+  0.3, 0.3, 0.2,
+  1.3, 0.5, -7.9,
+  0xff2244, true
+);
 
+rightDoor.attach(doorLock);
 
 // Secret laboratory computers
 function createComputer(x, z) {
@@ -318,7 +610,7 @@ function createComputer(x, z) {
   screenCanvas.width = 512;
   screenCanvas.height = 320;
 const ctx = screenCanvas.getContext("2d");
-  const ctx = screenCanvas.getContext("2d");
+ 
 
   // Hot pink background
   ctx.fillStyle = "#ff00ff";
@@ -425,9 +717,130 @@ scene.add(neonLight);
 
 camera.position.set(0, 2, 6);
 camera.lookAt(0, 0, 0);
-    
-  renderer.setAnimationLoop(() => {
+ 
+window.addEventListener("resize", () => {
 
+  camera.aspect =
+    window.innerWidth / window.innerHeight;
+
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+  );
+
+});
+ 
+
+document.getElementById("Start").addEventListener("click", () => {
+
+  document.getElementById("Start").style.display = "none";
+  document.querySelector("h1").style.display = "none";
+  document.querySelector("p").style.display = "none";
+
+  const dialogue = document.getElementById("dialogue");
+  dialogue.style.display = "block";
+  document.getElementById("skipButton").style.display = "block";
+  experimentTable.visible = true;
+  cutsceneActive = true;
+
+lemon.visible = false;
+
+ordinaryLemon.visible = true;
+scientist.visible = true;
+camera.position.set(0, 3, 9);
+
+camera.lookAt(ordinaryLemon.position);
+document.getElementById("skipButton").style.display = "block";
+  const messages = [
+    "Somewhere inside a top-secret laboratory, there was an ordinary lemon...",
+    "Experiment 001 was supposed to be perfectly normal.",
+    "But then, a scientist accidentally spilled a mysterious chemical...",
+    "Something strange began to happen. The lemon opened its eyes.",
+    "ALERT! EXPERIMENT 001 IS ALIVE!",
+    "I repeat, ALERT! everyone please stay on guard. we have an escaped experiment!"
+  ];
+
+  let sceneNumber = 0;
+  let skipped = false;
+
+document.getElementById("skipButton").onclick = () => {
+
+  skipped = true;
+scientist.visible = false;
+  document.getElementById("skipButton").style.display = "none";
+
+  dialogue.textContent = "LEVEL 01: ESCAPE THE LABORATORY";
+
+};
+
+  function playDialogue() {
+    if (skipped) return;
+
+    dialogue.textContent = "";
+
+    let letter = 0;
+    const message = messages[sceneNumber];
+
+    const typing = setInterval(() => {
+if (skipped) {
+  clearInterval(typing);
+  return;
+}
+      dialogue.textContent += message[letter];
+      letter++;
+
+      if (letter >= message.length) {
+
+        clearInterval(typing);
+
+        sceneNumber++;
+
+        if (sceneNumber < messages.length) {
+          setTimeout(playDialogue, 2500);
+        }
+
+      }
+
+    }, 45);
+
+  }
+
+  playDialogue();
+
+});
+let doorOpen = false;
+
+window.testDoor = function() {
+  doorOpen = true;
+};
+
+window.closeDoor = function() {
+  doorOpen = false;
+};
+    renderer.setAnimationLoop(() => {
+      // Smooth sliding door animation
+const doorTarget = doorOpen ? 2.4 : 0.8;
+
+leftDoor.position.x +=
+  (-doorTarget - leftDoor.position.x) * 0.04;
+
+rightDoor.position.x +=
+  (doorTarget - rightDoor.position.x) * 0.04;
+// Cinematic camera movement
+
+if (cutsceneActive) {
+
+  camera.position.z +=
+    (2 - camera.position.z) * 0.008;
+
+  camera.position.y +=
+    (1.8 - camera.position.y) * 0.008;
+
+  camera.lookAt(ordinaryLemon.position);
+
+}
   lemon.rotation.y += 0.02;
   lemon.rotation.x = 0.1;
 
@@ -461,6 +874,7 @@ lightning.forEach((bolt, i) => {
   for (let j = 0; j < positions.count; j++) {
 
     positions.setXYZ(
+      j,
       j * 0.25 * direction,
       Math.sin(j * 3 + time * 8 + i) * 0.2,
       Math.cos(j * 2 + time * 5) * 0.15
