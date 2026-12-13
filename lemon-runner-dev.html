@@ -685,7 +685,19 @@ document.getElementById("skipButton").style.display = "block";
 });
 
     renderer.setAnimationLoop(() => {
+// Cinematic camera movement
 
+if (cutsceneActive) {
+
+  camera.position.z +=
+    (2 - camera.position.z) * 0.008;
+
+  camera.position.y +=
+    (1.8 - camera.position.y) * 0.008;
+
+  camera.lookAt(ordinaryLemon.position);
+
+}
   lemon.rotation.y += 0.02;
   lemon.rotation.x = 0.1;
 
