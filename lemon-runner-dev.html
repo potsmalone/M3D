@@ -219,6 +219,27 @@ addBlock(0.2, 0.3, 0.2, 0, 1.25, 0, 0x379d43);
 addBlock(0.7, 0.22, 0.35, 0.3, 1.45, 0, 0x55ed69);
 
 scene.add(lemon);
+    // Ordinary lemon for the origin story
+
+const ordinaryLemon = lemon.clone();
+
+ordinaryLemon.children.forEach((part, i) => {
+
+  if (i >= 4 && i <= 10) {
+    part.visible = false;
+  }
+
+});
+
+ordinaryLemon.scale.set(0.5, 0.5, 0.5);
+
+ordinaryLemon.position.set(0, 0.7, -3);
+
+ordinaryLemon.visible = false;
+
+scene.add(ordinaryLemon);
+
+let cutsceneActive = false;
 // Laboratory floor
 const floor = new THREE.Mesh(
   new THREE.PlaneGeometry(30, 30),
