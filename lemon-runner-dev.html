@@ -559,6 +559,28 @@ const rightDoor = labBlock(
   0.8, 0.7, -8.2,
   0x181828
 );
+    // Custom door artwork
+const doorTextureLoader = new THREE.TextureLoader();
+
+function addDoorArtwork(door, filename) {
+  const texture = doorTextureLoader.load(filename);
+
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.magFilter = THREE.NearestFilter;
+
+  const artwork = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.5, 4.3),
+    new THREE.MeshBasicMaterial({
+      map: texture
+    })
+  );
+
+  artwork.position.z = 0.21;
+  door.add(artwork);
+}
+
+addDoorArtwork(leftDoor, "door-left.png");
+addDoorArtwork(rightDoor, "door-right.png");
 // Glowing door frame
 labBlock(0.12, 4.8, 0.2, -1.7, 0.8, -8, 0x00ffff, true);
 labBlock(0.12, 4.8, 0.2, 1.7, 0.8, -8, 0x00ffff, true);
