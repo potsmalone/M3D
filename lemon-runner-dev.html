@@ -1386,6 +1386,46 @@ if (cutsceneActive && scientist.visible &&
   mutationGlow.intensity *= 1 - fade;
 
 }
+      // LESSON 26E - First wobbly steps
+
+if (cutsceneActive && scientist.visible &&
+    mutationTime >= 11) {
+
+  const walkTime = Math.min(2, mutationTime - 11);
+
+  const swing = Math.sin(walkTime * Math.PI * 2);
+
+  // Move forward
+  ordinaryLemon.position.z = -3 + walkTime * 0.25;
+
+  // Wobble from side to side
+  ordinaryLemon.rotation.z = swing * 0.12;
+
+  // Move the legs in opposite directions
+  lemonLegs.forEach((leg, i) => {
+
+    const direction = i === 0 ? 1 : -1;
+
+    leg.rotation.x = swing * 0.45 * direction;
+
+  });
+
+  // Bounce slightly while walking
+  ordinaryLemon.position.y +=
+    Math.abs(swing) * 0.08;
+
+  // Stop walking
+  if (walkTime >= 2) {
+
+    ordinaryLemon.rotation.z = 0;
+
+    lemonLegs.forEach(leg => {
+      leg.rotation.x = 0;
+    });
+
+  }
+
+}
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
 
