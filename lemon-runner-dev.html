@@ -340,6 +340,25 @@ for (let i = 0; i < 2; i++) {
 
 }
 let cutsceneActive = false;
+    // LESSON 33 - Gameplay controls
+
+let gameplayActive = false;
+
+const keys = {};
+
+window.addEventListener("keydown", event => {
+  keys[event.code] = true;
+});
+
+window.addEventListener("keyup", event => {
+  keys[event.code] = false;
+});
+
+window.addEventListener("blur", () => {
+  Object.keys(keys).forEach(key => {
+    keys[key] = false;
+  });
+});
 // Laboratory floor
 const floor = new THREE.Mesh(
   new THREE.PlaneGeometry(30, 30),
