@@ -1692,7 +1692,7 @@ if (cutsceneActive && mutationTime >= 19) {
   warning.style.fontFamily = "'Pixelify Sans', sans-serif";
 
   startSiren();
-
+activateComputerWarning();
   if (sirenSound) {
     sirenSound.frequency.value =
       650 + Math.sin(Date.now() * 0.003) * 250;
