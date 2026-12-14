@@ -1645,8 +1645,9 @@ if (cutsceneActive && scientist.visible &&
 
 }
       // LESSON 30B - Activate emergency lights
-
-document.getElementById("emergencyGlow").style.display = "none";
+if (cutsceneActive && mutationTime >= 19) {
+  document.getElementById("emergencyGlow").style.display = "block";
+}
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
 
