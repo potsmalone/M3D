@@ -1696,7 +1696,9 @@ if (cutsceneActive && scientist.visible &&
   playMutationSound();
 
 }
-     // LESSON 31 - Containment breach
+
+
+// LESSON 31 - Containment breach
 
 if (cutsceneActive && mutationTime >= 19) {
 
@@ -1711,20 +1713,37 @@ if (cutsceneActive && mutationTime >= 19) {
   warning.style.fontFamily = "'Pixelify Sans', sans-serif";
 
   startSiren();
-activateComputerWarning();
-
-  }
+  activateComputerWarning();
 
 }
-      // LESSON 33B - Begin Level 1
 
-if (cutsceneActive && mutationTime >= 21) {
+// Animate the siren
+
+if (sirenSound) {
+  sirenSound.frequency.value =
+    650 + Math.sin(Date.now() * 0.003) * 250;
+}
+
+// LESSON 33B - Begin Level 1
+
+if (cutsceneActive && mutationTime >= 24) {
 
   cutsceneActive = false;
   gameplayActive = true;
 
+  if (sirenSound) {
+    sirenSound.stop();
+    sirenSound = null;
+  }
+
+  document.getElementById("emergencyGlow").style.display = "none";
+  emergencyLight.intensity = 0;
+
   document.getElementById("dialogue").style.display = "none";
   document.getElementById("skipButton").style.display = "none";
+
+}
+
 // Player movement
 
 if (gameplayActive) {
@@ -1749,29 +1768,27 @@ if (gameplayActive) {
     const swing = Math.sin(Date.now() * 0.012) * 0.4;
 
     lemonLegs.forEach((leg, i) => {
+
       const angle = swing * (i === 0 ? 1 : -1);
 
       leg.rotation.x = angle;
       leg.position.y = -1.05 - Math.cos(angle) * 0.35;
       leg.position.z = 0.1 - Math.sin(angle) * 0.35;
+
     });
 
   } else {
 
     lemonLegs.forEach(leg => {
+
       leg.rotation.x = 0;
       leg.position.y = -1.4;
       leg.position.z = 0.1;
+
     });
 
   }
 
-}
-}
-
-    if (sirenSound) {
-  sirenSound.frequency.value =
-    650 + Math.sin(Date.now() * 0.003) * 250;
 }
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
