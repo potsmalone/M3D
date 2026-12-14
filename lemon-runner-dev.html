@@ -891,7 +891,35 @@ computerScreens.push({
 
 createComputer(-4, 0);
 createComputer(4, 0);
+let computersAlerted = false;
 
+function activateComputerWarning() {
+
+  if (computersAlerted) return;
+
+  computersAlerted = true;
+
+  computerScreens.forEach(computer => {
+
+    const ctx = computer.ctx;
+
+    ctx.fillStyle = "#aa0000";
+    ctx.fillRect(0, 0, 512, 320);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 56px 'Pixelify Sans'";
+    ctx.textAlign = "center";
+
+    ctx.fillText("WARNING!", 256, 65);
+    ctx.fillText("CONTAINMENT", 256, 140);
+    ctx.fillText("BREACH!", 256, 215);
+    ctx.fillText("001 ESCAPED", 256, 290);
+
+    computer.texture.needsUpdate = true;
+
+  });
+
+}
 
     
 // Laboratory background
