@@ -1743,7 +1743,26 @@ if (cutsceneActive && mutationTime >= 24) {
   document.getElementById("skipButton").style.display = "none";
 
 }
+// LESSON 34A - Follow the player
 
+if (gameplayActive) {
+
+  camera.position.x +=
+    (ordinaryLemon.position.x - camera.position.x) * 0.08;
+
+  camera.position.y +=
+    (ordinaryLemon.position.y + 5 - camera.position.y) * 0.08;
+
+  camera.position.z +=
+    (ordinaryLemon.position.z + 7 - camera.position.z) * 0.08;
+
+  camera.lookAt(
+    ordinaryLemon.position.x,
+    ordinaryLemon.position.y,
+    ordinaryLemon.position.z
+  );
+
+}
 // Player movement
 
 if (gameplayActive) {
