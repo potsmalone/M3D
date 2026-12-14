@@ -820,6 +820,7 @@ const doorLock = labBlock(
 rightDoor.attach(doorLock);
 
 // Secret laboratory computers
+    const computerScreens = [];
 function createComputer(x, z) {
 
   // Computer desk
@@ -858,7 +859,10 @@ ctx.fillText("NORMAL", 256, 290);
   screenTexture.magFilter = THREE.NearestFilter;
   screenTexture.minFilter = THREE.NearestFilter;
   screenTexture.generateMipmaps = false;
-
+computerScreens.push({
+  ctx: ctx,
+  texture: screenTexture
+});
   const screen = new THREE.Mesh(
     new THREE.PlaneGeometry(2.2, 1.4),
     new THREE.MeshBasicMaterial({
