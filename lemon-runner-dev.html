@@ -1718,6 +1718,17 @@ activateComputerWarning();
   }
 
 }
+      // LESSON 33B - Begin Level 1
+
+if (cutsceneActive && mutationTime >= 21) {
+
+  cutsceneActive = false;
+  gameplayActive = true;
+
+  document.getElementById("dialogue").style.display = "none";
+  document.getElementById("skipButton").style.display = "none";
+
+}
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
 
