@@ -1063,12 +1063,57 @@ document.getElementById("skipButton").style.display = "block";
 document.getElementById("skipButton").onclick = () => {
 
   skipped = true;
+
+  cutsceneActive = false;
   scientistWalking = false;
-doorOpen = false;
-scientist.visible = false;
+  gameplayActive = true;
+  lemonPowersUnlocked = false;
+
+  doorOpen = false;
+
+  // Finish transforming the lemon
+  ordinaryLemon.visible = true;
+  ordinaryLemon.scale.set(0.9, 0.9, 0.9);
+  ordinaryLemon.position.set(0, -0.025, -0.4);
+  ordinaryLemon.rotation.set(0, 0, 0);
+
+  // Reveal the face
+  for (let i = 4; i <= 8; i++) {
+    ordinaryLemon.children[i].visible = true;
+    ordinaryLemon.children[i].scale.setScalar(1);
+  }
+
+  // Restore yellow body
+  ordinaryLemon.children.slice(0, 4).forEach((part, i) => {
+    part.material.color.copy(lemon.children[i].material.color);
+    part.material.emissiveIntensity = 0;
+  });
+
+  // Reveal the legs
+  lemonLegs.forEach(leg => {
+    leg.visible = true;
+    leg.scale.set(1, 1, 1);
+    leg.rotation.set(0, 0, 0);
+    leg.position.y = -1.4;
+    leg.position.z = 0.1;
+  });
+
+  mutationGlow.intensity = 0;
+
+  // Stop the emergency siren
+  if (sirenSound) {
+    sirenSound.stop();
+    sirenSound = null;
+  }
+
+  emergencyLight.intensity = 0;
+
+  document.getElementById("emergencyGlow").style.display = "none";
   document.getElementById("skipButton").style.display = "none";
 
-  dialogue.textContent = "LEVEL 01: ESCAPE THE LABORATORY";
+  dialogue.style.display = "none";
+
+  activateComputerWarning();
 
 };
 
