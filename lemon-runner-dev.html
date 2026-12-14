@@ -1645,9 +1645,27 @@ if (cutsceneActive && scientist.visible &&
   playMutationSound();
 
 }
-      // LESSON 30B - Activate emergency lights
+     // LESSON 31 - Containment breach
+
 if (cutsceneActive && mutationTime >= 19) {
+
   document.getElementById("emergencyGlow").style.display = "block";
+
+  const warning = document.getElementById("dialogue");
+
+  warning.textContent = "CONTAINMENT BREACH!";
+  warning.style.color = "#ff3333";
+  warning.style.borderColor = "#ff0000";
+  warning.style.boxShadow = "0 0 25px #ff0000";
+  warning.style.fontFamily = "'Pixelify Sans', sans-serif";
+
+  startSiren();
+
+  if (sirenSound) {
+    sirenSound.frequency.value =
+      650 + Math.sin(Date.now() * 0.003) * 250;
+  }
+
 }
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
