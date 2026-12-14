@@ -1827,6 +1827,48 @@ if (gameplayActive) {
   );
 
 }
+      // LESSON 36A - Collision detection
+
+function canMove(x, z) {
+
+  const radius = 1.1;
+
+  // Laboratory walls
+  if (x < -10.7 || x > 10.7) return false;
+  if (z > 7.7 || z < -7.7) return false;
+
+  // Solid laboratory objects
+  const obstacles = [
+
+    // Chemical tanks
+    [-3, -2, 0.8, 0.8],
+    [3, -2, 0.8, 0.8],
+    [-5, -5, 0.8, 0.8],
+    [5, -5, 0.8, 0.8],
+
+    // Computers
+    [-4, 0, 1.2, 0.5],
+    [4, 0, 1.2, 0.5],
+
+    // Examination table
+    [0, -3, 1.75, 1]
+
+  ];
+
+  for (const [ox, oz, width, depth] of obstacles) {
+
+    if (
+      Math.abs(x - ox) < width + radius &&
+      Math.abs(z - oz) < depth + radius
+    ) {
+      return false;
+    }
+
+  }
+
+  return true;
+
+}
 // Player movement
 
 if (gameplayActive) {
