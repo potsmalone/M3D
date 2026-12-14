@@ -1195,6 +1195,25 @@ function startSiren() {
   sirenSound.start();
 
 }
+    let announcementPlayed = false;
+
+function playEmergencyAnnouncement() {
+
+  if (announcementPlayed) return;
+
+  announcementPlayed = true;
+
+  const announcement = new SpeechSynthesisUtterance(
+    " Alert! We have an escaped experiment! Experiment 001 has breached containment! I repeat, Experiment 001 has breached containment!"
+  );
+
+  announcement.pitch = 0.7;
+  announcement.rate = 0.9;
+  announcement.volume = 0.8;
+
+  window.speechSynthesis.speak(announcement);
+
+}
 function sayOops() {
 
   const scientistVoice = new Audio("sounds/oops.m4a");
