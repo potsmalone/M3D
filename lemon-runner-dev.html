@@ -1727,7 +1727,48 @@ if (cutsceneActive && mutationTime >= 21) {
 
   document.getElementById("dialogue").style.display = "none";
   document.getElementById("skipButton").style.display = "none";
+// Player movement
 
+if (gameplayActive) {
+
+  const speed = 0.08;
+
+  let moveX = 0;
+  let moveZ = 0;
+
+  if (keys["KeyW"] || keys["ArrowUp"]) moveZ -= 1;
+  if (keys["KeyS"] || keys["ArrowDown"]) moveZ += 1;
+  if (keys["KeyA"] || keys["ArrowLeft"]) moveX -= 1;
+  if (keys["KeyD"] || keys["ArrowRight"]) moveX += 1;
+
+  ordinaryLemon.position.x += moveX * speed;
+  ordinaryLemon.position.z += moveZ * speed;
+
+  if (moveX !== 0 || moveZ !== 0) {
+
+    ordinaryLemon.rotation.y = Math.atan2(moveX, moveZ);
+
+    const swing = Math.sin(Date.now() * 0.012) * 0.4;
+
+    lemonLegs.forEach((leg, i) => {
+      const angle = swing * (i === 0 ? 1 : -1);
+
+      leg.rotation.x = angle;
+      leg.position.y = -1.05 - Math.cos(angle) * 0.35;
+      leg.position.z = 0.1 - Math.sin(angle) * 0.35;
+    });
+
+  } else {
+
+    lemonLegs.forEach(leg => {
+      leg.rotation.x = 0;
+      leg.position.y = -1.4;
+      leg.position.z = 0.1;
+    });
+
+  }
+
+}
 }
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
