@@ -1883,8 +1883,16 @@ if (gameplayActive) {
   if (keys["KeyA"] || keys["ArrowLeft"]) moveX -= 1;
   if (keys["KeyD"] || keys["ArrowRight"]) moveX += 1;
 
-  ordinaryLemon.position.x += moveX * speed;
-  ordinaryLemon.position.z += moveZ * speed;
+const nextX = ordinaryLemon.position.x + moveX * speed;
+const nextZ = ordinaryLemon.position.z + moveZ * speed;
+
+if (canMove(nextX, ordinaryLemon.position.z)) {
+  ordinaryLemon.position.x = nextX;
+}
+
+if (canMove(ordinaryLemon.position.x, nextZ)) {
+  ordinaryLemon.position.z = nextZ;
+}
 
   if (moveX !== 0 || moveZ !== 0) {
 
