@@ -1187,7 +1187,7 @@ function startSiren() {
 
   sirenSound.frequency.value = 600;
 
-  volume.gain.value = 0.04;
+  volume.gain.value = 0.015;
 
   sirenSound.connect(volume);
   volume.connect(lemonAudio.destination);
@@ -1712,9 +1712,7 @@ if (cutsceneActive && mutationTime >= 19) {
 
   startSiren();
 activateComputerWarning();
-  if (sirenSound) {
-    sirenSound.frequency.value =
-      650 + Math.sin(Date.now() * 0.003) * 250;
+
   }
 
 }
@@ -1769,6 +1767,11 @@ if (gameplayActive) {
   }
 
 }
+}
+
+    if (sirenSound) {
+  sirenSound.frequency.value =
+    650 + Math.sin(Date.now() * 0.003) * 250;
 }
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
