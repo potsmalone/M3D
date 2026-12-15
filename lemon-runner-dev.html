@@ -1869,6 +1869,36 @@ function canMove(x, z) {
   return true;
 
 }
+      // LESSON 37A - Scared scientist
+
+if (gameplayActive) {
+
+  scientist.visible = true;
+  scientistWalking = false;
+
+  scientist.position.set(-2.2, -1.6, -4);
+
+  // Face the lemon
+  scientist.rotation.y = Math.atan2(
+    ordinaryLemon.position.x - scientist.position.x,
+    ordinaryLemon.position.z - scientist.position.z
+  );
+
+  // Raise arms in panic
+  scientistLeftArm.rotation.z = -2.3;
+  scientistRightArm.rotation.z = 2.3;
+
+  scientistLeftArm.rotation.x = 0;
+  scientistRightArm.rotation.x = 0;
+
+  // Stand still
+  scientistLeftLeg.rotation.x = 0;
+  scientistRightLeg.rotation.x = 0;
+
+  // Hide the spilled test tube
+  testTube.visible = false;
+
+}
 // Player movement
 
 if (gameplayActive) {
