@@ -357,6 +357,11 @@ let cutsceneActive = false;
     // LESSON 33 - Gameplay controls
 
 let gameplayActive = false;
+    let jumpVelocity = 0;
+let isJumping = false;
+let spaceWasPressed = false;
+const gravity = 0.018;
+const groundHeight = -0.025;
 let lemonPowersUnlocked = false;
 const keys = {};
 
@@ -1938,6 +1943,35 @@ if (gameplayActive) {
 
   // Hide the spilled test tube
   testTube.visible = false;
+
+}
+      // LESSON 39 - Lemon Jump
+
+if (gameplayActive) {
+
+  if (keys["Space"] && !spaceWasPressed && !isJumping) {
+    jumpVelocity = 0.25;
+    isJumping = true;
+  }
+
+  spaceWasPressed = !!keys["Space"];
+
+  if (isJumping) {
+
+    ordinaryLemon.position.y += jumpVelocity;
+
+    jumpVelocity -= gravity;
+
+    if (ordinaryLemon.position.y <= groundHeight) {
+
+      ordinaryLemon.position.y = groundHeight;
+
+      jumpVelocity = 0;
+      isJumping = false;
+
+    }
+
+  }
 
 }
 // Player movement
