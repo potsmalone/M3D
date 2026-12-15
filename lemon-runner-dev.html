@@ -1880,8 +1880,17 @@ function canMove(x, z) {
   const radius = 1.1;
 
   // Laboratory walls
-  if (x < -10.7 || x > 10.7) return false;
-  if (z > 7.7 || z < -7.7) return false;
+ if (x < -10.7 || x > 10.7) return false;
+if (z > 7.7 || z < -32) return false;
+
+// Doorway and hallway collisions
+if (z < -7.7) {
+
+  if (Math.abs(x) > 0.6) return false;
+
+  if (!doorOpen && z > -10.5) return false;
+
+}
 
   // Solid laboratory objects
   const obstacles = [
