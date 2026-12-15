@@ -2066,7 +2066,32 @@ particles.forEach((particle, i) => {
 });
 
   renderer.render(scene, camera);
+// Floating scientist quotation
 
+const quote = document.getElementById("scientistQuote");
+
+if (gameplayActive && scientist.visible) {
+
+  const head = scientist.position.clone();
+
+  head.y += 3.2;
+
+  head.project(camera);
+
+  quote.style.left =
+    ((head.x + 1) / 2 * window.innerWidth) + "px";
+
+  quote.style.top =
+    ((1 - head.y) / 2 * window.innerHeight) + "px";
+
+  quote.style.display =
+    head.z > -1 && head.z < 1 ? "block" : "none";
+
+} else {
+
+  quote.style.display = "none";
+
+}
 });  
 </script>
 </body>
