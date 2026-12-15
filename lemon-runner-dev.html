@@ -1855,16 +1855,24 @@ if (cutsceneActive && mutationTime >= 24) {
 }
 // LESSON 34A - Follow the player
 
+
+// LESSON 34A - Follow the player
+
 if (gameplayActive) {
+
+  const inHallway = ordinaryLemon.position.z < -9;
+
+  const cameraHeight = inHallway ? 2.5 : 5;
+  const cameraDistance = inHallway ? 3 : 7;
 
   camera.position.x +=
     (ordinaryLemon.position.x - camera.position.x) * 0.08;
 
   camera.position.y +=
-    (ordinaryLemon.position.y + 5 - camera.position.y) * 0.08;
+    (ordinaryLemon.position.y + cameraHeight - camera.position.y) * 0.08;
 
   camera.position.z +=
-    (ordinaryLemon.position.z + 7 - camera.position.z) * 0.08;
+    (ordinaryLemon.position.z + cameraDistance - camera.position.z) * 0.08;
 
   camera.lookAt(
     ordinaryLemon.position.x,
