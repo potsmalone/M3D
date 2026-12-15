@@ -838,6 +838,33 @@ function addDoorArtwork(door, filename) {
 
 addDoorArtwork(leftDoor, "images/door-left.png");
 addDoorArtwork(rightDoor, "images/door-right.png");
+    // LESSON 38 - Escape hallway
+
+// Hallway floor
+labBlock(3.4, 0.2, 24, 0, -1.7, -21, 0x151525);
+
+// Left wall
+labBlock(0.4, 5, 24, -1.9, 0.9, -21, 0x211536);
+
+// Right wall
+labBlock(0.4, 5, 24, 1.9, 0.9, -21, 0x211536);
+
+// Ceiling
+labBlock(4, 0.3, 24, 0, 3.5, -21, 0x111122);
+
+// Neon hallway decorations
+for (let z = -11; z > -33; z -= 3) {
+
+  labBlock(0.1, 4, 0.15,
+    -1.65, 0.8, z, 0xff00ff, true);
+
+  labBlock(0.1, 4, 0.15,
+    1.65, 0.8, z, 0x00ffff, true);
+
+  labBlock(2.8, 0.1, 0.2,
+    0, 3.3, z, 0x00ffff, true);
+
+}
 // Glowing door frame
 labBlock(0.12, 4.8, 0.2, -1.7, 0.8, -8, 0x00ffff, true);
 labBlock(0.12, 4.8, 0.2, 1.7, 0.8, -8, 0x00ffff, true);
@@ -1914,7 +1941,17 @@ if (gameplayActive) {
 
 }
 // Player movement
+// Automatic escape doors
 
+if (gameplayActive) {
+
+  const nearDoor =
+    Math.abs(ordinaryLemon.position.x) < 1.5 &&
+    ordinaryLemon.position.z < -6;
+
+  doorOpen = nearDoor;
+
+}
 if (gameplayActive) {
 
   const speed = 0.08;
