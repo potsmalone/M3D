@@ -1897,9 +1897,18 @@ if (z > 7.7 || z < -32) return false;
 // Doorway and hallway collisions
 if (z < -7.7) {
 
-  if (Math.abs(x) > 0.6) return false;
+  // Narrow entrance
+  if (z > -10.8) {
 
-  if (!doorOpen && z > -10.5) return false;
+    if (Math.abs(x) > 0.6) return false;
+    if (!doorOpen) return false;
+
+  } else {
+
+    // Wide hallway
+    if (Math.abs(x) > 4) return false;
+
+  }
 
 }
 
