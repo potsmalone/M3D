@@ -353,6 +353,25 @@ for (let i = 0; i < 2; i++) {
   lemonLegs.push(leg);
 
 }
+    // Create lemon arms
+const lemonArms = [];
+
+for (const side of [-1, 1]) {
+
+  const arm = new THREE.Mesh(
+    new THREE.BoxGeometry(0.25, 0.75, 0.3),
+    new THREE.MeshStandardMaterial({
+      color: 0xffcc22
+    })
+  );
+
+  arm.position.set(side * 1.2, -0.3, 0);
+  arm.visible = false;
+
+  ordinaryLemon.add(arm);
+  lemonArms.push(arm);
+
+}
 let cutsceneActive = false;
     // LESSON 33 - Gameplay controls
 
@@ -2315,6 +2334,44 @@ if (gameplayActive && !robotCutsceneActive) {
     });
 
   }
+
+}
+      // LESSON 48D - Frightened lemon
+
+if (robotCutsceneActive) {
+
+  const t =
+    (performance.now() - robotCutsceneStart) / 1000;
+
+  // Face the approaching robots
+  ordinaryLemon.rotation.y = Math.PI;
+
+  // Tremble with fear
+  ordinaryLemon.rotation.z =
+    Math.sin(t * 18) * 0.04;
+
+  // Widen eyes
+  ordinaryLemon.children[4].scale.y = 1.4;
+  ordinaryLemon.children[5].scale.y = 1.4;
+
+  // Open mouth in surprise
+  ordinaryLemon.children[6].scale.set(0.6, 2.5, 1);
+
+  // Reveal arms
+  lemonArms.forEach(arm => {
+    arm.visible = true;
+  });
+
+  // Slowly raise right arm
+  const raise = Math.max(
+    0, Math.min(1, (t - 3) / 2)
+  );
+
+  lemonArms[1].rotation.x =
+    -Math.PI / 2 * raise;
+
+  lemonArms[1].position.z =
+    0.4 * raise;
 
 }
       // LESSON 48C - Cinematic camera
