@@ -358,6 +358,7 @@ let cutsceneActive = false;
 
 let gameplayActive = false;
     let robotCutsceneActive = false;
+    let laboratoryLocked = false;
 let robotCutscenePlayed = false;
 let robotCutsceneStart = 0;
     let jumpVelocity = 0;
@@ -2072,7 +2073,9 @@ if (gameplayActive) {
       // LESSON 36A - Collision detection
 
 function canMove(x, z) {
-
+if (laboratoryLocked && z > -10.8) {
+  return false;
+}
   const radius = 1.1;
 
   // Laboratory walls
@@ -2174,9 +2177,9 @@ if (gameplayActive) {
   testTube.visible = false;
 
 }
-      // LESSON 39 - Lemon Jump
+     // LESSON 39 - Lemon Jump
 
-if (gameplayActive) {
+if (gameplayActive && !robotCutsceneActive) {
 
   if (keys["Space"] && !spaceWasPressed && !isJumping) {
     jumpVelocity = 0.25;
@@ -2206,65 +2209,17 @@ if (gameplayActive) {
 // Player movement
 // Automatic escape doors
 
-if (gameplayActive) {
+if (gameplayActive || robotCutsceneActive) {
+
+  if (ordinaryLemon.position.z < -11.5) {
+    laboratoryLocked = true;
+  }
 
   const nearDoor =
     Math.abs(ordinaryLemon.position.x) < 1.5 &&
     ordinaryLemon.position.z < -6;
 
-  doorOpen = nearDoor;
-
-}
-if (gameplayActive) {
-
-  const speed = 0.08;
-
-  let moveX = 0;
-  let moveZ = 0;
-
-  if (keys["KeyW"] || keys["ArrowUp"]) moveZ -= 1;
-  if (keys["KeyS"] || keys["ArrowDown"]) moveZ += 1;
-  if (keys["KeyA"] || keys["ArrowLeft"]) moveX -= 1;
-  if (keys["KeyD"] || keys["ArrowRight"]) moveX += 1;
-
-const nextX = ordinaryLemon.position.x + moveX * speed;
-const nextZ = ordinaryLemon.position.z + moveZ * speed;
-
-if (canMove(nextX, ordinaryLemon.position.z)) {
-  ordinaryLemon.position.x = nextX;
-}
-
-if (canMove(ordinaryLemon.position.x, nextZ)) {
-  ordinaryLemon.position.z = nextZ;
-}
-
-  if (moveX !== 0 || moveZ !== 0) {
-
-    ordinaryLemon.rotation.y = Math.atan2(moveX, moveZ);
-
-    const swing = Math.sin(Date.now() * 0.012) * 0.4;
-
-    lemonLegs.forEach((leg, i) => {
-
-      const angle = swing * (i === 0 ? 1 : -1);
-
-      leg.rotation.x = angle;
-      leg.position.y = -1.05 - Math.cos(angle) * 0.35;
-      leg.position.z = 0.1 - Math.sin(angle) * 0.35;
-
-    });
-
-  } else {
-
-    lemonLegs.forEach(leg => {
-
-      leg.rotation.x = 0;
-      leg.position.y = -1.4;
-      leg.position.z = 0.1;
-
-    });
-
-  }
+  doorOpen = nearDoor && !laboratoryLocked;
 
 }
       // LESSON 45B - Glowing emergency alarms
@@ -2297,13 +2252,69 @@ if (
 
   // Disable player controls
   gameplayActive = false;
-
+ordinaryLemon.position.y = groundHeight;
+isJumping = false;
+jumpVelocity = 0;
   // Stop the lemon's walking animation
   lemonLegs.forEach(leg => {
     leg.rotation.x = 0;
     leg.position.y = -1.4;
     leg.position.z = 0.1;
   });
+
+}
+      // Player movement restored
+
+if (gameplayActive && !robotCutsceneActive) {
+
+  const speed = 0.08;
+
+  let moveX = 0;
+  let moveZ = 0;
+
+  if (keys["KeyW"] || keys["ArrowUp"]) moveZ -= 1;
+  if (keys["KeyS"] || keys["ArrowDown"]) moveZ += 1;
+  if (keys["KeyA"] || keys["ArrowLeft"]) moveX -= 1;
+  if (keys["KeyD"] || keys["ArrowRight"]) moveX += 1;
+
+  const nextX = ordinaryLemon.position.x + moveX * speed;
+  const nextZ = ordinaryLemon.position.z + moveZ * speed;
+
+  if (canMove(nextX, ordinaryLemon.position.z)) {
+    ordinaryLemon.position.x = nextX;
+  }
+
+  if (canMove(ordinaryLemon.position.x, nextZ)) {
+    ordinaryLemon.position.z = nextZ;
+  }
+
+  if (moveX !== 0 || moveZ !== 0) {
+
+    ordinaryLemon.rotation.y = Math.atan2(moveX, moveZ);
+
+    const swing = Math.sin(Date.now() * 0.012) * 0.4;
+
+    lemonLegs.forEach((leg, i) => {
+
+      const angle = swing * (i === 0 ? 1 : -1);
+
+      leg.rotation.x = angle;
+      leg.position.y = -1.05 - Math.cos(angle) * 0.35;
+      leg.position.z = 0.1 - Math.sin(angle) * 0.35;
+
+    });
+
+  } else {
+
+    lemonLegs.forEach(leg => {
+
+      leg.rotation.x = 0;
+      leg.position.y = -1.4;
+      leg.position.z = 0.1;
+
+    });
+
+  }
 
 }
 // LESSON 47A - Robot marching
