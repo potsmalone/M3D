@@ -2122,7 +2122,22 @@ if (z < -7.7) {
     }
 
   }
+// Robot collisions
 
+for (const enemy of robots) {
+
+  if (enemy.defeated) continue;
+
+  if (Math.hypot(
+    x - enemy.body.position.x,
+    z - enemy.body.position.z
+  ) < 1.9) {
+
+    return false;
+
+  }
+
+}
   return true;
 
 }
@@ -2265,6 +2280,75 @@ alarmLights.forEach((item, i) => {
     active ? 2 + pulse * 6 : 0;
 
 });
+// LESSON 47A - Robot marching
+
+if (gameplayActive && ordinaryLemon.position.z < -11) {
+
+  robots.forEach((enemy, i) => {
+
+    if (enemy.defeated) return;
+
+    const dx =
+      ordinaryLemon.position.x - enemy.body.position.x;
+
+    const dz =
+      ordinaryLemon.position.z - enemy.body.position.z;
+
+    const distance = Math.hypot(dx, dz);
+
+    enemy.body.rotation.y = Math.atan2(dx, dz);
+
+    if (distance > 3) {
+
+      const speed = 0.035;
+
+      const nextX =
+        enemy.body.position.x + dx / distance * speed;
+
+      const nextZ =
+        enemy.body.position.z + dz / distance * speed;
+
+      // Prevent robots walking through each other
+      const blocked = robots.some(other => {
+
+        if (other === enemy || other.defeated) return false;
+
+        return Math.hypot(
+          nextX - other.body.position.x,
+          nextZ - other.body.position.z
+        ) < 1.8;
+
+      });
+
+      if (!blocked) {
+
+        enemy.body.position.x = nextX;
+        enemy.body.position.z = nextZ;
+
+        const swing =
+          Math.sin(Date.now() * 0.008 + i) * 0.45;
+
+        enemy.leftLeg.rotation.x = swing;
+        enemy.rightLeg.rotation.x = -swing;
+
+        enemy.leftArm.rotation.x = -swing;
+        enemy.rightArm.rotation.x = swing;
+
+      }
+
+    } else {
+
+      enemy.leftLeg.rotation.x = 0;
+      enemy.rightLeg.rotation.x = 0;
+      enemy.leftArm.rotation.x = 0;
+      enemy.rightArm.rotation.x = 0;
+
+    }
+
+  });
+
+}
+      
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
 
