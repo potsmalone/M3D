@@ -395,6 +395,25 @@ for (let i = 0; i < 60; i++) {
 }
 
 let juiceTarget = null;
+    // LESSON 50A - Robot sparks
+
+const robotSparks = [];
+
+for (let i = 0; i < 40; i++) {
+
+  const spark = new THREE.Mesh(
+    new THREE.BoxGeometry(0.08, 0.08, 0.08),
+    new THREE.MeshBasicMaterial({
+      color: i % 2 === 0 ? 0x00ffff : 0xffff00
+    })
+  );
+
+  spark.visible = false;
+
+  scene.add(spark);
+  robotSparks.push(spark);
+
+}
 let cutsceneActive = false;
     // LESSON 33 - Gameplay controls
 
@@ -2455,6 +2474,75 @@ if (robotCutsceneActive) {
     }
 
   });
+
+}
+      // LESSON 50B - Robot malfunction
+
+if (robotCutsceneActive && juiceTarget) {
+
+  const t =
+    (performance.now() - robotCutsceneStart) / 1000;
+
+  const malfunction = t - 5.7;
+
+  if (malfunction >= 0) {
+
+    // Stop the robot from marching
+    juiceTarget.defeated = true;
+
+    // Twitch and shake
+    if (malfunction < 3) {
+
+      juiceTarget.body.rotation.z =
+        Math.sin(malfunction * 35) * 0.08;
+
+      juiceTarget.leftArm.rotation.x =
+        Math.sin(malfunction * 25);
+
+      juiceTarget.rightArm.rotation.x =
+        Math.cos(malfunction * 25);
+
+    }
+
+    // Flickering red eyes and chest
+    juiceTarget.body.children.slice(2, 5).forEach(part => {
+
+      part.material.emissiveIntensity =
+        malfunction < 5
+          ? Math.random() * 5
+          : 0;
+
+    });
+
+    // Flying electrical sparks
+    robotSparks.forEach((spark, i) => {
+
+      spark.visible = malfunction < 5;
+
+      spark.position.copy(juiceTarget.body.position);
+
+      spark.position.x += Math.sin(t * 12 + i) * 1.3;
+      spark.position.y += 1.5 + Math.cos(t * 9 + i);
+      spark.position.z += Math.cos(t * 15 + i) * 1.3;
+
+    });
+
+    // Dramatic slow-motion collapse
+    if (malfunction >= 3) {
+
+      const fall = Math.min(
+        1, (malfunction - 3) / 2
+      );
+
+      juiceTarget.body.rotation.z =
+        Math.PI / 2 * fall;
+
+      juiceTarget.body.position.y =
+        -1.6 + fall * 0.8;
+
+    }
+
+  }
 
 }
       // LESSON 48C - Cinematic camera
