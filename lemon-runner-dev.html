@@ -372,6 +372,29 @@ for (const side of [-1, 1]) {
   lemonArms.push(arm);
 
 }
+     // LESSON 49A - Lemon juice particles
+
+const juiceParticles = [];
+
+for (let i = 0; i < 60; i++) {
+
+  const particle = new THREE.Mesh(
+    new THREE.BoxGeometry(0.12, 0.12, 0.12),
+    new THREE.MeshStandardMaterial({
+      color: 0xffff00,
+      emissive: 0xffdd00,
+      emissiveIntensity: 3
+    })
+  );
+
+  particle.visible = false;
+
+  scene.add(particle);
+  juiceParticles.push(particle);
+
+}
+
+let juiceTarget = null;
 let cutsceneActive = false;
     // LESSON 33 - Gameplay controls
 
@@ -2372,6 +2395,66 @@ if (robotCutsceneActive) {
 
   lemonArms[1].position.z =
     0.4 * raise;
+
+}
+      // LESSON 49B - Accidental juice blast
+
+if (robotCutsceneActive) {
+
+  const t =
+    (performance.now() - robotCutsceneStart) / 1000;
+
+  // Find the closest robot
+  if (t >= 5 && !juiceTarget) {
+
+    juiceTarget = robots.reduce((closest, enemy) => {
+
+      const distance = enemy.body.position.distanceTo(
+        ordinaryLemon.position
+      );
+
+      const closestDistance = closest.body.position.distanceTo(
+        ordinaryLemon.position
+      );
+
+      return distance < closestDistance ? enemy : closest;
+
+    }, robots[0]);
+
+  }
+
+  juiceParticles.forEach((particle, i) => {
+
+    const progress = (t - 5 - i * 0.025) / 0.7;
+
+    if (juiceTarget && progress >= 0 && progress <= 1) {
+
+      particle.visible = true;
+
+      const hand = lemonArms[1].localToWorld(
+        new THREE.Vector3(0, -0.375, 0)
+      );
+
+      const target = juiceTarget.body.position.clone();
+      target.y += 1.4;
+
+      particle.position.lerpVectors(
+        hand, target, progress
+      );
+
+      particle.position.y +=
+        Math.sin(progress * Math.PI) * 0.3;
+
+      particle.position.x +=
+        Math.sin(i * 7) * 0.15;
+
+    } else {
+
+      particle.visible = false;
+
+    }
+
+  });
 
 }
       // LESSON 48C - Cinematic camera
