@@ -2317,6 +2317,27 @@ if (gameplayActive && !robotCutsceneActive) {
   }
 
 }
+      // LESSON 48C - Cinematic camera
+
+if (robotCutsceneActive) {
+
+  camera.position.x +=
+    (3.5 - camera.position.x) * 0.05;
+
+  camera.position.y +=
+    (1.8 - camera.position.y) * 0.05;
+
+  camera.position.z +=
+    (ordinaryLemon.position.z - 3
+    - camera.position.z) * 0.05;
+
+  camera.lookAt(
+    ordinaryLemon.position.x,
+    ordinaryLemon.position.y + 0.3,
+    ordinaryLemon.position.z - 2
+  );
+
+}
 // LESSON 47A - Robot marching
 
 if (
