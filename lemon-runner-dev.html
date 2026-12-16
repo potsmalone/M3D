@@ -357,6 +357,9 @@ let cutsceneActive = false;
     // LESSON 33 - Gameplay controls
 
 let gameplayActive = false;
+    let robotCutsceneActive = false;
+let robotCutscenePlayed = false;
+let robotCutsceneStart = 0;
     let jumpVelocity = 0;
 let isJumping = false;
 let spaceWasPressed = false;
@@ -2280,9 +2283,35 @@ alarmLights.forEach((item, i) => {
     active ? 2 + pulse * 6 : 0;
 
 });
+      // LESSON 48A - Robot encounter cutscene
+
+if (
+  gameplayActive &&
+  !robotCutscenePlayed &&
+  ordinaryLemon.position.z < -13
+) {
+
+  robotCutsceneActive = true;
+  robotCutscenePlayed = true;
+  robotCutsceneStart = performance.now();
+
+  // Disable player controls
+  gameplayActive = false;
+
+  // Stop the lemon's walking animation
+  lemonLegs.forEach(leg => {
+    leg.rotation.x = 0;
+    leg.position.y = -1.4;
+    leg.position.z = 0.1;
+  });
+
+}
 // LESSON 47A - Robot marching
 
-if (gameplayActive && ordinaryLemon.position.z < -11) {
+if (
+  (gameplayActive || robotCutsceneActive) &&
+  ordinaryLemon.position.z < -11
+) {
 
   robots.forEach((enemy, i) => {
 
