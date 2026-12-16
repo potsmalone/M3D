@@ -843,30 +843,33 @@ function addDoorArtwork(door, filename) {
 
 addDoorArtwork(leftDoor, "images/door-left.png");
 addDoorArtwork(rightDoor, "images/door-right.png");
-    // LESSON 38 - Escape hallway
+ // LESSON 44 - Mega hallway
 
 // Hallway floor
-labBlock(3.4, 0.2, 24, 0, -1.7, -21, 0x151525);
+labBlock(10.2, 0.2, 24, 0, -1.7, -21, 0x151525);
 
 // Left wall
-labBlock(0.4, 5, 24, -1.9, 0.9, -21, 0x211536);
+labBlock(0.4, 5, 24, -5.3, 0.9, -21, 0x211536);
 
 // Right wall
-labBlock(0.4, 5, 24, 1.9, 0.9, -21, 0x211536);
+labBlock(0.4, 5, 24, 5.3, 0.9, -21, 0x211536);
 
 // Ceiling
-labBlock(4, 0.3, 24, 0, 3.5, -21, 0x111122);
+labBlock(11, 0.3, 24, 0, 3.5, -21, 0x111122);
+
+// Back wall
+labBlock(11, 5, 0.4, 0, 0.9, -33, 0x211536);
 
 // Neon hallway decorations
 for (let z = -11; z > -33; z -= 3) {
 
   labBlock(0.1, 4, 0.15,
-    -1.65, 0.8, z, 0xff00ff, true);
+    -5.05, 0.8, z, 0xff00ff, true);
 
   labBlock(0.1, 4, 0.15,
-    1.65, 0.8, z, 0x00ffff, true);
+    5.05, 0.8, z, 0x00ffff, true);
 
-  labBlock(2.8, 0.1, 0.2,
+  labBlock(10, 0.1, 0.2,
     0, 3.3, z, 0x00ffff, true);
 
 }
