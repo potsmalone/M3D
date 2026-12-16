@@ -843,6 +843,64 @@ function addDoorArtwork(door, filename) {
 
 addDoorArtwork(leftDoor, "images/door-left.png");
 addDoorArtwork(rightDoor, "images/door-right.png");
+    // LESSON 45A - Emergency alarm lights
+
+const alarmLights = [];
+
+function createAlarm(x, y, z) {
+
+  const alarm = new THREE.Group();
+
+  // Black base
+  const base = new THREE.Mesh(
+    new THREE.BoxGeometry(0.6, 0.12, 0.6),
+    new THREE.MeshStandardMaterial({
+      color: 0x222222
+    })
+  );
+
+  alarm.add(base);
+
+  // Red alarm dome
+  const dome = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.21, 0.25, 0.4, 12),
+    new THREE.MeshStandardMaterial({
+      color: 0xcc0011,
+      emissive: 0xff0000,
+      emissiveIntensity: 0
+    })
+  );
+
+  dome.position.y = 0.25;
+  alarm.add(dome);
+
+  // Red light
+  const light = new THREE.PointLight(
+    0xff0000, 0, 6
+  );
+
+  light.position.y = 0.4;
+  alarm.add(light);
+
+  alarm.position.set(x, y, z);
+
+  scene.add(alarm);
+
+  alarmLights.push({ alarm, dome, light });
+
+}
+
+// Laboratory alarms
+createAlarm(-6, 2.8, -8.5);
+createAlarm(6, 2.8, -8.5);
+
+// Hallway alarms
+for (let z = -12; z > -33; z -= 5) {
+
+  createAlarm(-4.8, 2.6, z);
+  createAlarm(4.8, 2.6, z);
+
+}
  // LESSON 44 - Mega hallway
 
 // Hallway floor
@@ -2067,6 +2125,22 @@ if (canMove(ordinaryLemon.position.x, nextZ)) {
   }
 
 }
+      // LESSON 45B - Glowing emergency alarms
+
+alarmLights.forEach((item, i) => {
+
+  const active = computersAlerted;
+
+  const pulse =
+    (Math.sin(Date.now() * 0.003 + i * 0.5) + 1) / 2;
+
+  item.dome.material.emissiveIntensity =
+    active ? 1 + pulse * 3 : 0;
+
+  item.light.intensity =
+    active ? 2 + pulse * 6 : 0;
+
+});
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
 
