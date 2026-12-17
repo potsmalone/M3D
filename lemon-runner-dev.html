@@ -2734,7 +2734,52 @@ for (let i = lemonShots.length - 1; i >= 0; i--) {
   shot.mesh.position.addScaledVector(
     shot.direction, 0.3
   );
+// LESSON 53A - Robot hit detection
 
+let hitRobot = false;
+
+for (const enemy of robots) {
+
+  if (enemy.defeated) continue;
+
+  const target = enemy.body.position.clone();
+  target.y += 1.5;
+
+  const distance =
+    shot.mesh.position.distanceTo(target);
+
+  if (distance < 1.2) {
+
+    enemy.health -= 25;
+    enemy.hitTime = performance.now();
+
+    hitRobot = true;
+
+    if (enemy.health <= 0) {
+
+      enemy.health = 0;
+      enemy.defeated = true;
+      enemy.defeatTime = performance.now();
+
+    }
+
+    break;
+
+  }
+
+}
+
+if (hitRobot) {
+
+  scene.remove(shot.mesh);
+  shot.mesh.geometry.dispose();
+  shot.mesh.material.dispose();
+
+  lemonShots.splice(i, 1);
+
+  continue;
+
+}
   // Remove old shots
   if (performance.now() - shot.created > 2000) {
 
@@ -2746,6 +2791,53 @@ for (let i = lemonShots.length - 1; i >= 0; i--) {
     lemonShots.splice(i, 1);
 
   }
+
+}
+      // LESSON 53B - Robot damage animation
+
+if (gameplayActive) {
+
+  robots.forEach(enemy => {
+
+    // Flash when hit
+    if (!enemy.defeated && enemy.hitTime !== undefined) {
+
+      const elapsed =
+        performance.now() - enemy.hitTime;
+
+      enemy.body.children.slice(2, 5).forEach(part => {
+
+        part.material.emissiveIntensity =
+          elapsed < 200 ? 10 : 3;
+
+      });
+
+    }
+
+    // Collapse when defeated
+    if (enemy.defeated &&
+        enemy.defeatTime !== undefined) {
+
+      const fall = Math.min(
+        1,
+        (performance.now() - enemy.defeatTime) / 500
+      );
+
+      enemy.body.rotation.z =
+        Math.PI / 2 * fall;
+
+      enemy.body.position.y =
+        -1.6 + fall * 0.8;
+
+      enemy.body.children.slice(2, 5).forEach(part => {
+
+        part.material.emissiveIntensity = 0;
+
+      });
+
+    }
+
+  });
 
 }
 // LESSON 47A - Robot marching
