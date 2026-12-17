@@ -2379,6 +2379,17 @@ if (
 ) {
 
   robotCutsceneActive = true;
+  document.getElementById("skipButton").style.display = "block";
+
+document.getElementById("skipButton").onclick = () => {
+
+  if (robotCutsceneActive) {
+
+    robotCutsceneStart = performance.now() - 14000;
+
+  }
+
+};
   robotCutscenePlayed = true;
   robotCutsceneStart = performance.now();
 
@@ -2641,7 +2652,7 @@ if (robotCutsceneActive) {
     robotCutsceneActive = false;
     gameplayActive = true;
     lemonPowersUnlocked = true;
-
+document.getElementById("skipButton").style.display = "none";
     // Restore normal expression
     ordinaryLemon.rotation.z = 0;
 
