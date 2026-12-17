@@ -222,10 +222,10 @@ p {
   ">GAME OVER</div>
 
   <p style="color:#ffff00;font-size:26px;">
-    You've been squeezed!
+    You've been juiced!
   </p>
 
-  <button onclick="location.reload()" style="
+ <button id="retryButton" style="
     background:#ff00ff;
     color:#00ffff;
     border:3px solid #00ffff;
@@ -3008,6 +3008,95 @@ if (gameOver) {
   ordinaryLemon.rotation.z = Math.PI / 2;
 
 }
+      // LESSON 57B - Retry battle
+
+document.getElementById("retryButton").onclick = () => {
+
+  lemonHealth = 100;
+  lastDamageTime = performance.now();
+  gameOver = false;
+
+  gameplayActive = true;
+  robotCutsceneActive = false;
+  robotCutscenePlayed = true;
+  lemonPowersUnlocked = true;
+
+  laboratoryLocked = true;
+  doorOpen = false;
+
+  ordinaryLemon.position.set(0, -0.025, -12);
+  ordinaryLemon.rotation.set(0, Math.PI, 0);
+  ordinaryLemon.visible = true;
+
+  isJumping = false;
+  jumpVelocity = 0;
+
+  robots.forEach((enemy, i) => {
+
+    enemy.health = 100;
+    enemy.defeated = false;
+    enemy.defeatTime = undefined;
+    enemy.hitTime = undefined;
+
+    enemy.body.position.set(
+      (i % 3 - 1) * 2.8,
+      -1.6,
+      -19 - Math.floor(i / 3) * 4
+    );
+
+    enemy.body.rotation.set(0, 0, 0);
+
+    enemy.leftArm.rotation.set(0, 0, 0);
+    enemy.rightArm.rotation.set(0, 0, 0);
+    enemy.leftLeg.rotation.set(0, 0, 0);
+    enemy.rightLeg.rotation.set(0, 0, 0);
+
+    enemy.body.children.slice(2, 5).forEach(part => {
+      part.material.emissiveIntensity = 3;
+    });
+
+  });
+
+  // Keep the cutscene robot defeated
+  if (juiceTarget) {
+    juiceTarget.defeated = true;
+    juiceTarget.health = 0;
+    juiceTarget.body.rotation.z = Math.PI / 2;
+    juiceTarget.body.position.y = -0.8;
+
+    juiceTarget.body.children.slice(2, 5).forEach(part => {
+      part.material.emissiveIntensity = 0;
+    });
+  }
+
+  lemonShots.forEach(shot => {
+    scene.remove(shot.mesh);
+    shot.mesh.geometry.dispose();
+    shot.mesh.material.dispose();
+  });
+
+  lemonShots.length = 0;
+
+  exitUnlocked = false;
+  exitLeft.position.x = -0.85;
+  exitRight.position.x = 0.85;
+
+  exitLock.material.color.setHex(0xff0000);
+  exitLock.material.emissive.setHex(0xff0000);
+
+  const counter = document.getElementById("robotCounter");
+  counter.style.color = "#00ffff";
+  counter.style.borderColor = "#00ffff";
+  counter.style.boxShadow = "0 0 15px #00ffff";
+
+  Object.keys(keys).forEach(key => {
+    keys[key] = false;
+  });
+
+  document.getElementById("gameOverScreen")
+    .style.display = "none";
+
+};
       // LESSON 57 - Health HUD and game over
 
 if (lemonPowersUnlocked) {
