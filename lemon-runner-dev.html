@@ -203,7 +203,74 @@ p {
 <p>when life gives you lemons... RUN.</p>
 
 <div id="emergencyGlow"></div>
+  <div id="gameOverScreen" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(10,0,20,0.9);
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  font-family:'Pixelify Sans',sans-serif;
+">
+
+  <div style="
+    font-size:80px;
+    color:#ff2244;
+    text-shadow:0 0 30px red;
+  ">GAME OVER</div>
+
+  <p style="color:#ffff00;font-size:26px;">
+    You've been squeezed!
+  </p>
+
+  <button onclick="location.reload()" style="
+    background:#ff00ff;
+    color:#00ffff;
+    border:3px solid #00ffff;
+    font-family:'Pixelify Sans',sans-serif;
+    font-size:32px;
+    padding:15px 40px;
+    cursor:pointer;
+    box-shadow:0 0 25px #ff00ff;
+  ">RETRY</button>
+
+</div>
 <div id="world"></div>
+  <div id="healthHUD" style="
+  display:none;
+  position:fixed;
+  top:20px;
+  right:20px;
+  width:240px;
+  z-index:30;
+  background:#111122;
+  border:3px solid #00ffff;
+  padding:15px;
+  font-family:'Pixelify Sans',sans-serif;
+  color:#00ffff;
+  box-shadow:0 0 15px #00ffff;
+">
+
+  <div id="healthText">LEMON HEALTH: 100</div>
+
+  <div style="
+    background:#333344;
+    height:20px;
+    margin-top:10px;
+  ">
+
+    <div id="healthFill" style="
+      width:100%;
+      height:100%;
+      background:#00ff66;
+      transition:width 0.2s;
+    "></div>
+
+  </div>
+
+</div>
   <div id="robotCounter" style="
   display:none;
   position:fixed;
@@ -2939,6 +3006,34 @@ if (gameOver) {
 
   ordinaryLemon.visible = true;
   ordinaryLemon.rotation.z = Math.PI / 2;
+
+}
+      // LESSON 57 - Health HUD and game over
+
+if (lemonPowersUnlocked) {
+
+  document.getElementById("healthHUD").style.display =
+    "block";
+
+  document.getElementById("healthText").textContent =
+    "LEMON HEALTH: " + lemonHealth;
+
+  const healthFill =
+    document.getElementById("healthFill");
+
+  healthFill.style.width = lemonHealth + "%";
+
+  healthFill.style.background =
+    lemonHealth > 60 ? "#00ff66" :
+    lemonHealth > 30 ? "#ffcc00" :
+    "#ff2244";
+
+}
+
+if (gameOver) {
+
+  document.getElementById("gameOverScreen")
+    .style.display = "flex";
 
 }
 // LESSON 47A - Robot marching
