@@ -2572,6 +2572,73 @@ if (robotCutsceneActive && juiceTarget) {
   }
 
 }
+      // LESSON 51 - Ability unlocked
+
+if (robotCutsceneActive) {
+
+  const t =
+    (performance.now() - robotCutsceneStart) / 1000;
+
+  // Lemon looks at its hand in amazement
+  if (t >= 10.7) {
+
+    ordinaryLemon.rotation.z = -0.15;
+
+    ordinaryLemon.children[6].scale.set(1, 1, 1);
+
+    lemonArms[1].rotation.x = -0.8;
+    lemonArms[1].rotation.z = 0.3;
+
+  }
+
+  // End the cutscene
+  if (t >= 13) {
+
+    robotCutsceneActive = false;
+    gameplayActive = true;
+    lemonPowersUnlocked = true;
+
+    // Restore normal expression
+    ordinaryLemon.rotation.z = 0;
+
+    ordinaryLemon.children[4].scale.y = 1;
+    ordinaryLemon.children[5].scale.y = 1;
+    ordinaryLemon.children[6].scale.set(1, 1, 1);
+
+    // Relax arms
+    lemonArms.forEach(arm => {
+
+      arm.rotation.set(0, 0, 0);
+      arm.position.z = 0;
+
+    });
+
+    // Clear remaining effects
+    robotSparks.forEach(spark => {
+      spark.visible = false;
+    });
+
+    juiceParticles.forEach(particle => {
+      particle.visible = false;
+    });
+
+    // Show ability notification
+    document.getElementById(
+      "abilityUnlocked"
+    ).style.display = "block";
+
+    // Hide notification after 5 seconds
+    setTimeout(() => {
+
+      document.getElementById(
+        "abilityUnlocked"
+      ).style.display = "none";
+
+    }, 5000);
+
+  }
+
+}
       // LESSON 48C - Cinematic camera
 
 if (robotCutsceneActive) {
