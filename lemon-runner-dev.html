@@ -1161,7 +1161,7 @@ for (let z = -12; z > -33; z -= 5) {
   createAlarm(4.8, 2.6, z);
 
 }
- // LESSON 44 - Mega hallway
+// LESSON 44 - Mega hallway
 
 // Hallway floor
 labBlock(10.2, 0.2, 24, 0, -1.7, -21, 0x151525);
@@ -1175,9 +1175,24 @@ labBlock(0.4, 5, 24, 5.3, 0.9, -21, 0x211536);
 // Ceiling
 labBlock(11, 0.3, 24, 0, 3.5, -21, 0x111122);
 
-// Back wall
-labBlock(11, 5, 0.4, 0, 0.9, -33, 0x211536);
+// LESSON 55A - Security exit
 
+labBlock(3.8, 5, 0.4, -3.6, 0.9, -33, 0x211536);
+labBlock(3.8, 5, 0.4, 3.6, 0.9, -33, 0x211536);
+
+const exitLeft = labBlock(
+  1.7, 4.5, 0.4, -0.85, 0.65, -33, 0x333344
+);
+
+const exitRight = labBlock(
+  1.7, 4.5, 0.4, 0.85, 0.65, -33, 0x333344
+);
+
+const exitLock = labBlock(
+  0.4, 0.4, 0.2, 2.1, 0.8, -32.7, 0xff0000, true
+);
+
+let exitUnlocked = false;
 // Neon hallway decorations
 for (let z = -11; z > -33; z -= 3) {
 
