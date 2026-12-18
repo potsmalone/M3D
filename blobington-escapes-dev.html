@@ -47,6 +47,16 @@ h1 {
   max-width: 90vw;
   margin-bottom: 20px;
 }
+  #world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+#royalLogo, #startButton {
+  position: relative;
+  z-index: 2;
+}
 </style>
 
 </head>
@@ -105,6 +115,135 @@ h1 {
 </svg>
 
 <button id="startButton">START</button>
+<div id="world"></div>
 
+<script type="module">
+
+import * as THREE from
+"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+
+const scene = new THREE.Scene();
+
+scene.background = new THREE.Color(0xc9edff);
+
+const camera = new THREE.PerspectiveCamera(
+  60,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  1000
+);
+
+camera.position.set(25, 16, 40);
+camera.lookAt(0, 5, 0);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true
+});
+
+renderer.setSize(
+  window.innerWidth,
+  window.innerHeight
+);
+
+document.getElementById("world")
+  .appendChild(renderer.domElement);
+
+// LESSON 2 - Lighting
+
+scene.add(
+  new THREE.AmbientLight(0xffffff, 1.5)
+);
+
+const sun = new THREE.DirectionalLight(
+  0xffffff, 3
+);
+
+sun.position.set(20, 30, 15);
+scene.add(sun);
+
+// LESSON 2 - Building tool
+
+function block(w, h, d, x, y, z, color) {
+
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(w, h, d),
+    new THREE.MeshStandardMaterial({
+      color: color
+    })
+  );
+
+  mesh.position.set(x, y, z);
+  scene.add(mesh);
+
+  return mesh;
+}
+
+// LESSON 2 - Royal grounds
+
+block(200, 1, 200, 0, -0.5, 0, 0x88cc55);
+
+// LESSON 2 - Castle
+
+block(16, 10, 10, 0, 5, 0, 0xffefd5);
+
+// Four royal towers
+
+for (const x of [-8, 8]) {
+  for (const z of [-5, 5]) {
+
+    const tower = new THREE.Mesh(
+      new THREE.CylinderGeometry(2, 2, 15, 32),
+      new THREE.MeshStandardMaterial({
+        color: 0xffefd5
+      })
+    );
+
+    tower.position.set(x, 7.5, z);
+    scene.add(tower);
+
+    const roof = new THREE.Mesh(
+      new THREE.ConeGeometry(2.8, 5, 32),
+      new THREE.MeshStandardMaterial({
+        color: 0x55aa44
+      })
+    );
+
+    roof.position.set(x, 17.5, z);
+    scene.add(roof);
+
+  }
+}
+
+// Royal entrance
+
+block(3, 5, 0.3, 0, 2.5, 5.1, 0x80552c);
+
+// Golden path
+
+block(4, 0.05, 30, 0, 0.03, 20, 0xe8cf99);
+
+// LESSON 2 - Animation
+
+renderer.setAnimationLoop(() => {
+
+  renderer.render(scene, camera);
+
+});
+
+window.addEventListener("resize", () => {
+
+  camera.aspect =
+    window.innerWidth / window.innerHeight;
+
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(
+    window.innerWidth,
+    window.innerHeight
+  );
+
+});
+
+</script>
 </body>
 </html>
