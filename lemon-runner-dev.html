@@ -237,6 +237,52 @@ p {
   ">RETRY</button>
 
 </div>
+  <div id="victoryScreen" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:rgba(10,0,20,0.95);
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  font-family:'Pixelify Sans',sans-serif;
+">
+
+  <div style="
+    color:#00ffff;
+    font-size:30px;
+  ">★ EXPERIMENT 001 ★</div>
+
+  <div style="
+    color:#ffff00;
+    font-size:80px;
+    text-shadow:0 0 30px #ffcc00;
+  ">LEVEL COMPLETE!</div>
+
+  <p style="color:#00ff66;font-size:30px;">
+    THE GREAT LAB ESCAPE
+  </p>
+
+  <p style="color:white;font-size:24px;">
+    That was easy peasy lemon squeezy.
+  </p>
+
+  <p style="color:#ff00ff;font-size:24px;">
+    LEVEL 2 COMING SOON...
+  </p>
+
+  <button onclick="location.reload()" style="
+    background:#ff00ff;
+    color:#00ffff;
+    border:3px solid #00ffff;
+    font-family:'Pixelify Sans',sans-serif;
+    font-size:30px;
+    padding:15px 40px;
+    cursor:pointer;
+  ">MAIN MENU</button>
+
+</div>
 <div id="world"></div>
   <div id="healthHUD" style="
   display:none;
@@ -2315,8 +2361,12 @@ if (laboratoryLocked && z > -10.8) {
 
   // Laboratory walls
  if (x < -10.7 || x > 10.7) return false;
-if (z > 7.7 || z < -32) return false;
+if (z > 7.7 || z < -35) return false;
 
+if (z < -31.5) {
+  if (!exitUnlocked) return false;
+  if (Math.abs(x) > 0.6) return false;
+}
 // Doorway and hallway collisions
 if (z < -7.7) {
 
@@ -3236,7 +3286,28 @@ if (exitUnlocked) {
     (2.6 - exitRight.position.x) * 0.04;
 
 }
-      
+// LESSON 58 - Level complete
+
+if (
+  gameplayActive &&
+  exitUnlocked &&
+  ordinaryLemon.position.z < -33.5
+) {
+
+  gameplayActive = false;
+
+  document.getElementById("victoryScreen")
+    .style.display = "flex";
+
+  document.getElementById("healthHUD")
+    .style.display = "none";
+
+  document.getElementById("robotCounter")
+    .style.display = "none";
+
+  localStorage.setItem("lemonLevel1Complete", "true");
+
+}      
       // Smooth sliding door animation
 const doorTarget = doorOpen ? 2.6 : 0.8;
 
