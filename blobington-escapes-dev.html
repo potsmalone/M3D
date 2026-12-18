@@ -42,16 +42,67 @@ h1 {
 #startButton:hover {
   transform: scale(1.1);
 }
-
+#royalLogo {
+  width: 700px;
+  max-width: 90vw;
+  margin-bottom: 20px;
+}
 </style>
 
 </head>
 
 <body>
 
-<div style="font-size:80px;">👑</div>
+<svg id="royalLogo" viewBox="0 0 360 220">
 
-<h1>BLOBINGTON<br>ESCAPES</h1>
+  <!-- Royal crown -->
+  <path
+    d="M150 52L138 18L163 32L180 5L197 32L222 18L210 52Z"
+    transform="translate(0 12)"
+    fill="#ffdc55"
+    stroke="#bc861e"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+
+  <!-- Royal lettering -->
+  <g
+    font-family="Arial Rounded MT Bold, Arial, sans-serif"
+    font-weight="900"
+    text-anchor="middle"
+    fill="#a4ed54"
+    stroke="#39852b"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+    paint-order="stroke"
+  >
+
+    <text x="180" y="114"
+      font-size="48"
+      textLength="330"
+      lengthAdjust="spacingAndGlyphs">
+      BLOBINGTON
+    </text>
+
+    <text x="180" y="180"
+      font-size="70"
+      textLength="320"
+      lengthAdjust="spacingAndGlyphs">
+      ESCAPES
+    </text>
+
+  </g>
+
+  <!-- Golden underline -->
+  <path
+    d="M95 198Q180 210 265 198"
+    fill="none"
+    stroke="#e5b32d"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+
+</svg>
 
 <button id="startButton">START</button>
 
