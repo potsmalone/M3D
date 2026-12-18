@@ -116,12 +116,19 @@ h1 {
 
 <button id="startButton">START</button>
 <div id="world"></div>
-
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+  }
+}
+</script>
 <script type="module">
 
 import * as THREE from
 "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
-
+import { RoundedBoxGeometry } from
+"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js";
 const scene = new THREE.Scene();
 
 scene.background = new THREE.Color(0xc9edff);
@@ -166,7 +173,9 @@ scene.add(sun);
 function block(w, h, d, x, y, z, color) {
 
   const mesh = new THREE.Mesh(
-    new THREE.BoxGeometry(w, h, d),
+   new RoundedBoxGeometry(
+  w, h, d, 5, 0.3
+),
     new THREE.MeshStandardMaterial({
       color: color
     })
