@@ -444,10 +444,44 @@ block(4, 0.05, 30, 0, 0.03, 20, 0xe8cf99);
 
 renderer.setAnimationLoop(() => {
 
+  // LESSON 2D.2 - Royal flag animation
+
+  const time = performance.now() * 0.001;
+
+  for (const flag of royalFlags) {
+
+    const vertices = flag.geometry.attributes.position;
+    const uv = flag.geometry.attributes.uv;
+
+    for (let i = 0; i < vertices.count; i++) {
+
+      const x = vertices.getX(i);
+
+      // Forward and backward movement
+
+      vertices.setZ(
+        i,
+        Math.sin(x * 4 - time * 5) * x * 0.4
+      );
+
+      // Up and down movement
+
+      vertices.setY(
+        i,
+        uv.getY(i) * 1.4 - 0.7
+        + Math.sin(x * 3 - time * 4) * x * 0.2
+      );
+
+    }
+
+    vertices.needsUpdate = true;
+    flag.geometry.computeVertexNormals();
+
+  }
+
   renderer.render(scene, camera);
 
 });
-
 window.addEventListener("resize", () => {
 
   camera.aspect =
