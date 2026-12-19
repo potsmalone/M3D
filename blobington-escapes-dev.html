@@ -261,6 +261,181 @@ royalWindow(4, 7.5, 5.1, 2, 3);
 // Blobington's bedroom window
 
 royalWindow(0, 7.5, 5.1, 3, 4);
+  // LESSON 2D - Royal flags
+
+const royalFlags = [];
+// LESSON 2D.1 - Blobington flag design
+
+const flagCanvas = document.createElement("canvas");
+
+flagCanvas.width = 600;
+flagCanvas.height = 336;
+
+const ctx = flagCanvas.getContext("2d");
+
+// Green background
+
+ctx.fillStyle = "#a4ed54";
+ctx.fillRect(0, 0, 600, 336);
+
+// Golden border
+
+ctx.strokeStyle = "#e8b52c";
+ctx.lineWidth = 12;
+ctx.strokeRect(15, 15, 570, 306);
+
+ctx.save();
+ctx.translate(30, -12);
+ctx.scale(1.5, 1.5);
+
+ctx.lineJoin = "round";
+ctx.lineCap = "round";
+
+// Blobington's golden crown
+
+ctx.beginPath();
+ctx.moveTo(142, 99);
+ctx.lineTo(151, 58);
+ctx.lineTo(166, 76);
+ctx.lineTo(181, 49);
+ctx.lineTo(196, 76);
+ctx.lineTo(211, 53);
+ctx.lineTo(215, 99);
+ctx.closePath();
+
+ctx.fillStyle = "#ffdc44";
+ctx.fill();
+
+ctx.strokeStyle = "#bc861e";
+ctx.lineWidth = 3;
+ctx.stroke();
+
+// Blobington's purple body
+
+ctx.beginPath();
+ctx.moveTo(67, 183);
+
+ctx.bezierCurveTo(
+  39, 169, 61, 119, 88, 117
+);
+
+ctx.quadraticCurveTo(
+  108, 111, 125, 128
+);
+
+ctx.bezierCurveTo(
+  143, 100, 165, 80, 186, 89
+);
+
+ctx.quadraticCurveTo(
+  211, 93, 220, 123
+);
+
+ctx.bezierCurveTo(
+  245, 101, 273, 102, 290, 125
+);
+
+ctx.bezierCurveTo(
+  308, 148, 307, 177, 285, 185
+);
+
+ctx.quadraticCurveTo(
+  180, 199, 67, 183
+);
+
+ctx.closePath();
+
+ctx.fillStyle = "#6525c9";
+ctx.fill();
+
+ctx.strokeStyle = "#391477";
+ctx.lineWidth = 4;
+ctx.stroke();
+
+// His little eyes
+
+ctx.strokeStyle = "#21103c";
+ctx.lineWidth = 5;
+
+ctx.beginPath();
+
+ctx.moveTo(171, 126);
+ctx.lineTo(169, 147);
+
+ctx.moveTo(190, 126);
+ctx.lineTo(192, 147);
+
+ctx.stroke();
+
+// His happy smile
+
+ctx.beginPath();
+ctx.moveTo(153, 150);
+ctx.quadraticCurveTo(180, 183, 208, 151);
+ctx.stroke();
+
+// Shiny blob highlights
+
+ctx.strokeStyle = "#ac7aff";
+ctx.lineWidth = 6;
+
+ctx.beginPath();
+
+ctx.moveTo(77, 146);
+ctx.quadraticCurveTo(83, 130, 96, 128);
+
+ctx.moveTo(145, 115);
+ctx.quadraticCurveTo(158, 101, 170, 101);
+
+ctx.stroke();
+
+ctx.restore();
+
+// Turn the drawing into a 3D texture
+
+const flagTexture = new THREE.CanvasTexture(flagCanvas);
+
+flagTexture.colorSpace = THREE.SRGBColorSpace;
+for (const x of [-8, 8]) {
+  for (const z of [-5, 5]) {
+
+    // Golden flagpole
+
+    block(0.12, 3, 0.12,
+      x, 21, z, 0xffcc44);
+
+    // Golden ball on top
+
+    const ball = new THREE.Mesh(
+      new THREE.SphereGeometry(0.2, 24, 24),
+      new THREE.MeshStandardMaterial({
+        color: 0xffcc44
+      })
+    );
+
+    ball.position.set(x, 22.5, z);
+    scene.add(ball);
+
+    // Soft green flag
+
+    const flag = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.5, 1.4, 30, 15),
+      new THREE.MeshStandardMaterial({
+       map: flagTexture,
+color: 0xffffff,
+side: THREE.DoubleSide
+      })
+    );
+
+    flag.geometry.translate(1.25, 0, 0);
+
+    flag.position.set(x, 21.6, z);
+
+    scene.add(flag);
+    royalFlags.push(flag);
+
+  }
+}
 // Golden path
 
 block(4, 0.05, 30, 0, 0.03, 20, 0xe8cf99);
