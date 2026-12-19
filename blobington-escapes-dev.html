@@ -226,7 +226,41 @@ for (const x of [-8, 8]) {
 // Royal entrance
 
 block(3, 5, 0.3, 0, 2.5, 5.1, 0x80552c);
+// LESSON 2C - Royal windows
 
+function royalWindow(x, y, z, w, h) {
+
+  // Golden frame
+  block(w, h, 0.4,
+    x, y, z, 0xffcc44);
+
+  // Blue glass
+  block(w - 0.3, h - 0.3, 0.2,
+    x, y, z + 0.2, 0x77ccee);
+
+  // Vertical golden divider
+  block(0.12, h - 0.2, 0.2,
+    x, y, z + 0.35, 0xffcc44);
+
+  // Horizontal golden divider
+  block(w - 0.2, 0.12, 0.2,
+    x, y, z + 0.35, 0xffcc44);
+
+}
+
+// Downstairs windows
+
+royalWindow(-4, 3, 5.1, 2, 3);
+royalWindow(4, 3, 5.1, 2, 3);
+
+// Upstairs windows
+
+royalWindow(-4, 7.5, 5.1, 2, 3);
+royalWindow(4, 7.5, 5.1, 2, 3);
+
+// Blobington's bedroom window
+
+royalWindow(0, 7.5, 5.1, 3, 4);
 // Golden path
 
 block(4, 0.05, 30, 0, 0.03, 20, 0xe8cf99);
