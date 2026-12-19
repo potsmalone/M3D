@@ -593,55 +593,7 @@ for (let i = 0; i < 80; i++) {
 
 }
 // LESSON 2 - Animation
-// LESSON 3A - Royal ocean scene
 
-const oceanScene = new THREE.Scene();
-
-oceanScene.background = new THREE.Color(0xaaddff);
-
-const oceanCamera = new THREE.PerspectiveCamera(
-  60,
-  window.innerWidth / window.innerHeight,
-  0.1,
-  1000
-);
-
-oceanCamera.position.set(35, 20, 45);
-oceanCamera.lookAt(0, 5, 0);
-
-// Ocean lighting
-
-oceanScene.add(
-  new THREE.AmbientLight(0xffffff, 1.5)
-);
-
-const oceanSun = new THREE.DirectionalLight(
-  0xffffff, 3
-);
-
-oceanSun.position.set(20, 30, 15);
-oceanScene.add(oceanSun);
-
-// Ocean surface
-
-const ocean = new THREE.Mesh(
-
-  new THREE.PlaneGeometry(500, 500, 150, 150),
-
-  new THREE.MeshStandardMaterial({
-    color: 0x168dcc,
-    roughness: 0.25,
-    metalness: 0.15
-  })
-
-);
-
-ocean.rotation.x = -Math.PI / 2;
-oceanScene.add(ocean);
-
-// Show the ocean on the title screen
-
-let showOcean = true;
   // LESSON 3B - HMS Blobtanic
 
 const royalShip = new THREE.Group();
