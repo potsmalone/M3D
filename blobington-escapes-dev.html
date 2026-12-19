@@ -642,6 +642,74 @@ oceanScene.add(ocean);
 // Show the ocean on the title screen
 
 let showOcean = true;
+  // LESSON 3B - HMS Blobtanic
+
+const royalShip = new THREE.Group();
+
+oceanScene.add(royalShip);
+
+// Royal ship building tool
+
+function shipBlock(w, h, d, x, y, z, color, radius = 0.3) {
+
+  const piece = new THREE.Mesh(
+    new RoundedBoxGeometry(w, h, d, 5, radius),
+    new THREE.MeshStandardMaterial({
+      color: color
+    })
+  );
+
+  piece.position.set(x, y, z);
+  royalShip.add(piece);
+
+  return piece;
+
+}
+
+// Giant rounded hull
+
+shipBlock(48, 7, 14,
+  0, 2, 0, 0xfff8e7, 3);
+
+// Royal green stripe
+
+shipBlock(48.2, 1.5, 14.2,
+  0, 2, 0, 0x55aa44, 0.7);
+
+// Golden trim
+
+shipBlock(47, 0.4, 14,
+  0, 3, 0, 0xffcc44);
+
+// Main deck
+
+shipBlock(45, 0.5, 13,
+  0, 5.5, 0, 0xe8cf99);
+
+// Lower passenger deck
+
+shipBlock(35, 3, 11,
+  -2, 7, 0, 0xfff8e7, 0.8);
+
+// Upper passenger deck
+
+shipBlock(28, 3, 9,
+  -3, 10, 0, 0xfff8e7, 0.8);
+
+// Captain's bridge
+
+shipBlock(10, 3, 8,
+  5, 13, 0, 0xfff8e7, 0.8);
+
+// Blue bridge windows
+
+shipBlock(10.1, 1.3, 8.1,
+  5, 13.3, 0, 0x55bbee);
+
+// Golden bridge roof
+
+shipBlock(11, 0.5, 9,
+  5, 14.7, 0, 0xffcc44);
   // LESSON 3A - Royal ocean scene
 
 const oceanScene = new THREE.Scene();
@@ -655,7 +723,7 @@ const oceanCamera = new THREE.PerspectiveCamera(
   1000
 );
 
-oceanCamera.position.set(35, 20, 45);
+oceanCamera.position.set(45, 25, 65);
 oceanCamera.lookAt(0, 5, 0);
 
 // Ocean lighting
