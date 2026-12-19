@@ -223,9 +223,67 @@ for (const x of [-8, 8]) {
   }
 }
 
-// Royal entrance
+// LESSON 2E - Royal entrance
 
-block(3, 5, 0.3, 0, 2.5, 5.1, 0x80552c);
+// Golden door frame
+
+block(3.8, 5.5, 0.5,
+  0, 2.75, 5.2, 0xffcc44);
+
+// Left door
+
+block(1.65, 5, 0.4,
+  -0.85, 2.5, 5.5, 0x80552c);
+
+// Right door
+
+block(1.65, 5, 0.4,
+  0.85, 2.5, 5.5, 0x80552c);
+
+// Golden handles
+
+for (const x of [-0.3, 0.3]) {
+
+  const handle = new THREE.Mesh(
+    new THREE.SphereGeometry(0.15, 24, 24),
+    new THREE.MeshStandardMaterial({
+      color: 0xffcc44
+    })
+  );
+
+  handle.position.set(x, 2.5, 5.8);
+  scene.add(handle);
+
+}
+
+// Royal pillars
+
+for (const x of [-2.3, 2.3]) {
+
+  block(0.6, 5.5, 0.8,
+    x, 2.75, 5.5, 0xffefd5);
+
+  block(0.9, 0.4, 1,
+    x, 0.2, 5.5, 0xffcc44);
+
+  block(0.9, 0.4, 1,
+    x, 5.3, 5.5, 0xffcc44);
+
+}
+
+// Rounded golden arch
+
+const arch = new THREE.Mesh(
+  new THREE.TorusGeometry(
+    1.9, 0.2, 16, 64, Math.PI
+  ),
+  new THREE.MeshStandardMaterial({
+    color: 0xffcc44
+  })
+);
+
+arch.position.set(0, 5.3, 5.6);
+scene.add(arch);
 // LESSON 2C - Royal windows
 
 function royalWindow(x, y, z, w, h) {
