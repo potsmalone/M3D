@@ -697,7 +697,32 @@ fountainDrops.forEach((drop, i) => {
   );
 
 });
-  
+
+// LESSON 3A - Animated ocean waves
+
+const oceanVertices = ocean.geometry.attributes.position;
+
+for (let i = 0; i < oceanVertices.count; i++) {
+
+  const x = oceanVertices.getX(i);
+  const y = oceanVertices.getY(i);
+
+  oceanVertices.setZ(
+    i,
+    Math.sin(x * 0.15 + time * 1.5) * 0.4
+    + Math.cos(y * 0.2 + time) * 0.3
+  );
+
+}
+
+oceanVertices.needsUpdate = true;
+ocean.geometry.computeVertexNormals();
+
+if (showOcean) {
+  renderer.render(oceanScene, oceanCamera);
+} else {
+  renderer.render(scene, camera);
+}
 
 });
 window.addEventListener("resize", () => {
