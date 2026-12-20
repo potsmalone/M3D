@@ -998,6 +998,114 @@ for (const x of [-12, -5]) {
   royalShip.add(rim);
 
 }
+  // LESSON 3C.4 - Royal anchors
+
+for (const side of [-1, 1]) {
+
+  const anchor = new THREE.Group();
+
+  const gold = new THREE.MeshStandardMaterial({
+    color: 0xffcc44,
+    metalness: 0.6,
+    roughness: 0.3
+  });
+
+  // Anchor shaft
+
+  const shaft = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.12, 0.12, 1.8, 24),
+    gold
+  );
+
+  anchor.add(shaft);
+
+  // Ring at the top
+
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(0.25, 0.08, 16, 32),
+    gold
+  );
+
+  ring.position.y = 1.05;
+  anchor.add(ring);
+
+  // Crossbar
+
+  const bar = new THREE.Mesh(
+    new RoundedBoxGeometry(1.1, 0.15, 0.15, 4, 0.05),
+    gold
+  );
+
+  bar.position.y = 0.5;
+  anchor.add(bar);
+
+  // Curved bottom
+
+  const hook = new THREE.Mesh(
+    new THREE.TorusGeometry(
+      0.8, 0.12, 16, 40, Math.PI
+    ),
+    gold
+  );
+
+  hook.rotation.z = Math.PI;
+  hook.position.y = -0.5;
+  anchor.add(hook);
+
+  anchor.position.set(20, 3.8, side * 5.5);
+
+  royalShip.add(anchor);
+
+}
+  // LESSON 3C.4 - Life rings
+
+for (const side of [-1, 1]) {
+
+  for (const x of [-18, -10, -3, 4, 11]) {
+
+    const lifeRing = new THREE.Group();
+
+    for (let i = 0; i < 8; i++) {
+
+      const section = new THREE.Mesh(
+        new THREE.TorusGeometry(
+          0.4, 0.12, 12, 16, Math.PI / 4
+        ),
+        new THREE.MeshStandardMaterial({
+          color: i % 2 === 0 ? 0xff4444 : 0xffffff
+        })
+      );
+
+      section.rotation.z = i * Math.PI / 4;
+
+      lifeRing.add(section);
+
+    }
+
+    lifeRing.position.set(
+      x, 4.5, side * 7.25
+    );
+
+    royalShip.add(lifeRing);
+
+  }
+
+}
+  // LESSON 3C.4 - Wooden deck planks
+
+for (let x = -20; x <= 25; x += 0.65) {
+
+  const width = x <= 12
+    ? 12.8
+    : 12.8 * (28 - x) / 16;
+
+  shipBlock(
+    0.025, 0.025, width,
+    x, 5.96, 0,
+    0xb89b65, 0.005
+  );
+
+}
   // LESSON 3A - Royal ocean scene
 
 const oceanScene = new THREE.Scene();
