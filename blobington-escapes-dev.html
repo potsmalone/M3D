@@ -1250,6 +1250,78 @@ const royalPlaque = new THREE.Mesh(
 royalPlaque.position.set(-21, 6.33, 2.57);
 
 royalShip.add(royalPlaque);
+  // LESSON 3E - Royal ship lettering
+
+const shipNameCanvas = document.createElement("canvas");
+
+shipNameCanvas.width = 2048;
+shipNameCanvas.height = 256;
+
+const nameCtx = shipNameCanvas.getContext("2d");
+
+nameCtx.font = "900 170px Arial Rounded MT Bold, Arial";
+nameCtx.textAlign = "center";
+nameCtx.textBaseline = "middle";
+
+// Golden gradient
+
+const nameGold = nameCtx.createLinearGradient(
+  0, 40, 0, 220
+);
+
+nameGold.addColorStop(0, "#fff4b0");
+nameGold.addColorStop(0.4, "#ffdc55");
+nameGold.addColorStop(1, "#c28a19");
+
+// Dark golden outline
+
+nameCtx.strokeStyle = "#805511";
+nameCtx.lineWidth = 10;
+
+nameCtx.strokeText(
+  "HMS BLOBTANIC", 1024, 128
+);
+
+// Shiny golden lettering
+
+nameCtx.fillStyle = nameGold;
+
+nameCtx.fillText(
+  "HMS BLOBTANIC", 1024, 128
+);
+
+const shipNameTexture =
+  new THREE.CanvasTexture(shipNameCanvas);
+
+shipNameTexture.colorSpace = THREE.SRGBColorSpace;
+
+// Put the name on both sides of the ship
+
+for (const side of [-1, 1]) {
+
+  const shipName = new THREE.Mesh(
+
+    new THREE.PlaneGeometry(24, 3),
+
+    new THREE.MeshStandardMaterial({
+      map: shipNameTexture,
+      transparent: true,
+      depthWrite: false
+    })
+
+  );
+
+  shipName.position.set(
+    -3, 3.8, side * 7.24
+  );
+
+  if (side === -1) {
+    shipName.rotation.y = Math.PI;
+  }
+
+  royalShip.add(shipName);
+
+}
   // LESSON 3A - Royal ocean scene
 
 const oceanScene = new THREE.Scene();
