@@ -598,7 +598,7 @@ for (let i = 0; i < 80; i++) {
 
 const royalShip = new THREE.Group();
 
-oceanScene.add(royalShip);
+
 
 // Royal ship building tool
 
@@ -706,6 +706,7 @@ ocean.rotation.x = -Math.PI / 2;
 oceanScene.add(ocean);
 
 let showOcean = true;
+  oceanScene.add(royalShip);
 renderer.setAnimationLoop(() => {
 
   // LESSON 2D.2 - Royal flag animation
