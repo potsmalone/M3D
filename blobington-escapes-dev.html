@@ -1201,6 +1201,55 @@ for (const side of [-1, 1]) {
   }
 
 }
+  // LESSON 3D - Giant royal statue
+
+const giantBlobington = blobingtonStatue(3);
+
+giantBlobington.position.set(
+  -21, 5.95, 0
+);
+
+royalShip.add(giantBlobington);
+  // KING BLOBINGTON nameplate
+
+const plaqueCanvas = document.createElement("canvas");
+
+plaqueCanvas.width = 1024;
+plaqueCanvas.height = 256;
+
+const plaqueCtx = plaqueCanvas.getContext("2d");
+
+plaqueCtx.fillStyle = "#ffdc55";
+plaqueCtx.fillRect(0, 0, 1024, 256);
+
+plaqueCtx.strokeStyle = "#bc861e";
+plaqueCtx.lineWidth = 20;
+plaqueCtx.strokeRect(15, 15, 994, 226);
+
+plaqueCtx.fillStyle = "#226611";
+plaqueCtx.font = "bold 85px Arial";
+plaqueCtx.textAlign = "center";
+plaqueCtx.textBaseline = "middle";
+
+plaqueCtx.fillText(
+  "KING BLOBINGTON", 512, 128
+);
+
+const plaqueTexture =
+  new THREE.CanvasTexture(plaqueCanvas);
+
+plaqueTexture.colorSpace = THREE.SRGBColorSpace;
+
+const royalPlaque = new THREE.Mesh(
+  new THREE.PlaneGeometry(6, 0.6),
+  new THREE.MeshStandardMaterial({
+    map: plaqueTexture
+  })
+);
+
+royalPlaque.position.set(-21, 6.33, 2.57);
+
+royalShip.add(royalPlaque);
   // LESSON 3A - Royal ocean scene
 
 const oceanScene = new THREE.Scene();
