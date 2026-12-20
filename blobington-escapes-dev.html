@@ -618,25 +618,88 @@ function shipBlock(w, h, d, x, y, z, color, radius = 0.3) {
 
 }
 
-// Giant rounded hull
+// LESSON 3C.1 - Detailed curved hull
 
-shipBlock(48, 7, 14,
-  0, 2, 0, 0xfff8e7, 3);
+function hullLayer(y, height, width, color) {
+
+  const shape = new THREE.Shape();
+
+  shape.moveTo(-21, -width);
+
+  shape.quadraticCurveTo(
+    -25, -width, -25, 0
+  );
+
+  shape.quadraticCurveTo(
+    -25, width, -21, width
+  );
+
+  shape.lineTo(12, width);
+
+  shape.quadraticCurveTo(
+    21, width, 28, 0
+  );
+
+  shape.quadraticCurveTo(
+    21, -width, 12, -width
+  );
+
+  shape.closePath();
+
+  const geometry = new THREE.ExtrudeGeometry(
+    shape,
+    {
+      depth: height,
+      bevelEnabled: true,
+      bevelThickness: 0.2,
+      bevelSize: 0.2,
+      bevelSegments: 5,
+      curveSegments: 40
+    }
+  );
+
+  geometry.rotateX(-Math.PI / 2);
+
+  const mesh = new THREE.Mesh(
+    geometry,
+    new THREE.MeshStandardMaterial({
+      color: color,
+      roughness: 0.4
+    })
+  );
+
+  mesh.position.y = y;
+  royalShip.add(mesh);
+
+}
+
+// Lower hull
+
+hullLayer(-1.5, 2, 5.5, 0x39852b);
+
+// White hull
+
+hullLayer(0.5, 1, 6.5, 0xfff8e7);
 
 // Royal green stripe
 
-shipBlock(48.2, 1.5, 14.2,
-  0, 2, 0, 0x55aa44, 0.7);
+hullLayer(1.5, 1.2, 7, 0x55aa44);
 
-// Golden trim
+// Golden stripe
 
-shipBlock(47, 0.4, 14,
-  0, 3, 0, 0xffcc44);
+hullLayer(2.7, 0.3, 7, 0xffcc44);
 
-// Main deck
+// Upper white hull
 
-shipBlock(45, 0.5, 13,
-  0, 5.5, 0, 0xe8cf99);
+hullLayer(3, 2.5, 7, 0xfff8e7);
+
+// Golden deck edging
+
+hullLayer(5.5, 0.15, 7, 0xffcc44);
+
+// Wooden main deck
+
+hullLayer(5.65, 0.1, 6.7, 0xe8cf99);
 
 // Lower passenger deck
 
