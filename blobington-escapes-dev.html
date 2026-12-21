@@ -1250,77 +1250,181 @@ const royalPlaque = new THREE.Mesh(
 royalPlaque.position.set(-21, 6.33, 2.57);
 
 royalShip.add(royalPlaque);
-  // LESSON 3E - Royal ship lettering
+// LESSON 3E - Royal gemstone lettering
 
 const shipNameCanvas = document.createElement("canvas");
-
 shipNameCanvas.width = 2048;
 shipNameCanvas.height = 256;
 
 const nameCtx = shipNameCanvas.getContext("2d");
 
-nameCtx.font = "900 170px Arial Rounded MT Bold, Arial";
-nameCtx.textAlign = "center";
-nameCtx.textBaseline = "middle";
+// Custom squishy letter shapes
 
-// Golden gradient
+const royalLetters = {
+  R: "M12 8 Q2 5 3 20 L4 87 Q2 100 17 98 Q29 99 27 84 L27 62 L48 92 Q57 104 68 95 Q76 88 65 77 L47 55 Q73 49 69 27 Q66 3 12 8 Z M27 24 Q49 20 49 34 Q49 44 27 42 Z",
 
-const nameGold = nameCtx.createLinearGradient(
-  0, 40, 0, 220
-);
+  M: "M5 85 L8 20 Q8 3 24 7 Q33 8 40 27 L48 43 L61 15 Q68 2 80 8 Q90 12 90 27 L94 86 Q96 100 81 98 Q68 98 69 85 L67 48 L56 70 Q48 82 40 70 L29 48 L28 86 Q28 101 15 98 Q2 98 5 85 Z",
 
-nameGold.addColorStop(0, "#fff4b0");
-nameGold.addColorStop(0.4, "#ffdc55");
-nameGold.addColorStop(1, "#c28a19");
+  S: "M64 12 C35 -5 4 7 4 33 Q3 53 33 61 Q56 66 48 76 Q40 84 20 73 Q4 64 2 80 C0 104 71 112 74 73 Q77 49 45 42 Q21 36 29 27 Q37 20 54 30 Q73 39 75 23 Q75 16 64 12 Z",
 
-// Dark golden outline
+  B: "M12 8 Q1 5 3 22 L5 85 Q1 100 20 98 L42 97 Q75 99 74 74 Q73 60 58 54 Q75 39 62 22 Q49 4 12 8 Z M25 24 Q49 20 49 33 Q49 43 25 39 Z M26 63 Q54 58 53 75 Q53 87 26 81 Z",
 
-nameCtx.strokeStyle = "#805511";
-nameCtx.lineWidth = 10;
+  L: "M17 7 Q2 3 4 23 L5 84 Q1 101 20 98 L64 97 Q78 97 75 83 Q74 73 59 75 L29 77 L30 22 Q33 4 17 7 Z",
 
-nameCtx.strokeText(
-  "RMS BLOBTANIC", 1024, 128
-);
+  O: "M40 5 C-9 0 -10 100 40 100 C92 106 94 4 40 5 Z M40 27 C65 23 65 78 40 78 C16 80 16 26 40 27 Z",
 
-// Shiny golden lettering
+  T: "M10 8 Q-2 7 1 21 Q1 33 15 32 L29 31 L28 85 Q26 101 42 98 Q57 100 55 85 L55 31 L71 32 Q86 33 84 18 Q85 5 70 8 Z",
 
-nameCtx.fillStyle = nameGold;
+  A: "M3 82 L25 20 Q31 3 44 6 Q58 6 64 23 L86 82 Q93 99 76 98 Q63 101 59 83 L55 72 L31 72 L27 85 Q22 102 9 97 Q-2 95 3 82 Z M37 53 L50 53 L43 32 Z",
 
-nameCtx.fillText(
-  "HMS BLOBTANIC", 1024, 128
-);
+  N: "M5 85 L5 21 Q3 5 18 6 Q28 4 36 19 L61 58 L59 21 Q57 4 73 7 Q88 5 85 23 L87 85 Q89 101 73 98 Q63 99 54 84 L30 46 L31 85 Q33 101 17 98 Q2 100 5 85 Z",
+
+  I: "M19 7 Q3 3 4 20 L5 85 Q2 101 19 98 Q35 100 33 85 L33 20 Q35 4 19 7 Z",
+
+  C: "M72 15 C39 -10 2 10 2 51 C0 91 39 115 72 91 Q88 78 75 67 Q67 60 58 73 C33 91 17 60 29 36 Q40 16 59 33 Q74 43 81 29 Q85 22 72 15 Z"
+};
+
+const royalWidths = {
+  R: 80, M: 100, S: 80, B: 80,
+  L: 80, O: 86, T: 88, A: 92,
+  N: 94, I: 40, C: 88
+};
+
+const gemColors = [
+  "#ff3355",
+  "#33ddff",
+  "#a855ff",
+  "#33ee77",
+  "#ff9933",
+  "#ff66cc",
+  "#3366ff"
+];
+
+function drawRoyalLetter(letter, x, y, scale) {
+
+  nameCtx.save();
+  nameCtx.translate(x, y);
+  nameCtx.scale(scale, scale);
+
+  const shape = new Path2D(royalLetters[letter]);
+
+  // Shiny gold
+
+  const gold = nameCtx.createLinearGradient(0, 0, 20, 100);
+
+  gold.addColorStop(0, "#fff4aa");
+  gold.addColorStop(0.4, "#ffdc55");
+  gold.addColorStop(1, "#d99b19");
+
+  nameCtx.fillStyle = gold;
+  nameCtx.fill(shape, "evenodd");
+
+  nameCtx.strokeStyle = "#bc861e";
+  nameCtx.lineWidth = 2;
+  nameCtx.stroke(shape);
+
+  // Keep the gemstones inside the letters
+
+  nameCtx.save();
+  nameCtx.clip(shape, "evenodd");
+
+  let gemNumber = 0;
+
+  for (let gy = 14; gy < 100; gy += 13) {
+    for (let gx = 10; gx < royalWidths[letter]; gx += 13) {
+
+      const size = 4.5;
+
+      nameCtx.beginPath();
+      nameCtx.moveTo(gx, gy - size);
+      nameCtx.lineTo(gx + size, gy);
+      nameCtx.lineTo(gx, gy + size);
+      nameCtx.lineTo(gx - size, gy);
+      nameCtx.closePath();
+
+      nameCtx.fillStyle =
+        gemColors[gemNumber % gemColors.length];
+
+      nameCtx.fill();
+
+      nameCtx.strokeStyle = "#fff4bb";
+      nameCtx.lineWidth = 0.8;
+      nameCtx.stroke();
+
+      // Gemstone reflection
+
+      nameCtx.beginPath();
+      nameCtx.moveTo(gx, gy - size);
+      nameCtx.lineTo(gx, gy);
+      nameCtx.lineTo(gx - size, gy);
+      nameCtx.closePath();
+
+      nameCtx.fillStyle = "#ffffff88";
+      nameCtx.fill();
+
+      gemNumber++;
+    }
+  }
+
+  nameCtx.restore();
+  nameCtx.restore();
+}
+
+// Write the ship's name
+
+const royalName = "RMS BLOBTANIC";
+
+const letterScale = 1.8;
+
+let totalWidth = 0;
+
+for (const letter of royalName) {
+  totalWidth += letter === " "
+    ? 40
+    : (royalWidths[letter] + 8) * letterScale;
+}
+
+let letterX = (2048 - totalWidth) / 2;
+
+for (const letter of royalName) {
+
+  if (letter === " ") {
+    letterX += 40;
+    continue;
+  }
+
+  drawRoyalLetter(letter, letterX, 38, letterScale);
+
+  letterX += (royalWidths[letter] + 8) * letterScale;
+}
 
 const shipNameTexture =
   new THREE.CanvasTexture(shipNameCanvas);
 
 shipNameTexture.colorSpace = THREE.SRGBColorSpace;
+shipNameTexture.anisotropy =
+  renderer.capabilities.getMaxAnisotropy();
 
-// Put the name on both sides of the ship
+// Add lettering to both sides
 
 for (const side of [-1, 1]) {
 
   const shipName = new THREE.Mesh(
-
     new THREE.PlaneGeometry(24, 3),
-
-    new THREE.MeshStandardMaterial({
+    new THREE.MeshBasicMaterial({
       map: shipNameTexture,
       transparent: true,
       depthWrite: false
     })
-
   );
 
-  shipName.position.set(
-    -3, 3.8, side * 7.24
-  );
+  shipName.position.set(-3, 3.8, side * 7.24);
 
   if (side === -1) {
     shipName.rotation.y = Math.PI;
   }
 
   royalShip.add(shipName);
-
 }
   // LESSON 3A - Royal ocean scene
 
