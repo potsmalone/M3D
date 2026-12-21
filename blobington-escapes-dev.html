@@ -1756,7 +1756,82 @@ for (const x of [-1.65, 1.65]) {
   pillow.position.set(x, 1.85, -9.1);
   bedroomScene.add(pillow);
 }
+// Royal pillow initials
 
+const pillowCanvas = document.createElement("canvas");
+
+pillowCanvas.width = 512;
+pillowCanvas.height = 256;
+
+const pillowCtx = pillowCanvas.getContext("2d");
+
+pillowCtx.textAlign = "center";
+pillowCtx.textBaseline = "middle";
+pillowCtx.font = "900 145px Arial Rounded MT Bold, Arial";
+
+pillowCtx.strokeStyle = "#bc861e";
+pillowCtx.lineWidth = 5;
+pillowCtx.strokeText("KB", 256, 155);
+
+pillowCtx.fillStyle = "#ffdc55";
+pillowCtx.fillText("KB", 256, 155);
+
+// Tiny golden crown
+
+pillowCtx.beginPath();
+pillowCtx.moveTo(220, 65);
+pillowCtx.lineTo(210, 20);
+pillowCtx.lineTo(238, 40);
+pillowCtx.lineTo(256, 10);
+pillowCtx.lineTo(274, 40);
+pillowCtx.lineTo(302, 20);
+pillowCtx.lineTo(292, 65);
+pillowCtx.closePath();
+
+pillowCtx.fill();
+pillowCtx.stroke();
+
+// Rainbow crown gems
+
+for (const [x, color] of [
+  [230, "#ff3355"],
+  [256, "#33ddff"],
+  [282, "#33ee77"]
+]) {
+
+  pillowCtx.beginPath();
+  pillowCtx.moveTo(x, 43);
+  pillowCtx.lineTo(x + 7, 51);
+  pillowCtx.lineTo(x, 59);
+  pillowCtx.lineTo(x - 7, 51);
+  pillowCtx.closePath();
+
+  pillowCtx.fillStyle = color;
+  pillowCtx.fill();
+}
+
+const pillowTexture =
+  new THREE.CanvasTexture(pillowCanvas);
+
+pillowTexture.colorSpace = THREE.SRGBColorSpace;
+
+for (const x of [-1.65, 1.65]) {
+
+  const initials = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.1, 1.05),
+    new THREE.MeshBasicMaterial({
+      map: pillowTexture,
+      transparent: true,
+      depthWrite: false
+    })
+  );
+
+  initials.rotation.x = -Math.PI / 2;
+
+  initials.position.set(x, 2.16, -9.1);
+
+  bedroomScene.add(initials);
+}
 // Crown-shaped headboard
 
 const bedCrown = new THREE.Shape();
