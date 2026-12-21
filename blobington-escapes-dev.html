@@ -1809,7 +1809,48 @@ for (const [x, color] of [
   pillowCtx.fillStyle = color;
   pillowCtx.fill();
 }
+// Rainbow gemstones on the KB initials
 
+const pillowLetters = pillowCtx.getImageData(
+  0, 0, 512, 256
+);
+
+let pillowGemNumber = 0;
+
+for (let y = 105; y < 220; y += 17) {
+  for (let x = 120; x < 400; x += 17) {
+
+    const pixel = (y * 512 + x) * 4;
+
+    // Only place gems on golden lettering
+
+    if (
+      pillowLetters.data[pixel] > 240 &&
+      pillowLetters.data[pixel + 1] > 190 &&
+      pillowLetters.data[pixel + 2] < 120 &&
+      pillowLetters.data[pixel + 3] > 240
+    ) {
+
+      pillowCtx.beginPath();
+      pillowCtx.moveTo(x, y - 5);
+      pillowCtx.lineTo(x + 5, y);
+      pillowCtx.lineTo(x, y + 5);
+      pillowCtx.lineTo(x - 5, y);
+      pillowCtx.closePath();
+
+      pillowCtx.fillStyle =
+        gemColors[pillowGemNumber % gemColors.length];
+
+      pillowCtx.fill();
+
+      pillowCtx.strokeStyle = "#fff4bb";
+      pillowCtx.lineWidth = 1;
+      pillowCtx.stroke();
+
+      pillowGemNumber++;
+    }
+  }
+}
 const pillowTexture =
   new THREE.CanvasTexture(pillowCanvas);
 
