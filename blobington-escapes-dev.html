@@ -1397,7 +1397,55 @@ for (const letter of royalName) {
 
   letterX += (royalWidths[letter] + 8) * letterScale;
 }
+// Royal crowns above the lettering
 
+for (const cx of [440, 1024, 1608]) {
+
+  nameCtx.save();
+  nameCtx.translate(cx, 18);
+
+  nameCtx.beginPath();
+  nameCtx.moveTo(-24, 18);
+  nameCtx.lineTo(-32, -9);
+  nameCtx.lineTo(-12, 2);
+  nameCtx.lineTo(0, -16);
+  nameCtx.lineTo(12, 2);
+  nameCtx.lineTo(32, -9);
+  nameCtx.lineTo(24, 18);
+  nameCtx.closePath();
+
+  nameCtx.fillStyle = "#ffdc55";
+  nameCtx.fill();
+
+  nameCtx.strokeStyle = "#bc861e";
+  nameCtx.lineWidth = 2;
+  nameCtx.stroke();
+
+  // Crown gemstones
+
+  for (const [gx, color] of [
+    [-19, "#ff3355"],
+    [0, "#a855ff"],
+    [19, "#33ee77"]
+  ]) {
+
+    nameCtx.beginPath();
+    nameCtx.moveTo(gx, 2);
+    nameCtx.lineTo(gx + 5, 8);
+    nameCtx.lineTo(gx, 14);
+    nameCtx.lineTo(gx - 5, 8);
+    nameCtx.closePath();
+
+    nameCtx.fillStyle = color;
+    nameCtx.fill();
+
+    nameCtx.strokeStyle = "#ffffff";
+    nameCtx.lineWidth = 1;
+    nameCtx.stroke();
+  }
+
+  nameCtx.restore();
+}
 const shipNameTexture =
   new THREE.CanvasTexture(shipNameCanvas);
 
