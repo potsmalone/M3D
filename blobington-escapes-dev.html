@@ -1661,6 +1661,69 @@ oceanScene.add(ocean);
 
 let showOcean = true;
   oceanScene.add(royalShip);
+  // LESSON 4B - Royal bedroom scene
+
+const bedroomScene = new THREE.Scene();
+
+bedroomScene.background =
+  new THREE.Color(0xffefd5);
+
+const bedroomCamera = new THREE.PerspectiveCamera(
+  60,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  1000
+);
+
+bedroomScene.add(
+  new THREE.AmbientLight(0xffffff, 2)
+);
+
+const bedroomLight =
+  new THREE.DirectionalLight(0xffffff, 2);
+
+bedroomLight.position.set(5, 10, 5);
+bedroomScene.add(bedroomLight);
+
+function bedroomBlock(w, h, d, x, y, z, color) {
+
+  const piece = new THREE.Mesh(
+    new THREE.BoxGeometry(w, h, d),
+    new THREE.MeshStandardMaterial({ color })
+  );
+
+  piece.position.set(x, y, z);
+  bedroomScene.add(piece);
+
+  return piece;
+}
+
+// Royal wooden floor
+
+bedroomBlock(20, 0.5, 24, 0, -0.25, 0, 0xd9b47c);
+
+// Cream-colored walls
+
+bedroomBlock(20, 8, 0.4, 0, 4, -12, 0xffefd5);
+bedroomBlock(0.4, 8, 24, -10, 4, 0, 0xffefd5);
+bedroomBlock(0.4, 8, 24, 10, 4, 0, 0xffefd5);
+
+// Golden wall trim
+
+for (const y of [0.4, 7.6]) {
+
+  bedroomBlock(20, 0.3, 0.5, 0, y, -11.8, 0xffcc44);
+  bedroomBlock(0.5, 0.3, 24, -9.8, y, 0, 0xffcc44);
+  bedroomBlock(0.5, 0.3, 24, 9.8, y, 0, 0xffcc44);
+}
+
+// Huge purple royal carpet
+
+bedroomBlock(12, 0.05, 17, 0, 0.04, 0, 0xffcc44);
+bedroomBlock(11.5, 0.05, 16.5, 0, 0.08, 0, 0x9145df);
+
+let showBedroom = false;
+let bedroomEntryTime = 0;
   // LESSON 4A - Opening castle cutscene
 
 let openingCutscene = false;
@@ -1704,7 +1767,7 @@ if (openingCutscene) {
   camera.position.set(
     0,
     THREE.MathUtils.lerp(12, 7.5, zoom),
-    THREE.MathUtils.lerp(40, 6.2, zoom)
+   THREE.MathUtils.lerp(40, 5.45, zoom)
   );
 
   camera.lookAt(
@@ -1712,10 +1775,14 @@ if (openingCutscene) {
     THREE.MathUtils.lerp(8, 7.5, zoom),
     5.1
   );
+if (progress >= 1) {
 
-  if (progress >= 1) {
-    openingCutscene = false;
-  }
+  openingCutscene = false;
+
+  showBedroom = true;
+  bedroomEntryTime = time;
+
+}
 }
   // LESSON 3G - Cinematic ocean camera
 
@@ -1733,6 +1800,27 @@ if (showOcean) {
   );
 
   oceanCamera.lookAt(0, 5, 0);
+}
+  // LESSON 4B - Fly into the bedroom
+
+if (showBedroom) {
+
+  const entry = THREE.MathUtils.clamp(
+    (time - bedroomEntryTime) / 2,
+    0,
+    1
+  );
+
+  const smoothEntry =
+    1 - Math.pow(1 - entry, 3);
+
+  bedroomCamera.position.set(
+    0,
+    THREE.MathUtils.lerp(5, 4, smoothEntry),
+    THREE.MathUtils.lerp(12, 7, smoothEntry)
+  );
+
+  bedroomCamera.lookAt(0, 2.5, -5);
 }
   // LESSON 3F - Gentle ship movement
 
@@ -1844,9 +1932,17 @@ oceanVertices.needsUpdate = true;
 ocean.geometry.computeVertexNormals();
 
 if (showOcean) {
+
   renderer.render(oceanScene, oceanCamera);
+
+} else if (showBedroom) {
+
+  renderer.render(bedroomScene, bedroomCamera);
+
 } else {
+
   renderer.render(scene, camera);
+
 }
 
 });
