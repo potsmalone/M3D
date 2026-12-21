@@ -1446,6 +1446,96 @@ for (const cx of [440, 1024, 1608]) {
 
   nameCtx.restore();
 }
+  // Royal crowns with rainbow gemstones
+
+const crownGemPatterns = [
+  ["#ff3355", "#a855ff", "#33ddff",
+   "#33ee77", "#ff66cc", "#3366ff", "#ff9933"],
+
+  ["#33ddff", "#33ee77", "#ff66cc",
+   "#ff9933", "#3366ff", "#ff3355", "#a855ff"],
+
+  ["#a855ff", "#ff3355", "#33ee77",
+   "#3366ff", "#ff9933", "#ff66cc", "#33ddff"]
+];
+
+const crownPositions = [440, 1024, 1608];
+
+crownPositions.forEach((cx, index) => {
+
+  nameCtx.save();
+  nameCtx.translate(cx, 18);
+
+  // Golden crown
+
+  nameCtx.beginPath();
+  nameCtx.moveTo(-24, 18);
+  nameCtx.lineTo(-32, -9);
+  nameCtx.lineTo(-12, 2);
+  nameCtx.lineTo(0, -16);
+  nameCtx.lineTo(12, 2);
+  nameCtx.lineTo(32, -9);
+  nameCtx.lineTo(24, 18);
+  nameCtx.closePath();
+
+  const crownGold =
+    nameCtx.createLinearGradient(0, -16, 0, 18);
+
+  crownGold.addColorStop(0, "#fff4aa");
+  crownGold.addColorStop(0.5, "#ffdc55");
+  crownGold.addColorStop(1, "#d99b19");
+
+  nameCtx.fillStyle = crownGold;
+  nameCtx.fill();
+
+  nameCtx.strokeStyle = "#bc861e";
+  nameCtx.lineWidth = 1.5;
+  nameCtx.stroke();
+
+  // Neatly scattered gemstones
+
+  const gemPositions = [
+    [-24, -1, 2.5],
+    [0, -7, 3.5],
+    [24, -1, 2.5],
+    [-12, 8, 3],
+    [12, 8, 3],
+    [0, 13, 3],
+    [0, 3, 2.5]
+  ];
+
+  gemPositions.forEach(([gx, gy, size], g) => {
+
+    nameCtx.beginPath();
+    nameCtx.moveTo(gx, gy - size);
+    nameCtx.lineTo(gx + size, gy);
+    nameCtx.lineTo(gx, gy + size);
+    nameCtx.lineTo(gx - size, gy);
+    nameCtx.closePath();
+
+    nameCtx.fillStyle = crownGemPatterns[index][g];
+    nameCtx.fill();
+
+    nameCtx.strokeStyle = "#fff4bb";
+    nameCtx.lineWidth = 0.6;
+    nameCtx.stroke();
+
+    // Gemstone reflection
+
+    nameCtx.beginPath();
+    nameCtx.moveTo(gx, gy - size);
+    nameCtx.lineTo(gx, gy);
+    nameCtx.lineTo(gx - size, gy);
+    nameCtx.closePath();
+
+    nameCtx.fillStyle = "#ffffff88";
+    nameCtx.fill();
+
+  });
+
+  nameCtx.restore();
+
+});
 const shipNameTexture =
   new THREE.CanvasTexture(shipNameCanvas);
 
