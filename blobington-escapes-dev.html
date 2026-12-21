@@ -1666,6 +1666,23 @@ renderer.setAnimationLoop(() => {
   // LESSON 2D.2 - Royal flag animation
 
   const time = performance.now() * 0.001;
+  // LESSON 3G - Cinematic ocean camera
+
+if (showOcean) {
+
+  const cameraAngle =
+    0.6 + Math.sin(time * 0.12) * 0.3;
+
+  const cameraDistance = 78;
+
+  oceanCamera.position.set(
+    Math.sin(cameraAngle) * cameraDistance,
+    25 + Math.sin(time * 0.15) * 2,
+    Math.cos(cameraAngle) * cameraDistance
+  );
+
+  oceanCamera.lookAt(0, 5, 0);
+}
   // LESSON 3F - Gentle ship movement
 
 // Bob up and down
@@ -1788,7 +1805,10 @@ window.addEventListener("resize", () => {
     window.innerWidth / window.innerHeight;
 
   camera.updateProjectionMatrix();
+oceanCamera.aspect =
+  window.innerWidth / window.innerHeight;
 
+oceanCamera.updateProjectionMatrix();
   renderer.setSize(
     window.innerWidth,
     window.innerHeight
