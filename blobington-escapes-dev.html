@@ -1564,6 +1564,58 @@ for (const side of [-1, 1]) {
 
   royalShip.add(shipName);
 }
+  // LESSON 3E.5 - Royal gemstone sparkles
+
+const royalSparkles = [];
+
+const sparkleCanvas = document.createElement("canvas");
+sparkleCanvas.width = 128;
+sparkleCanvas.height = 128;
+
+const sparkleCtx = sparkleCanvas.getContext("2d");
+
+sparkleCtx.fillStyle = "#ffffff";
+
+sparkleCtx.beginPath();
+sparkleCtx.moveTo(64, 0);
+sparkleCtx.quadraticCurveTo(70, 58, 128, 64);
+sparkleCtx.quadraticCurveTo(70, 70, 64, 128);
+sparkleCtx.quadraticCurveTo(58, 70, 0, 64);
+sparkleCtx.quadraticCurveTo(58, 58, 64, 0);
+sparkleCtx.fill();
+
+const sparkleTexture =
+  new THREE.CanvasTexture(sparkleCanvas);
+
+for (const side of [-1, 1]) {
+
+  for (let i = 0; i < 24; i++) {
+
+    const sparkle = new THREE.Sprite(
+      new THREE.SpriteMaterial({
+        map: sparkleTexture,
+        color: 0xfff5cc,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false
+      })
+    );
+
+    sparkle.position.set(
+      -13 + Math.random() * 20,
+      3.15 + Math.random() * 1.6,
+      side * 7.32
+    );
+
+    sparkle.scale.set(0.3, 0.3, 1);
+
+    sparkle.userData.phase = Math.random() * 10;
+    sparkle.userData.speed = 1 + Math.random();
+
+    royalShip.add(sparkle);
+    royalSparkles.push(sparkle);
+  }
+}
   // LESSON 3A - Royal ocean scene
 
 const oceanScene = new THREE.Scene();
@@ -1614,7 +1666,29 @@ renderer.setAnimationLoop(() => {
   // LESSON 2D.2 - Royal flag animation
 
   const time = performance.now() * 0.001;
+// Royal sparkle animation
 
+for (const sparkle of royalSparkles) {
+
+  const shine = Math.pow(
+    Math.max(
+      0,
+      Math.sin(
+        time * sparkle.userData.speed
+        + sparkle.userData.phase
+      )
+    ),
+    16
+  );
+
+  sparkle.material.opacity = shine;
+
+  const size = 0.08 + shine * 0.35;
+
+  sparkle.scale.set(size, size, 1);
+
+  sparkle.material.rotation = time * 0.3;
+}
   for (const flag of royalFlags) {
 
     const vertices = flag.geometry.attributes.position;
