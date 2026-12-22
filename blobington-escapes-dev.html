@@ -1933,6 +1933,124 @@ bedGemPositions.forEach(([x, y], i) => {
   gem.position.set(x, y + 0.8, -10.05);
   bedroomScene.add(gem);
 });
+  // LESSON 4D.1 - Royal bedside tables
+
+for (const x of [-5.5, 5.5]) {
+
+  // Purple cabinet
+
+  bedroomBlock(2.6, 2, 2.2,
+    x, 1.2, -9, 0x9145df);
+
+  // Golden tabletop
+
+  bedroomBlock(2.9, 0.2, 2.5,
+    x, 2.3, -9, 0xffcc44);
+
+  // Golden feet
+
+  for (const dx of [-1, 1]) {
+    for (const dz of [-0.8, 0.8]) {
+
+      bedroomBlock(0.3, 0.4, 0.3,
+        x + dx, 0.2, -9 + dz, 0xffcc44);
+
+    }
+  }
+
+  // Royal drawers
+
+  for (const y of [0.8, 1.7]) {
+
+    bedroomBlock(2.4, 0.75, 0.15,
+      x, y, -7.85, 0xffcc44);
+
+    bedroomBlock(2.2, 0.55, 0.15,
+      x, y, -7.73, 0xb781e7);
+
+    // Gemstone drawer handles
+
+    for (let i = 0; i < 3; i++) {
+
+      const handleGem = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.17),
+        new THREE.MeshStandardMaterial({
+          color: gemColors[i],
+          metalness: 0.4,
+          roughness: 0.15
+        })
+      );
+
+      handleGem.position.set(
+        x + (i - 1) * 0.4,
+        y,
+        -7.55
+      );
+
+      bedroomScene.add(handleGem);
+    }
+  }
+
+  // Golden lamp base
+
+  const lampBase = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.5, 0.6, 0.15, 32),
+    new THREE.MeshStandardMaterial({
+      color: 0xffcc44
+    })
+  );
+
+  lampBase.position.set(x, 2.5, -9);
+  bedroomScene.add(lampBase);
+
+  // Golden lamp pole
+
+  bedroomBlock(0.15, 1.2, 0.15,
+    x, 3.1, -9, 0xffcc44);
+
+  // Purple lampshade
+
+  const royalShade = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.45, 0.85, 0.9, 32),
+    new THREE.MeshStandardMaterial({
+      color: 0x9145df,
+      emissive: 0x9145df,
+      emissiveIntensity: 0.2
+    })
+  );
+
+  royalShade.position.set(x, 3.9, -9);
+  bedroomScene.add(royalShade);
+
+  // Rainbow lampshade gemstones
+
+  for (let i = 0; i < 12; i++) {
+
+    const angle = i * Math.PI / 6;
+
+    const lampGem = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.12),
+      new THREE.MeshStandardMaterial({
+        color: gemColors[i % gemColors.length]
+      })
+    );
+
+    lampGem.position.set(
+      x + Math.cos(angle) * 0.81,
+      3.55,
+      -9 + Math.sin(angle) * 0.81
+    );
+
+    bedroomScene.add(lampGem);
+  }
+
+  // Miniature jeweled Blobington lamp topper
+
+  const lampStatue = blobingtonStatue(0.3);
+
+  lampStatue.position.set(x, 4.35, -9);
+  bedroomScene.add(lampStatue);
+}
 let showBedroom = false;
 let bedroomEntryTime = 0;
   // LESSON 4A - Opening castle cutscene
