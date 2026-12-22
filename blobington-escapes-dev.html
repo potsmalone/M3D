@@ -1676,7 +1676,7 @@ const bedroomCamera = new THREE.PerspectiveCamera(
 );
 
 bedroomScene.add(
-  new THREE.AmbientLight(0xffffff, 2)
+ new THREE.AmbientLight(0xffffff, 0.8)
 );
 
 const bedroomLight =
@@ -2021,7 +2021,31 @@ for (const x of [-5.5, 5.5]) {
 
   royalShade.position.set(x, 3.9, -9);
   bedroomScene.add(royalShade);
+// Warm golden lamp light
 
+const royalLampLight = new THREE.PointLight(
+  0xffd080,
+  18,
+  12,
+  2
+);
+
+royalLampLight.position.set(x, 3.4, -8.7);
+
+bedroomScene.add(royalLampLight);
+
+// Glowing underside of the lampshade
+
+const glowingBulb = new THREE.Mesh(
+  new THREE.SphereGeometry(0.23, 24, 24),
+  new THREE.MeshBasicMaterial({
+    color: 0xffeeaa
+  })
+);
+
+glowingBulb.position.set(x, 3.4, -9);
+
+bedroomScene.add(glowingBulb);
   // Rainbow lampshade gemstones
 
   for (let i = 0; i < 12; i++) {
