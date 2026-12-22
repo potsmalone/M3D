@@ -2140,6 +2140,113 @@ for (const x of [5, 8]) {
   bedroomScene.add(statueLight);
   bedroomScene.add(statueLight.target);
 }
+  // LESSON 4D.4 - Royal chandelier
+
+const chandelier = new THREE.Group();
+
+const chandelierGold = new THREE.MeshStandardMaterial({
+  color: 0xffcc44,
+  metalness: 0.6,
+  roughness: 0.2
+});
+
+// Golden hanging chain
+
+const chandelierChain = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.07, 0.07, 1.2, 16),
+  chandelierGold
+);
+
+chandelierChain.position.y = 0.9;
+chandelier.add(chandelierChain);
+
+// Golden circular frame
+
+const chandelierRing = new THREE.Mesh(
+  new THREE.TorusGeometry(1.8, 0.13, 16, 64),
+  chandelierGold
+);
+
+chandelierRing.rotation.x = Math.PI / 2;
+chandelier.add(chandelierRing);
+
+// Crown points and rainbow crystals
+
+for (let i = 0; i < 12; i++) {
+
+  const angle = i * Math.PI / 6;
+
+  const x = Math.cos(angle) * 1.8;
+  const z = Math.sin(angle) * 1.8;
+
+  // Golden crown points
+
+  const crownPoint = new THREE.Mesh(
+    new THREE.ConeGeometry(
+      0.22, i % 2 === 0 ? 0.8 : 0.5, 4
+    ),
+    chandelierGold
+  );
+
+  crownPoint.position.set(x, 0.3, z);
+  chandelier.add(crownPoint);
+
+  // Hanging golden strings
+
+  const crystalString = new THREE.Mesh(
+    new THREE.CylinderGeometry(
+      0.025, 0.025, 0.5, 8
+    ),
+    chandelierGold
+  );
+
+  crystalString.position.set(x, -0.3, z);
+  chandelier.add(crystalString);
+
+  // Rainbow crystals
+const randomCrystalColor =
+  gemColors[Math.floor(Math.random() * gemColors.length)];
+  const crystal = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.23),
+    new THREE.MeshStandardMaterial({
+     color: randomCrystalColor,
+emissive: randomCrystalColor,
+      emissiveIntensity: 0.3,
+      metalness: 0.3,
+      roughness: 0.1
+    })
+  );
+
+  crystal.scale.y = 1.7;
+  crystal.position.set(x, -0.75, z);
+  chandelier.add(crystal);
+
+  // Glowing golden bulbs
+
+  const chandelierBulb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.13, 16, 16),
+    new THREE.MeshBasicMaterial({
+      color: 0xffeeaa
+    })
+  );
+
+  chandelierBulb.position.set(x, 0.75, z);
+  chandelier.add(chandelierBulb);
+}
+
+// ACTUAL LIGHT!!!
+
+const chandelierLight = new THREE.PointLight(
+  0xffe0aa, 45, 25, 2
+);
+
+chandelierLight.position.set(0, -0.3, 0);
+chandelier.add(chandelierLight);
+
+// Hang chandelier in the bedroom
+
+chandelier.position.set(0, 6.5, 0);
+bedroomScene.add(chandelier);
 let showBedroom = false;
 let bedroomEntryTime = 0;
   // LESSON 4A - Opening castle cutscene
@@ -2222,8 +2329,9 @@ if (showOcean) {
   // LESSON 4B - Fly into the bedroom
 
 if (showBedroom) {
-
+chandelier.rotation.y = time * 0.08;
   const entry = THREE.MathUtils.clamp(
+  
     (time - bedroomEntryTime) / 2,
     0,
     1
