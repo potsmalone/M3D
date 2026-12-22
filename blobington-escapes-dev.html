@@ -2075,6 +2075,71 @@ bedroomScene.add(glowingBulb);
   lampStatue.position.set(x, 4.35, -9);
   bedroomScene.add(lampStatue);
 }
+  // LESSON 4D.3 - Giant bedroom statue
+
+// Royal pedestal
+
+bedroomBlock(4.2, 0.3, 3.5,
+  6.5, 0.15, -2, 0xffcc44);
+
+bedroomBlock(3.8, 0.7, 3.1,
+  6.5, 0.65, -2, 0x9145df);
+
+bedroomBlock(4.2, 0.2, 3.5,
+  6.5, 1.1, -2, 0xffcc44);
+
+// Giant Blobington
+
+const bedroomStatue = blobingtonStatue(2);
+
+bedroomStatue.position.set(6.5, 1.2, -2);
+
+bedroomScene.add(bedroomStatue);
+
+// Rainbow pedestal gemstones
+
+for (let i = 0; i < 7; i++) {
+
+  const pedestalGem = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.23),
+    new THREE.MeshStandardMaterial({
+      color: gemColors[i],
+      metalness: 0.4,
+      roughness: 0.15
+    })
+  );
+
+  pedestalGem.position.set(
+    6.5 + (i - 3) * 0.48,
+    0.65,
+    -0.4
+  );
+
+  bedroomScene.add(pedestalGem);
+}
+
+// Golden statue spotlights
+
+for (const x of [5, 8]) {
+
+  const statueLight = new THREE.SpotLight(
+    0xffdd99,
+    35,
+    12,
+    Math.PI / 5,
+    0.5,
+    2
+  );
+
+  statueLight.position.set(x, 0.5, 0.5);
+
+  statueLight.target.position.set(
+    6.5, 3.5, -2
+  );
+
+  bedroomScene.add(statueLight);
+  bedroomScene.add(statueLight.target);
+}
 let showBedroom = false;
 let bedroomEntryTime = 0;
   // LESSON 4A - Opening castle cutscene
