@@ -3078,6 +3078,139 @@ for (let i = 0; i < 150; i++) {
 royalSlide.position.set(36, 0, 5);
 
 bedroomScene.add(royalSlide);
+  // LESSON 5A - Playable King Blobington
+
+const playerBlobington = new THREE.Group();
+
+// Blobington's squishy body
+
+const blobBody = new THREE.Shape();
+
+blobBody.moveTo(-1.4, 0);
+
+blobBody.bezierCurveTo(
+  -1.9, 0.3, -1.7, 1.4, -1, 1.4
+);
+
+blobBody.quadraticCurveTo(
+  -0.7, 1.4, -0.6, 1.2
+);
+
+blobBody.bezierCurveTo(
+  -0.7, 2.5, 0.7, 2.5, 0.6, 1.2
+);
+
+blobBody.quadraticCurveTo(
+  1.2, 1.8, 1.6, 1.1
+);
+
+blobBody.quadraticCurveTo(
+  2, 0.2, 1.4, 0
+);
+
+blobBody.closePath();
+
+const playerBody = new THREE.Mesh(
+  new THREE.ExtrudeGeometry(blobBody, {
+    depth: 0.8,
+    bevelEnabled: true,
+    bevelThickness: 0.2,
+    bevelSize: 0.2,
+    bevelSegments: 8,
+    curveSegments: 40
+  }),
+  new THREE.MeshStandardMaterial({
+    color: 0x9145df,
+    roughness: 0.35
+  })
+);
+
+playerBody.position.set(0, 0.2, -0.4);
+
+playerBlobington.add(playerBody);
+
+// Little black eyes
+
+for (const x of [-0.23, 0.23]) {
+
+  const eye = new THREE.Mesh(
+    new THREE.CapsuleGeometry(
+      0.045, 0.22, 8, 16
+    ),
+    new THREE.MeshBasicMaterial({
+      color: 0x21103c
+    })
+  );
+
+  eye.position.set(x, 1.4, 0.63);
+
+  playerBlobington.add(eye);
+
+}
+
+// Happy smile
+
+const playerSmilePoints = [];
+
+for (let i = 0; i <= 30; i++) {
+
+  playerSmilePoints.push(
+    new THREE.Vector3(
+      -0.35 + i / 30 * 0.7,
+      1.05 - Math.sin(i / 30 * Math.PI) * 0.16,
+      0.63
+    )
+  );
+
+}
+
+const playerSmile = new THREE.Mesh(
+  new THREE.TubeGeometry(
+    new THREE.CatmullRomCurve3(playerSmilePoints),
+    32, 0.035, 8, false
+  ),
+  new THREE.MeshBasicMaterial({
+    color: 0x21103c
+  })
+);
+
+playerBlobington.add(playerSmile);
+
+// His royal golden crown
+
+const playerCrownShape = new THREE.Shape();
+
+playerCrownShape.moveTo(-0.65, 0);
+playerCrownShape.lineTo(-0.8, 0.85);
+playerCrownShape.lineTo(-0.35, 0.5);
+playerCrownShape.lineTo(0, 1.1);
+playerCrownShape.lineTo(0.35, 0.5);
+playerCrownShape.lineTo(0.8, 0.85);
+playerCrownShape.lineTo(0.65, 0);
+playerCrownShape.closePath();
+
+const playerCrown = new THREE.Mesh(
+  new THREE.ExtrudeGeometry(playerCrownShape, {
+    depth: 0.5,
+    bevelEnabled: true,
+    bevelSize: 0.05,
+    bevelThickness: 0.05
+  }),
+  new THREE.MeshStandardMaterial({
+    color: 0xffdd44,
+    roughness: 0.2
+  })
+);
+
+playerCrown.position.set(0, 2.25, -0.25);
+
+playerBlobington.add(playerCrown);
+
+// Place Blobington beside his bed
+
+playerBlobington.position.set(-4.5, 0, -4);
+
+bedroomScene.add(playerBlobington);
 let showBedroom = false;
   let previewBathroom = false;
 
