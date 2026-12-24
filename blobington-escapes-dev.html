@@ -2680,8 +2680,51 @@ const bathRim = new THREE.Mesh(
 
 bathRim.rotation.x = Math.PI / 2;
 bathRim.position.y = 1.6;
-royalBath.add(bathRim);
 
+
+// Golden crown points and rainbow gemstones
+
+for (let i = 0; i < 12; i++) {
+
+  const angle = i * Math.PI / 6;
+
+  const bathPoint = new THREE.Mesh(
+    new THREE.ConeGeometry(0.35, 0.8, 4),
+    bathGold
+  );
+
+  bathPoint.position.set(
+    Math.cos(angle) * 2.7,
+    1.95,
+    Math.sin(angle) * 2.7
+  );
+
+  bathPoint.rotation.y = -angle;
+
+  royalBath.add(bathPoint);
+
+  // Random rainbow gemstone
+
+  const bathGem = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.28),
+    new THREE.MeshStandardMaterial({
+      color: gemColors[Math.floor(
+        Math.random() * gemColors.length
+      )],
+      metalness: 0.4,
+      roughness: 0.1
+    })
+  );
+
+  bathGem.position.set(
+    Math.cos(angle) * 2.65,
+    1.1,
+    Math.sin(angle) * 2.65
+  );
+
+  royalBath.add(bathGem);
+
+}
 // Place bathtub inside bathroom
 
 royalBath.position.set(21, 0, 2);
