@@ -2910,7 +2910,104 @@ for (let i = 0; i < 60; i++) {
   royalSlide.add(gem);
 
 }
+// LESSON 4D.16 - Royal water elevator
 
+const waterElevator = new THREE.Group();
+
+// Transparent glass cylinder
+
+const elevatorGlass = new THREE.Mesh(
+  new THREE.CylinderGeometry(
+    2.3, 2.3, 24, 64, 1, true
+  ),
+  new THREE.MeshStandardMaterial({
+    color: 0x99eeff,
+    transparent: true,
+    opacity: 0.2,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  })
+);
+
+elevatorGlass.position.y = 12;
+waterElevator.add(elevatorGlass);
+
+// Glowing turquoise water
+
+const elevatorWater = new THREE.Mesh(
+  new THREE.CylinderGeometry(2, 2, 24, 48),
+  new THREE.MeshBasicMaterial({
+    color: 0x44ddff,
+    transparent: true,
+    opacity: 0.25,
+    depthWrite: false
+  })
+);
+
+elevatorWater.position.y = 12;
+waterElevator.add(elevatorWater);
+
+// Golden rings
+
+for (let y = 0.3; y <= 24; y += 3) {
+
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(2.3, 0.15, 12, 64),
+    new THREE.MeshStandardMaterial({
+      color: 0xffdd44,
+      emissive: 0xffbb22,
+      emissiveIntensity: 0.3
+    })
+  );
+
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = y;
+
+  waterElevator.add(ring);
+
+}
+
+// Floating bubbles
+
+const elevatorBubbles = [];
+
+for (let i = 0; i < 80; i++) {
+
+  const bubble = new THREE.Mesh(
+    new THREE.SphereGeometry(
+      0.1 + Math.random() * 0.2, 12, 12
+    ),
+    new THREE.MeshBasicMaterial({
+      color: 0xddffff,
+      transparent: true,
+      opacity: 0.7
+    })
+  );
+
+  const angle = Math.random() * Math.PI * 2;
+  const radius = Math.random() * 1.7;
+
+  bubble.position.set(
+    Math.cos(angle) * radius,
+    Math.random() * 24,
+    Math.sin(angle) * radius
+  );
+
+  bubble.userData.offset = bubble.position.y;
+
+  waterElevator.add(bubble);
+  elevatorBubbles.push(bubble);
+
+}
+
+waterElevator.position.set(14, 0, 0);
+
+royalSlide.add(waterElevator);
+
+// Golden bridge to slide entrance
+
+bedroomBlock(8, 0.4, 4,
+  47, 23.8, 5, 0xffdd44);
 royalSlide.position.set(36, 0, 5);
 
 bedroomScene.add(royalSlide);
@@ -3008,6 +3105,12 @@ if (showOcean) {
 
 if (showBedroom) {
 chandelier.rotation.y = time * 0.08;
+  for (const bubble of elevatorBubbles) {
+
+  bubble.position.y =
+    (bubble.userData.offset + time * 3) % 24;
+
+}
   const entry = THREE.MathUtils.clamp(
   
     (time - bedroomEntryTime) / 2,
