@@ -2652,96 +2652,115 @@ const megaBathroomLight =
 megaBathroomLight.position.set(60, 40, 20);
 
 bedroomScene.add(megaBathroomLight);
-  // LESSON 4D.9 - Royal crown bathtub
+  // LESSON 4D.12 - Gigantic Blobington pool
 
 const royalBath = new THREE.Group();
 
-const bathGold = new THREE.MeshStandardMaterial({
-  color: 0xffcc44,
-  metalness: 0.5,
-  roughness: 0.2
-});
+// Blobington's three squishy bumps
 
-// Golden bathtub bottom
+const poolShape = new THREE.Shape();
 
-const bathBottom = new THREE.Mesh(
-  new THREE.CylinderGeometry(2.5, 2.1, 0.4, 64),
-  bathGold
+poolShape.moveTo(-13, -8);
+
+poolShape.bezierCurveTo(
+  -18, -6, -17, 5, -10, 5
 );
 
-bathBottom.position.y = 0.2;
-royalBath.add(bathBottom);
+poolShape.quadraticCurveTo(
+  -7, 5, -6, 3
+);
 
-// Hollow golden bathtub walls
+poolShape.bezierCurveTo(
+  -7, 15, 7, 15, 6, 3
+);
 
-const bathWall = new THREE.Mesh(
-  new THREE.CylinderGeometry(
-    2.7, 2.4, 1.4, 64, 1, true
+poolShape.quadraticCurveTo(
+  10, 8, 14, 4
+);
+
+poolShape.bezierCurveTo(
+  19, 0, 17, -8, 13, -8
+);
+
+poolShape.quadraticCurveTo(
+  0, -10, -13, -8
+);
+
+poolShape.closePath();
+
+// Bright turquoise water
+
+const bathWater = new THREE.Mesh(
+  new THREE.ShapeGeometry(poolShape, 64),
+  new THREE.MeshStandardMaterial({
+    color: 0x55ddff,
+    emissive: 0x117799,
+    emissiveIntensity: 0.3,
+    roughness: 0.15,
+    side: THREE.DoubleSide
+  })
+);
+
+bathWater.rotation.x = -Math.PI / 2;
+bathWater.position.y = 0.06;
+
+royalBath.add(bathWater);
+
+// Bright golden pool border
+
+const poolOutline = poolShape.getPoints(100);
+
+const poolBorderPoints = poolOutline.map(
+  p => new THREE.Vector3(p.x, 0.2, -p.y)
+);
+
+const poolBorderCurve =
+  new THREE.CatmullRomCurve3(
+    poolBorderPoints, true
+  );
+
+const poolBorder = new THREE.Mesh(
+  new THREE.TubeGeometry(
+    poolBorderCurve, 200, 0.35, 12, true
   ),
-  bathGold
+  new THREE.MeshStandardMaterial({
+    color: 0xffdd44,
+    emissive: 0xffbb22,
+    emissiveIntensity: 0.25,
+    metalness: 0.1,
+    roughness: 0.3
+  })
 );
 
-bathWall.material.side = THREE.DoubleSide;
-bathWall.position.y = 0.9;
-royalBath.add(bathWall);
+royalBath.add(poolBorder);
 
-// Rounded golden rim
+// RANDOM RAINBOW GEMSTONES!!!
 
-const bathRim = new THREE.Mesh(
-  new THREE.TorusGeometry(2.7, 0.13, 16, 64),
-  bathGold
-);
+for (let i = 0; i < 60; i++) {
 
-bathRim.rotation.x = Math.PI / 2;
-bathRim.position.y = 1.6;
+  const point = poolBorderCurve.getPoint(i / 60);
 
-
-// Golden crown points and rainbow gemstones
-
-for (let i = 0; i < 12; i++) {
-
-  const angle = i * Math.PI / 6;
-
-  const bathPoint = new THREE.Mesh(
-    new THREE.ConeGeometry(0.35, 0.8, 4),
-    bathGold
-  );
-
-  bathPoint.position.set(
-    Math.cos(angle) * 2.7,
-    1.95,
-    Math.sin(angle) * 2.7
-  );
-
-  bathPoint.rotation.y = -angle;
-
-  royalBath.add(bathPoint);
-
-  // Random rainbow gemstone
-
-  const bathGem = new THREE.Mesh(
-    new THREE.OctahedronGeometry(0.28),
+  const gem = new THREE.Mesh(
+    new THREE.OctahedronGeometry(0.3),
     new THREE.MeshStandardMaterial({
       color: gemColors[Math.floor(
         Math.random() * gemColors.length
       )],
-      metalness: 0.4,
-      roughness: 0.1
+      roughness: 0.15
     })
   );
 
-  bathGem.position.set(
-    Math.cos(angle) * 2.65,
-    1.1,
-    Math.sin(angle) * 2.65
-  );
+  gem.position.copy(point);
+  gem.position.y += 0.35;
 
-  royalBath.add(bathGem);
+  royalBath.add(gem);
 
 }
-// Place bathtub inside bathroom
 
-royalBath.position.set(21, 0, 2);
+// Place the gigantic pool
+
+royalBath.position.set(60, 0, 5);
+
 bedroomScene.add(royalBath);
 let showBedroom = false;
   let previewBathroom = false;
