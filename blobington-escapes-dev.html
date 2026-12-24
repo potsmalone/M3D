@@ -2999,7 +2999,36 @@ for (let i = 0; i < 80; i++) {
   elevatorBubbles.push(bubble);
 
 }
+// Royal elevator rainbow gemstones
 
+for (let y = 0.3; y <= 24; y += 3) {
+
+  for (let i = 0; i < 16; i++) {
+
+    const angle = i * Math.PI * 2 / 16;
+
+    const gem = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.3),
+      new THREE.MeshStandardMaterial({
+        color: gemColors[Math.floor(
+          Math.random() * gemColors.length
+        )],
+        metalness: 0.3,
+        roughness: 0.1
+      })
+    );
+
+    gem.position.set(
+      Math.cos(angle) * 2.4,
+      y,
+      Math.sin(angle) * 2.4
+    );
+
+    waterElevator.add(gem);
+
+  }
+
+}
 waterElevator.position.set(14, 0, 0);
 
 royalSlide.add(waterElevator);
