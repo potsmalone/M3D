@@ -3037,6 +3037,44 @@ royalSlide.add(waterElevator);
 
 bedroomBlock(8, 0.4, 4,
   47, 23.8, 5, 0xffdd44);
+  // LESSON 4D.17 - Flowing slide water
+
+const slideWater = new THREE.Mesh(
+  new THREE.TubeGeometry(
+    slideCurve, 250, 0.85, 24, false
+  ),
+  new THREE.MeshStandardMaterial({
+    color: 0x44ddff,
+    transparent: true,
+    opacity: 0.5,
+    emissive: 0x2299cc,
+    emissiveIntensity: 0.3
+  })
+);
+
+slideWater.position.y = -0.45;
+
+royalSlide.add(slideWater);
+
+// Sparkling rushing water particles
+
+const slideDroplets = [];
+
+for (let i = 0; i < 150; i++) {
+
+  const droplet = new THREE.Mesh(
+    new THREE.SphereGeometry(0.12, 8, 8),
+    new THREE.MeshBasicMaterial({
+      color: 0xddffff
+    })
+  );
+
+  droplet.userData.offset = Math.random();
+
+  royalSlide.add(droplet);
+  slideDroplets.push(droplet);
+
+}
 royalSlide.position.set(36, 0, 5);
 
 bedroomScene.add(royalSlide);
@@ -3134,6 +3172,18 @@ if (showOcean) {
 
 if (showBedroom) {
 chandelier.rotation.y = time * 0.08;
+  for (const droplet of slideDroplets) {
+
+  const progress =
+    (droplet.userData.offset + time * 0.15) % 1;
+
+  droplet.position.copy(
+    slideCurve.getPointAt(progress)
+  );
+
+  droplet.position.y -= 0.3;
+
+}
   for (const bubble of elevatorBubbles) {
 
   bubble.position.y =
