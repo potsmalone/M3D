@@ -2652,15 +2652,12 @@ bedroomBlock(0.4, 25, 4,
   10, 17.5, 5, 0xe3d1ff);
 
 // Golden floor patterns
-
-for (let x = 10; x <= 110; x += 5) {
-
   bedroomBlock(0.06, 0.025, 100,
     x, 0.015, 5, 0xffcc44);
 
 }
 
-for (let z = -45; z <= 55; z += 5) {
+
 
   bedroomBlock(100, 0.025, 0.06,
     60, 0.015, z, 0xffcc44);
@@ -2778,7 +2775,7 @@ const bathWater = new THREE.Mesh(
 );
 
 bathWater.rotation.x = -Math.PI / 2;
-bathWater.position.y = 0.06;
+bathWater.position.y = -0.5;
 
 royalBath.add(bathWater);
 
