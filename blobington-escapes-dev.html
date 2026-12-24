@@ -1616,6 +1616,106 @@ for (const side of [-1, 1]) {
     royalSparkles.push(sparkle);
   }
 }
+  // LESSON 3H - Royal hull portraits
+
+const portraitCanvas = document.createElement("canvas");
+
+portraitCanvas.width = 512;
+portraitCanvas.height = 512;
+
+const portraitCtx = portraitCanvas.getContext("2d");
+
+// Circular portrait background
+
+portraitCtx.save();
+
+portraitCtx.beginPath();
+portraitCtx.arc(256, 256, 220, 0, Math.PI * 2);
+portraitCtx.clip();
+
+portraitCtx.fillStyle = "#a4ed54";
+portraitCtx.fillRect(0, 0, 512, 512);
+
+// Reuse our royal flag artwork
+
+portraitCtx.drawImage(
+  flagCanvas,
+  0, 0, 600, 336,
+  -44, 88, 600, 336
+);
+
+portraitCtx.restore();
+
+// Thick golden portrait frame
+
+portraitCtx.beginPath();
+portraitCtx.arc(256, 256, 220, 0, Math.PI * 2);
+
+portraitCtx.strokeStyle = "#bc861e";
+portraitCtx.lineWidth = 36;
+portraitCtx.stroke();
+
+portraitCtx.strokeStyle = "#ffdc55";
+portraitCtx.lineWidth = 26;
+portraitCtx.stroke();
+
+// RANDOM rainbow gemstones!!!
+
+for (let i = 0; i < 24; i++) {
+
+  const angle = i * Math.PI * 2 / 24;
+
+  const x = 256 + Math.cos(angle) * 220;
+  const y = 256 + Math.sin(angle) * 220;
+
+  portraitCtx.beginPath();
+  portraitCtx.moveTo(x, y - 10);
+  portraitCtx.lineTo(x + 8, y);
+  portraitCtx.lineTo(x, y + 10);
+  portraitCtx.lineTo(x - 8, y);
+  portraitCtx.closePath();
+
+  portraitCtx.fillStyle =
+    gemColors[Math.floor(
+      Math.random() * gemColors.length
+    )];
+
+  portraitCtx.fill();
+
+  portraitCtx.strokeStyle = "#fff4bb";
+  portraitCtx.lineWidth = 2;
+  portraitCtx.stroke();
+}
+
+const portraitTexture =
+  new THREE.CanvasTexture(portraitCanvas);
+
+portraitTexture.colorSpace = THREE.SRGBColorSpace;
+
+// Four royal portraits
+
+for (const side of [-1, 1]) {
+
+  for (const x of [-18, 12]) {
+
+    const portrait = new THREE.Mesh(
+      new THREE.PlaneGeometry(3, 3),
+      new THREE.MeshBasicMaterial({
+        map: portraitTexture,
+        transparent: true,
+        depthWrite: false
+      })
+    );
+
+    portrait.position.set(x, 4, side * 7.27);
+
+    if (side === -1) {
+      portrait.rotation.y = Math.PI;
+    }
+
+    royalShip.add(portrait);
+  }
+}
   // LESSON 3A - Royal ocean scene
 
 const oceanScene = new THREE.Scene();
