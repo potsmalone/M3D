@@ -2638,6 +2638,54 @@ const bathroomLight = new THREE.PointLight(
 
 bathroomLight.position.set(18, 6, 5);
 bedroomScene.add(bathroomLight);
+  // LESSON 4D.9 - Royal crown bathtub
+
+const royalBath = new THREE.Group();
+
+const bathGold = new THREE.MeshStandardMaterial({
+  color: 0xffcc44,
+  metalness: 0.5,
+  roughness: 0.2
+});
+
+// Golden bathtub bottom
+
+const bathBottom = new THREE.Mesh(
+  new THREE.CylinderGeometry(2.5, 2.1, 0.4, 64),
+  bathGold
+);
+
+bathBottom.position.y = 0.2;
+royalBath.add(bathBottom);
+
+// Hollow golden bathtub walls
+
+const bathWall = new THREE.Mesh(
+  new THREE.CylinderGeometry(
+    2.7, 2.4, 1.4, 64, 1, true
+  ),
+  bathGold
+);
+
+bathWall.material.side = THREE.DoubleSide;
+bathWall.position.y = 0.9;
+royalBath.add(bathWall);
+
+// Rounded golden rim
+
+const bathRim = new THREE.Mesh(
+  new THREE.TorusGeometry(2.7, 0.13, 16, 64),
+  bathGold
+);
+
+bathRim.rotation.x = Math.PI / 2;
+bathRim.position.y = 1.6;
+royalBath.add(bathRim);
+
+// Place bathtub inside bathroom
+
+royalBath.position.set(21, 0, 2);
+bedroomScene.add(royalBath);
 let showBedroom = false;
   let previewBathroom = false;
 
