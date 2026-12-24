@@ -1806,7 +1806,13 @@ bedroomBlock(20, 0.5, 24, 0, -0.25, 0, 0xd9b47c);
 
 bedroomBlock(20, 8, 0.4, 0, 4, -12, 0xffefd5);
 bedroomBlock(0.4, 8, 24, -10, 4, 0, 0xffefd5);
-bedroomBlock(0.4, 8, 24, 10, 4, 0, 0xffefd5);
+// Right bedroom wall with bathroom doorway
+
+bedroomBlock(.4, 8, 15, 10, 4, -4.5, 0xffefd5);
+
+bedroomBlock(.4, 8, 5, 10, 4, 9.5, 0xffefd5);
+
+bedroomBlock(.4, 3, 4, 10, 6.5, 5, 0xffefd5);
 
 // Golden wall trim
 
@@ -2678,6 +2684,57 @@ royalBookshelf.position.set(-8.5, 0, 4);
 royalBookshelf.rotation.y = Math.PI / 2;
 
 bedroomScene.add(royalBookshelf);
+  // LESSON 4D.7 - Royal bathroom
+
+// Marble floor
+
+bedroomBlock(16, 0.5, 14,
+  18, -0.25, 5, 0xfffaf0);
+
+// Bathroom walls
+
+bedroomBlock(0.4, 8, 14,
+  26, 4, 5, 0xe3d1ff);
+
+bedroomBlock(16, 8, 0.4,
+  18, 4, -2, 0xe3d1ff);
+
+bedroomBlock(16, 8, 0.4,
+  18, 4, 12, 0xe3d1ff);
+
+// Golden marble floor patterns
+
+for (let x = 10; x <= 26; x += 2) {
+
+  bedroomBlock(0.045, 0.025, 14,
+    x, 0.015, 5, 0xffcc44);
+}
+
+for (let z = -2; z <= 12; z += 2) {
+
+  bedroomBlock(16, 0.025, 0.045,
+    18, 0.015, z, 0xffcc44);
+}
+
+// Golden doorway frame
+
+for (const z of [3, 7]) {
+
+  bedroomBlock(0.65, 5, 0.35,
+    10, 2.5, z, 0xffcc44);
+}
+
+bedroomBlock(0.65, 0.4, 4.4,
+  10, 5, 5, 0xffcc44);
+
+// Bathroom lighting
+
+const bathroomLight = new THREE.PointLight(
+  0xfff0dd, 60, 25, 2
+);
+
+bathroomLight.position.set(18, 6, 5);
+bedroomScene.add(bathroomLight);
 let showBedroom = false;
 let bedroomEntryTime = 0;
   // LESSON 4A - Opening castle cutscene
