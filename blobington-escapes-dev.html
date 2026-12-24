@@ -2722,7 +2722,48 @@ poolShape.quadraticCurveTo(
 );
 
 poolShape.closePath();
+// Cut a Blobington-shaped hole in the floor
 
+const bathroomFloorShape = new THREE.Shape();
+
+bathroomFloorShape.moveTo(-50, -50);
+bathroomFloorShape.lineTo(50, -50);
+bathroomFloorShape.lineTo(50, 50);
+bathroomFloorShape.lineTo(-50, 50);
+bathroomFloorShape.closePath();
+
+const poolHole = new THREE.Path(
+  poolShape.getPoints(100)
+);
+
+bathroomFloorShape.holes.push(poolHole);
+
+megaBathroomFloor.geometry.dispose();
+
+megaBathroomFloor.geometry =
+  new THREE.ShapeGeometry(bathroomFloorShape);
+
+megaBathroomFloor.rotation.x = -Math.PI / 2;
+megaBathroomFloor.position.y = 0;
+
+// Underwater pool walls and bottom
+
+const poolBasin = new THREE.Mesh(
+  new THREE.ExtrudeGeometry(poolShape, {
+    depth: 3,
+    bevelEnabled: false,
+    curveSegments: 64
+  }),
+  new THREE.MeshStandardMaterial({
+    color: 0x55bbdd,
+    side: THREE.BackSide
+  })
+);
+
+poolBasin.rotation.x = Math.PI / 2;
+poolBasin.scale.y = -1;
+
+royalBath.add(poolBasin);
 // Bright turquoise water
 
 const bathWater = new THREE.Mesh(
