@@ -2736,7 +2736,9 @@ chandelier.rotation.y = time * 0.08;
     THREE.MathUtils.lerp(5, 4, smoothEntry),
     THREE.MathUtils.lerp(12, 7, smoothEntry)
   );
-
+bedroomCamera.position.set(0, 6, 15);
+bedroomCamera.fov = 85;
+bedroomCamera.updateProjectionMatrix();
   bedroomCamera.lookAt(0, 2.5, -5);
 }
   // LESSON 3F - Gentle ship movement
