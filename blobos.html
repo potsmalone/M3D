@@ -1,1 +1,350 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlobOS</title>
+
+<style>
+:root {
+    --accent: #00cfff;
+    --background: #080e24;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: white;
+    transition: background 0.6s;
+}
+
+#startup {
+    position: fixed;
+    inset: 0;
+    background: #080e24;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+#dashboard {
+    display: none;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 2px solid var(--accent);
+}
+
+.logo {
+    color: var(--accent);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.blob {
+    position: relative;
+    width: 130px;
+    height: 110px;
+    background: var(--accent);
+    border-radius: 50% 50% 35% 35%;
+    box-shadow: 0 0 35px var(--accent);
+    margin: 25px auto;
+    animation: bounce 3s infinite ease-in-out;
+}
+
+.blob::before,
+.blob::after {
+    content: "";
+    position: absolute;
+    top: 40%;
+    width: 7%;
+    height: 23%;
+    background: #10152a;
+    border-radius: 10px;
+    animation: blink 5s infinite;
+}
+
+.blob::before {
+    left: 30%;
+}
+
+.blob::after {
+    right: 30%;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes blink {
+    0%, 45%, 49%, 100% { scale: 1 1; }
+    47% { scale: 1 0.1; }
+}
+
+button {
+    background: #192641;
+    color: white;
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 14px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+button:hover {
+    box-shadow: 0 0 20px var(--accent);
+    transform: translateY(-3px);
+}
+
+#main {
+    text-align: center;
+    padding: 25px;
+}
+
+#modeTitle {
+    color: var(--accent);
+}
+
+#modeIcon {
+    font-size: 40px;
+}
+
+#actions button {
+    margin: 5px;
+}
+
+#modes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 12px;
+    padding: 20px;
+}
+
+.mode-button {
+    min-height: 100px;
+}
+
+.mode-button .blob {
+    width: 40px;
+    height: 34px;
+    margin: 5px auto 12px;
+    box-shadow: none;
+    animation: none;
+}
+
+#notification {
+    color: var(--accent);
+    min-height: 30px;
+    padding: 10px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div id="startup">
+    <div class="blob"></div>
+    <h1>BlobOS</h1>
+    <p>Blobby: Your digital assistant</p>
+    <button onclick="start()">👆 Scan fingerprint (demo)</button>
+    <p>Prototype — no real fingerprint scanning</p>
+</div>
+
+<div id="dashboard">
+
+    <header>
+        <div class="logo">BlobOS 1.0</div>
+        <div>🅱 <span id="bucks">100</span> BlobBucks</div>
+        <button onclick="lock()">🔒</button>
+    </header>
+
+    <div id="main">
+        <div id="modeIcon">💙</div>
+        <div class="blob"></div>
+        <h1 id="modeTitle">Welcome aboard!</h1>
+        <p id="message">What would you like to do today?</p>
+        <div id="actions"></div>
+        <div id="notification"></div>
+    </div>
+
+    <div id="modes"></div>
+
+</div>
+
+<script>
+const modes = [
+    ["Gaming", "🎮", "#00cfff", "#080e24"],
+    ["Snack", "🍿", "#ffcc66", "#382615"],
+    ["Dessert", "🍦", "#ff9ed9", "#351b3b"],
+    ["Sleep", "🌙", "#b7a5ff", "#15112e"],
+    ["Clean", "🫧", "#7fffd4", "#10332c"],
+    ["Spy", "🕶️", "#55ff99", "#071d12"],
+    ["Map", "🗺️", "#69e6ff", "#142b3c"],
+    ["Adult Driving", "🔐", "#66bbff", "#152239"],
+    ["Neighborhood", "🏡", "#8bffab", "#15301e"],
+    ["Party", "🌈", "#ff66ee", "#471654"],
+    ["Galaxy", "🌌", "#a779ff", "#150b38"],
+    ["Cinema", "🎬", "#e1b5ff", "#211329"],
+    ["Underwater", "🌊", "#44ddff", "#064663"],
+    ["Vacation", "🌴", "#66ffbe", "#164536"],
+    ["Karaoke", "🎤", "#ff77ce", "#481743"],
+    ["Eco", "🌱", "#99ee77", "#203b1f"],
+    ["Birthday", "🎂", "#ffba70", "#502d31"],
+    ["Chill", "☁️", "#d5bbff", "#292342"],
+    ["Mystery", "❓", "#ffee77", "#3b314b"],
+    ["Custom", "🎨", "#ff90e5", "#362143"],
+    ["Help", "💬", "#99ddff", "#132641"],
+    ["Parent Connect", "📱", "#99bbff", "#15223d"],
+    ["Rewards", "🎁", "#ffdb77", "#362b18"],
+    ["Matilda3D", "🍋", "#ffee55", "#26351a"]
+];
+
+let bucks = 100;
+
+function start() {
+    document.getElementById("startup").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+}
+
+function lock() {
+    document.getElementById("startup").style.display = "flex";
+    document.getElementById("dashboard").style.display = "none";
+}
+
+function notify(message) {
+    document.getElementById("notification").textContent = message;
+}
+
+function action(label, callback) {
+    const button = document.createElement("button");
+    button.textContent = label;
+    button.onclick = callback;
+    document.getElementById("actions").appendChild(button);
+}
+
+function reward(name, price) {
+    if (bucks >= price) {
+        bucks -= price;
+        document.getElementById("bucks").textContent = bucks;
+        notify("Bloop! Your pretend " + name + " has arrived!");
+    } else {
+        notify("Not enough BlobBucks!");
+    }
+}
+
+function selectMode(mode) {
+    const [name, icon, color, background] = mode;
+
+    document.documentElement.style.setProperty("--accent", color);
+    document.documentElement.style.setProperty("--background", background);
+
+    document.getElementById("modeTitle").textContent = name + " Mode";
+    document.getElementById("modeIcon").textContent = icon;
+    document.getElementById("message").textContent =
+        "Welcome to " + name + " Mode!";
+    document.getElementById("actions").innerHTML = "";
+    notify("");
+
+    switch (name) {
+
+        case "Gaming":
+            action("Complete demo challenge +25", () => {
+                bucks += 25;
+                document.getElementById("bucks").textContent = bucks;
+                notify("You earned 25 BlobBucks!");
+            });
+            break;
+
+        case "Dessert":
+            action("🍑 Peach gummies - 50", () => reward("peach gummies", 50));
+            action("🥤 Rainbow swirl - 60", () => reward("rainbow swirl", 60));
+            action("👑 Royal Blobington Twist - 100", () => reward("royal slushie", 100));
+            action("🍦 Ice cream - 70", () => reward("ice cream", 70));
+            break;
+
+        case "Snack":
+            action("🍿 Popcorn - 30", () => reward("popcorn", 30));
+            action("🍩 Donut - 40", () => reward("donut", 40));
+            break;
+
+        case "Sleep":
+            notify("Demo: Recliners, pillows, blankets and curtains ready!");
+            break;
+
+        case "Clean":
+            action("Activate Scrubby", () => {
+                notify("Demo: Cleaning the empty, parked BlobBus!");
+            });
+            break;
+
+        case "Spy":
+            ["Front", "Rear", "Left", "Right", "360°"].forEach(camera => {
+                action(camera, () => notify(camera + " camera preview — not connected"));
+            });
+            break;
+
+        case "Adult Driving":
+            notify("🔒 Parent authorization required. No driving controls connected.");
+            break;
+
+        case "Parent Connect":
+            action("Call parent", () => notify("Demo call — not connected"));
+            action("Text parent", () => notify("Demo text — not connected"));
+            break;
+
+        case "Rewards":
+            action("Sticker pack - 25", () => reward("sticker pack", 25));
+            action("Gummy pack - 50", () => reward("gummy pack", 50));
+            action("Blob keychain - 75", () => reward("keychain", 75));
+            break;
+
+        case "Matilda3D":
+            action("Visit my website", () => {
+                window.open("https://matilda3d.com", "_blank", "noopener");
+            });
+            break;
+
+        case "Mystery":
+            action("Surprise me!", () => {
+                selectMode(modes[Math.floor(Math.random() * modes.length)]);
+            });
+            break;
+
+        case "Help":
+            notify("Hi! I'm Blobby. Choose a mode to explore BlobOS!");
+            break;
+    }
+}
+
+modes.forEach(mode => {
+    const button = document.createElement("button");
+    button.className = "mode-button";
+
+    button.innerHTML = `
+        <div class="blob" style="background:${mode[2]}"></div>
+        ${mode[1]} ${mode[0]}
+    `;
+
+    button.onclick = () => selectMode(mode);
+    document.getElementById("modes").appendChild(button);
+});
+</script>
+
+</body>
+</html>
+
