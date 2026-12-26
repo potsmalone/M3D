@@ -3233,6 +3233,47 @@ playerBlobington.add(playerCrown);
 playerBlobington.position.set(-4.5, 0, -4);
 
 bedroomScene.add(playerBlobington);
+  // LESSON 5B.1 - Royal suitcase
+const packingSuitcase = new THREE.Group();
+
+function suitcasePiece(w, h, d, x, y, z, color) {
+    const piece = new THREE.Mesh(
+        new RoundedBoxGeometry(w, h, d, 4, 0.08),
+        new THREE.MeshStandardMaterial({
+            color: color,
+            roughness: 0.3
+        })
+    );
+
+    piece.position.set(x, y, z);
+    packingSuitcase.add(piece);
+    return piece;
+}
+
+// Purple suitcase base
+suitcasePiece(2.8, 0.4, 1.8, 0, 0.2, 0, 0x9145df);
+
+// Golden edges
+suitcasePiece(2.9, 0.12, 1.9, 0, 0.4, 0, 0xffcc44);
+
+// Open suitcase lid
+const suitcaseLid = suitcasePiece(
+    2.8, 1.8, 0.18,
+    0, 1.3, -0.85,
+    0x9145df
+);
+
+// Golden lid decorations
+for (const x of [-0.95, 0.95]) {
+    suitcasePiece(
+        0.18, 1.8, 0.22,
+        x, 1.3, -0.85,
+        0xffcc44
+    );
+}
+
+packingSuitcase.position.set(-4.5, 0, -1.5);
+bedroomScene.add(packingSuitcase);
 let showBedroom = false;
   let previewBathroom = false;
 
