@@ -3124,8 +3124,30 @@ const playerBody = new THREE.Mesh(
     roughness: 0.35
   })
 );
-
 playerBody.position.set(0, 0.2, -0.4);
+
+// Inflate Blobington's body
+const blobPositions = playerBody.geometry.attributes.position;
+
+for (let i = 0; i < blobPositions.count; i++) {
+    const x = blobPositions.getX(i);
+    const y = blobPositions.getY(i);
+    const z = blobPositions.getZ(i);
+
+    const bulge = Math.max(
+        0,
+        1 - Math.pow(x / 1.9, 2)
+          - Math.pow((y - 1) / 1.4, 2)
+    );
+
+    blobPositions.setZ(
+        i,
+        z + (z > 0.4 ? 1 : -1) * bulge * 0.65
+    );
+}
+
+blobPositions.needsUpdate = true;
+playerBody.geometry.computeVertexNormals();
 
 playerBlobington.add(playerBody);
 
