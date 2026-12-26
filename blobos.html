@@ -152,6 +152,83 @@ button:hover {
     padding: 10px;
     font-weight: bold;
 }
+    .cafe-menu {
+    background: #ffffff12;
+    border: 2px solid var(--accent);
+    border-radius: 25px;
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 25px;
+}
+
+.cafe-menu select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    background: #192641;
+    color: white;
+    border: 1px solid var(--accent);
+    border-radius: 12px;
+    font-size: 16px;
+}
+
+#deliveryArea {
+    overflow: hidden;
+    padding: 25px;
+}
+
+#blobBot {
+    position: relative;
+    width: 130px;
+    height: 90px;
+    margin: 50px auto 20px;
+    background: #00cfff;
+    border-radius: 30px;
+    box-shadow: 0 0 25px #00cfff;
+    animation: deliver 3s forwards;
+}
+
+#botLid {
+    position: absolute;
+    width: 130px;
+    height: 65px;
+    top: -20px;
+    background: #b9a4ff;
+    border-radius: 65px 65px 15px 15px;
+    transition: transform 0.7s;
+}
+
+#blobBot.open #botLid {
+    transform: translateY(-65px) rotate(-15deg);
+}
+
+#botFood {
+    position: absolute;
+    width: 100%;
+    top: -15px;
+    font-size: 40px;
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+#blobBot.open #botFood {
+    opacity: 1;
+}
+
+.bot-eyes {
+    position: absolute;
+    top: 48px;
+    width: 100%;
+    color: #10152a;
+    font-weight: bold;
+    font-size: 24px;
+}
+
+@keyframes deliver {
+    from { transform: translateX(-450px); }
+    to { transform: translateX(0); }
+}
 </style>
 </head>
 
@@ -246,7 +323,173 @@ function reward(name, price) {
         notify("Not enough BlobBucks!");
     }
 }
+const cafeMenu = {
+    "Gummies": {
+        icon: "🍬",
+        price: 50,
+        flavors: [
+            "Blue raspberry", "Peach", "Strawberry",
+            "Watermelon", "Grape", "Green apple"
+        ],
+        options: ["Key", "Heart", "Star", "Snake", "Variety pack"]
+    },
 
+    "Slushies": {
+        icon: "🥤",
+        price: 60,
+        flavors: [
+            "Blue raspberry", "Peach", "Cherry",
+            "Grape", "Lemonade", "Mango", "Watermelon"
+        ],
+        options: ["Single flavor", "Double swirl", "Triple swirl"]
+    },
+
+    "Ice cream": {
+        icon: "🍦",
+        price: 70,
+        flavors: ["Vanilla", "Chocolate", "Strawberry", "Cotton candy"],
+        options: ["Cup", "Cone", "Sprinkles"]
+    },
+
+    "Donuts": {
+        icon: "🍩",
+        price: 40,
+        flavors: ["Glazed", "Chocolate", "Strawberry", "Vanilla"],
+        options: ["Plain", "Rainbow sprinkles", "Chocolate drizzle"]
+    },
+
+    "Popcorn": {
+        icon: "🍿",
+        price: 30,
+        flavors: ["Butter", "Caramel", "Cheddar"],
+        options: ["Small", "Medium", "Large"]
+    },
+
+    "Royal Blobington Twist": {
+        icon: "👑",
+        price: 100,
+        flavors: ["Blue raspberry + Grape + Peach"],
+        options: ["Royal triple swirl"]
+    }
+};
+
+function showCafe() {
+    document.getElementById("actions").innerHTML = `
+        <div class="cafe-menu">
+            <h2>🍦 Blob Café</h2>
+            <p>Delivered by BlobBot</p>
+
+            <select id="foodType" onchange="updateCafe()">
+                ${Object.keys(cafeMenu).map(
+                    item => `<option>${item}</option>`
+                ).join("")}
+            </select>
+
+            <select id="foodOption" onchange="updateSwirl()"></select>
+            <select id="flavor1"></select>
+            <select id="flavor2"></select>
+            <select id="flavor3"></select>
+
+            <h3 id="foodPrice"></h3>
+
+            <button id="orderButton" onclick="orderFood()">
+                Order food
+            </button>
+
+            <div id="deliveryArea"></div>
+        </div>
+    `;
+
+    updateCafe();
+}
+
+function updateCafe() {
+    const type = document.getElementById("foodType").value;
+    const food = cafeMenu[type];
+
+    document.getElementById("foodOption").innerHTML =
+        food.options.map(option =>
+            `<option>${option}</option>`
+        ).join("");
+
+    for (let i = 1; i <= 3; i++) {
+        document.getElementById("flavor" + i).innerHTML =
+            food.flavors.map(flavor =>
+                `<option>${flavor}</option>`
+            ).join("");
+    }
+
+    document.getElementById("foodPrice").textContent =
+        food.price + " BlobBucks";
+
+    updateSwirl();
+}
+
+function updateSwirl() {
+    const type = document.getElementById("foodType").value;
+    const option = document.getElementById("foodOption").value;
+
+    document.getElementById("flavor2").style.display =
+        type === "Slushies" &&
+        option !== "Single flavor" ? "block" : "none";
+
+    document.getElementById("flavor3").style.display =
+        type === "Slushies" &&
+        option === "Triple swirl" ? "block" : "none";
+}
+
+function orderFood() {
+    const type = document.getElementById("foodType").value;
+    const food = cafeMenu[type];
+    const option = document.getElementById("foodOption").value;
+
+    let flavors = [
+        document.getElementById("flavor1").value
+    ];
+
+    if (option === "Double swirl" || option === "Triple swirl") {
+        flavors.push(document.getElementById("flavor2").value);
+    }
+
+    if (option === "Triple swirl") {
+        flavors.push(document.getElementById("flavor3").value);
+    }
+
+    if (bucks < food.price) {
+        notify("Not enough BlobBucks!");
+        return;
+    }
+
+    bucks -= food.price;
+
+    document.getElementById("bucks").textContent = bucks;
+    document.getElementById("orderButton").disabled = true;
+
+    const delivery = document.getElementById("deliveryArea");
+
+    delivery.innerHTML = `
+        <p>BlobBot is delivering your order...</p>
+
+        <div id="blobBot">
+            <div id="botFood">${food.icon}</div>
+            <div id="botLid"></div>
+            <div class="bot-eyes">┃ ┃</div>
+        </div>
+
+        <p>${flavors.join(" + ")} ${type}</p>
+        <p>${option}</p>
+    `;
+
+    setTimeout(() => {
+        if (!delivery.isConnected) return;
+
+        document.getElementById("blobBot").classList.add("open");
+
+        notify("BLOOP! Your pretend food has arrived!");
+
+        document.getElementById("orderButton").disabled = false;
+    }, 3000);
+}
 function selectMode(mode) {
     const [name, icon, color, background] = mode;
 
@@ -270,18 +513,10 @@ function selectMode(mode) {
             });
             break;
 
-        case "Dessert":
-            action("🍑 Peach gummies - 50", () => reward("peach gummies", 50));
-            action("🥤 Rainbow swirl - 60", () => reward("rainbow swirl", 60));
-            action("👑 Royal Blobington Twist - 100", () => reward("royal slushie", 100));
-            action("🍦 Ice cream - 70", () => reward("ice cream", 70));
-            break;
-
-        case "Snack":
-            action("🍿 Popcorn - 30", () => reward("popcorn", 30));
-            action("🍩 Donut - 40", () => reward("donut", 40));
-            break;
-
+      case "Dessert":
+case "Snack":
+    showCafe();
+    break;
         case "Sleep":
             notify("Demo: Recliners, pillows, blankets and curtains ready!");
             break;
